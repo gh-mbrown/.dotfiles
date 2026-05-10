@@ -14,4 +14,6 @@ if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
     ~/.tmux/setup-windows.sh
 fi
 [[ ! -r '/home/mbrown/.opam/opam-init/init.zsh' ]] || source '/home/mbrown/.opam/opam-init/init.zsh' > /dev/null 2> /dev/null
-eval "$(starship init zsh)"
+if command -v starship &> /dev/null; then 
+    eval "$(starship init zsh)"
+fi
