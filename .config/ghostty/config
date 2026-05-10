@@ -48,9 +48,9 @@
 # # Just for example:
 # resize-overlay-duration = 4s 200ms
 
+window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-gtk-single-instance = false
-theme = Ayu
+theme = Catppuccin Mocha
 font-size = 10
-# background-opacity = 0.85
+background-opacity = 0.85

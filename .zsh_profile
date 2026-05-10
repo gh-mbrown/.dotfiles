@@ -1,9 +1,11 @@
 export XDG_CONFIG_HOME=$HOME/.config
+export PATH="$HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$PATH"
 VIM="nvim"
 
 export GIT_EDITOR=$VIM
 
 alias nv="nvim"
+alias fd="fdfind"
 
 function mc() {
     mkdir $1
