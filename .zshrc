@@ -1,3 +1,4 @@
+command -v zsh &> /dev/null && [ ! -d "$HOME/.oh-my-zsh" ] && sh -c "$(curl fsSL http://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.zsh)"
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
 plugins=(
