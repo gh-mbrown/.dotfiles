@@ -36,7 +36,7 @@ disabled = false
 style = "bg:red fg:crust"
 
 [os.symbols]
-Pop_Os = ""
+Pop = ""
 Windows = ""
 Ubuntu = "󰕈"
 SUSE = ""
