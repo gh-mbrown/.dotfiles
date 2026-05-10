@@ -19,6 +19,7 @@ $php\
 $java\
 $kotlin\
 $haskell\
+$dotnet\
 $python\
 [](fg:green bg:sapphire)\
 $conda\
@@ -128,6 +129,11 @@ format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
 
 [haskell]
 symbol = ""
+style = "bg:green"
+format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
+
+[dotnet]
+symbol = ""
 style = "bg:green"
 format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
 
