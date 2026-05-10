@@ -1,0 +1,44 @@
+[style.description]
+foreground = "magenta"
+underline = false
+bold = false
+italic = false
+
+[style.command_name]
+foreground = "cyan"
+underline = false
+bold = false
+italic = false
+
+[style.example_text]
+foreground = "green"
+underline = false
+bold = false
+italic = false
+
+[style.example_code]
+foreground = "cyan"
+underline = false
+bold = false
+italic = false
+
+[style.example_variable]
+foreground = "red"
+underline = false
+bold = false
+italic = true 
+
+[display]
+show_title = true
+compact = true
+use_pager = false
+
+[updates]
+auto_update = true
+auto_update_interval_hours = 720
+
+[search]
+languages = ["en"]
+platforms = ["linux"]
+
+[directories]
