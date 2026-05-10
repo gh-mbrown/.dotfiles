@@ -6,6 +6,7 @@ export GIT_EDITOR=$VIM
 
 alias nv="nvim"
 alias fd="fdfind"
+alias bat="batcat"
 
 function mc() {
     mkdir $1
