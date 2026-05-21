@@ -51,6 +51,6 @@
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-theme = Catppuccin Mocha
+theme = Rose Pine Moon
 font-size = 10
 background-opacity = 0.85
