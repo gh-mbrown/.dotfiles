@@ -1,4 +1,5 @@
 #!/usr/bin/env fish
+set -g fish_greeting ""
 set -gx XDG_CONFIG_HOME $HOME/.config
 fish_add_path $HOME/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/
 set -gx VIM nvim
@@ -18,7 +19,7 @@ if test -r $HOME/.opam/opam-init/init.fish
 end
 
 if command -q tmux and not set -q TMUX
-    $HOME/.tmux/setup-windows.sh
+    source $HOME/.tmux/setup-windows.fish
 end
 
 fish_add_path $HOME/.local/bin
