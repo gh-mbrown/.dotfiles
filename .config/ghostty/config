@@ -51,6 +51,6 @@
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-theme = Rose Pine Moon
+theme = Gruvbox Material
 font-size = 10
 background-opacity = 0.85
