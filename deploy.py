@@ -35,7 +35,7 @@ def force_link(src: str, dst: str) -> None:
             os.remove(e)
         path.rmdir()
         is_dir = True
-    else:
+    elif path.exists():
         os.remove(dst)
     path.symlink_to(src, is_dir)
 
