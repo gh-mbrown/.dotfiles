@@ -18,7 +18,7 @@ if test -r $HOME/.opam/opam-init/init.fish
     source $HOME/.opam/opam-init/init.fish >/dev/null 2>/dev/null
 end
 
-if command -q tmux and not set -q TMUX
+if status is-interactive && command -q tmux && not set -q TMUX
     source $HOME/.tmux/setup-windows.fish
 end
 
