@@ -7,7 +7,7 @@ italic = false
 [style.command_name]
 foreground = "cyan"
 underline = false
-bold = false
+bold = true
 italic = false
 
 [style.example_text]
@@ -39,6 +39,5 @@ auto_update_interval_hours = 720
 
 [search]
 languages = ["en"]
-platforms = ["linux"]
 
 [directories]

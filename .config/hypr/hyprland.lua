@@ -1,0 +1,8 @@
+require("conf.startup")
+require("conf.workspaces")
+require("conf.keybindings")
+require("conf.input")
+require("conf.animations")
+require("conf.decoration")
+require("conf.general")
+require("conf.misc")

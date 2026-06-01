@@ -1,0 +1,17 @@
+if status is-interactive
+    if command -q tmux && test -z "$TMUX"
+        if tmux has-session 2>/dev/null
+            exec tmux attach-session -t 0
+        else
+            exec tmux new-session
+        end
+    end
+end
+
+alias l "ls -alh"
+alias nv "nvim"
+alias wr "pkill waybar && waybar"
+
+function mc 
+    mkdir -p $argv[1] && cd $argv[1]
+end

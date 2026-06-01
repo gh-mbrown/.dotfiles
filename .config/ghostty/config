@@ -51,6 +51,6 @@
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-theme = Jellybeans
-font-size = 10
-background-opacity = 0.8
+theme = Catppuccin Mocha
+font-size = 11
+background-opacity = 0.6
