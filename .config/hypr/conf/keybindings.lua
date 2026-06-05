@@ -2,8 +2,9 @@ local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("ghostty"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("rofi -show window"))
+hl.bind(mainMod .. " + ALT + B", hl.dsp.exec_cmd("firefox --private-window"))
+hl.bind(mainMod .. " + ALT + Space", hl.dsp.exec_cmd("rofi -show drun -theme icy-mountain"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("rofi -show window -theme icy-mountain"))
 hl.bind(mainMod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd("btop"))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("shutdown -h now"))
 hl.bind(

@@ -51,6 +51,6 @@
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-theme = Everforest Dark Hard
+theme = Nord
 font-size = 11
-background-opacity = 0.71
+background-opacity = 0.8

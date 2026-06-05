@@ -12,8 +12,8 @@ hl.config({
         },
         blur = {
             enabled = false,
-            size = 0,
-            passes = 0,
+            size = 8,
+            passes = 2,
             -- vibrancy = 0.1696,
         }
     }

@@ -8,7 +8,7 @@ if status is-interactive
     end
 end
 
-alias l "ls -alh"
+alias l "eza -al"
 alias nv "nvim"
 alias wr "pkill waybar && waybar"
 
