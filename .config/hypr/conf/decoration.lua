@@ -11,10 +11,10 @@ hl.config({
             color = 0xee1a1a1a,
         },
         blur = {
-            enabled = false,
+            enabled = true,
             size = 8,
             passes = 2,
-            -- vibrancy = 0.1696,
+            vibrancy = 0.1696,
         }
     }
 })

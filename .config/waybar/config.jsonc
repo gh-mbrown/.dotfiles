@@ -21,8 +21,6 @@
         "network",
         "memory",
         "cpu"
-        // "battery",
-        // "tray"
     ],
 
     "hyprland/workspaces": {

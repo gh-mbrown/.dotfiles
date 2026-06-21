@@ -51,6 +51,6 @@
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-theme = Nord
+theme = Kanagawa Wave
 font-size = 11
 background-opacity = 0.8
