@@ -6,57 +6,57 @@
       ./hardware-configuration.nix
     ];
 
-  # Bootloader.
+  nixpkgs.config.allowUnfree = true;
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-
   networking.hostName = "nixos"; 
-  networkign.networkmanager.enable = true;
-
+  networking.networkmanager.enable = true;
   services.displayManager.sddm.enable = true;
   services.displayManager.sddm.wayland.enable = true;
-
   time.timeZone = "America/Toronto";
-
   i18n.defaultLocale = "en_CA.UTF-8";
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."mbrown" = {
     isNormalUser = true;
     description = "Malcolm Brown";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
+    shell = pkgs.fish;
+    packages = [];
   };
-
   services.getty.autologinUser = "mbrown";
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = with pkgs; [
-    vim 
-    git
-    neovim
-    firefox
-    gh
-    tealdeer
-    python3
-    tmux
-    rofi
-    starship
-    ghostty
-    zoxide
-    fish
+  environment.systemPackages =   [
   ];
-
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.05"; 
   programs.hyprland = {
     enable = true;
     withUWSM = true;
     xwayland.enable = true;
   };
   programs.fish.enable = true;
-  users.defaultUserShell = pkgs.fish;
+  # programs.fish = {
+  #   enable = true;
+  #   shellAliases = {
+  #       nix-switch = "sudo nixos-rebuild switch";
+  #   };
+  # };
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.graphics = {
+      enable = true;
+      enable32Bit = true;
+  };
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = false;
+    powerManagement.finegrained = false;
+    open = true;
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    prime = {
+        offload = {
+            enable = true;
+            enableOffloadCmd = true;
+        };
+        intelBusId = "PCI:0:2:0";
+        nvidiaBusId = "PCI:1:0:0";
+    };
+  };
 }
