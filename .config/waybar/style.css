@@ -1,22 +1,25 @@
 /*
- * Icy Mountain — Waybar Theme
- * Matches the icy-mountain rofi theme and wallpaper palette.
+ * Catppuccin Mocha — Waybar Theme
+ * Matches the catppuccin-mocha rofi theme, hyprland setup, and wallpaper.
  *
  * Place in: ~/.config/waybar/style.css
  */
 
 /* ── Palette ──────────────────────────────────────────────────── */
-@define-color bg-deep       #0b1220;
-@define-color bg-mid        #111c30;
-@define-color bg-surface    #172540;
-@define-color border-subtle #2a4070;
-@define-color border-bright #3d6fa8;
-@define-color fg-primary    #dce9f7;
-@define-color fg-secondary  #7aa3cc;
-@define-color fg-dim        #3d6070;
-@define-color accent        #c0773a;
-@define-color accent-dim    #8a4f22;
-@define-color urgent        #c0773a;
+@define-color bg-deep       #11111b; /* crust    */
+@define-color bg-mid        #181825; /* mantle   */
+@define-color bg-surface    #1e1e2e; /* base     */
+@define-color border-subtle #313244; /* surface0 */
+@define-color border-bright #45475a; /* surface1 */
+@define-color fg-primary    #cdd6f4; /* text     */
+@define-color fg-secondary  #a6adc8; /* subtext0 */
+@define-color fg-dim        #6c7086; /* overlay0 */
+@define-color accent        #cba6f7; /* mauve    */
+@define-color accent-dim    #b4befe; /* lavender */
+@define-color urgent        #f38ba8; /* red      */
+@define-color warning       #f9e2af; /* yellow   */
+@define-color good          #a6e3a1; /* green    */
+@define-color info          #89b4fa; /* blue     */
 
 /* ── Base ─────────────────────────────────────────────────────── */
 * {
@@ -28,32 +31,48 @@
 }
 
 window#waybar {
-    background-color: transparent;
-}
-
-/* ── Three equal-width sections for true centering ───────────── */
-.modules-left,
-.modules-center,
-.modules-right {
     background-color: alpha(@bg-deep, 0.92);
     border: 1px solid @border-subtle;
     border-radius: 10px;
     margin: 0 4px;
 }
 
+/* ── Three equal-width sections for true centering ───────────── */
+.modules-left,
+.modules-center,
+.modules-right {
+    background-color: transparent;
+    border: none;
+    margin: 0;
+}
+
 /* Force left and right to equal width so center stays true */
 .modules-left {
-    min-width: 280px;
     padding: 0 6px;
 }
 
 .modules-right {
-    min-width: 280px;
     padding: 0 6px;
 }
 
 .modules-center {
     padding: 8 16px;
+}
+
+#workspaces,
+#window,
+#clock,
+#cpu,
+#memory,
+#battery,
+#network,
+#pulseaudio,
+#tray {
+    border-right: 1px solid @border-subtle
+}
+
+#tray {
+    border-right: none
 }
 
 /* ── Workspaces ───────────────────────────────────────────────── */
@@ -83,7 +102,7 @@ window#waybar {
 
 #workspaces button.urgent {
     color: @urgent;
-    background: alpha(@accent, 0.12);
+    background: alpha(@urgent, 0.12);
 }
 
 /* ── Window title ─────────────────────────────────────────────── */
@@ -127,11 +146,11 @@ window#waybar {
 
 /* ── Battery states ───────────────────────────────────────────── */
 #battery.charging {
-    color: @border-bright;
+    color: @good;
 }
 
 #battery.warning:not(.charging) {
-    color: @accent;
+    color: @warning;
 }
 
 #battery.critical:not(.charging) {

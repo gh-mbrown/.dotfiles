@@ -1,3 +1,4 @@
+//@theme "catppuccin-mocha"
 configuration {
 /*	modes: "window,drun,run,ssh";*/
 /*	font: "mono 12";*/
@@ -166,3 +167,5 @@ configuration {
       sorting-method:    "name";
   }
 }
+
+@theme "/home/mbrown/.config/rofi/themes/catppuccin-mocha.rasi"

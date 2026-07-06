@@ -54,7 +54,7 @@
             "mode": "month",
             "weeks-pos": "left",
             "format": {
-                "today": "<span color='#c0773a'><b>{}</b></span>"
+                "today": "<span color='#cba6f7'><b>{}</b></span>"
             }
         }
     },

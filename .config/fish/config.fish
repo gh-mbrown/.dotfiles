@@ -24,12 +24,15 @@ if status is-interactive
     and not set -q VSCODE_INJECTION
     tmux attach -t main; or tmux new -s main
 end
-if command -q tide 
-    tide configure --auto --style=Lean --prompt_colors='True color' --show_time=No --lean_prompt_height='One line' --prompt_spacing=Compact --icons='Few icons' --transient=No
+if command -q starship 
+    starship init fish | source
 end
 if test -f "$XDG_CONFIG_HOME/fish/aliases.fish"
     source "$XDG_CONFIG_HOME/fish/aliases.fish"
 end
 if test -f "$XDG_CONFIG_HOME/fish/functions.fish"
     source "$XDG_CONFIG_HOME/fish/functions.fish"
+end
+if command -q go
+    fish_add_path "$HOME/go/bin"
 end

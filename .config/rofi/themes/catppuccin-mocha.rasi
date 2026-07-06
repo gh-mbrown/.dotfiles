@@ -1,0 +1,216 @@
+/**
+ * Catppuccin Mocha — Rofi Theme
+ * Soft pastel-on-dark palette matching the Catppuccin Mocha neovim theme.
+ *
+ * Place in: ~/.config/rofi/themes/catppuccin-mocha.rasi
+ * Use with: rofi -show drun -theme catppuccin-mocha
+ */
+
+* {
+    /* ── Palette (Catppuccin Mocha) ──────────────────────────── */
+    bg-deep:        #11111b;   /* crust                           */
+    bg-mid:         #181825;   /* mantle                          */
+    bg-surface:     #1e1e2e;   /* base                            */
+    bg-entry:       #313244;   /* surface0                        */
+
+    border-subtle:  #313244;   /* surface0                        */
+    border-bright:  #45475a;   /* surface1                        */
+
+    fg-primary:     #cdd6f4;   /* text                            */
+    fg-secondary:   #a6adc8;   /* subtext0                        */
+    fg-placeholder: #6c7086;   /* overlay0                        */
+
+    accent:         #cba6f7;   /* mauve                           */
+    accent-dim:     #b4befe;   /* lavender                        */
+    accent-glow:    rgba(203,166,247,0.18);
+
+    selected-bg:    #313244;   /* surface0                        */
+    selected-fg:    #cdd6f4;   /* text                            */
+    hover-bg:       #262637;
+
+    /* ── Resets ──────────────────────────────────────────────── */
+    background-color:   transparent;
+    text-color:         @fg-primary;
+    border:             0;
+    margin:             0;
+    padding:            0;
+    spacing:            0;
+}
+
+/* ── Window ──────────────────────────────────────────────────── */
+window {
+    width:              520px;
+    background-color:   @bg-deep;
+    border:             1px solid;
+    border-color:       @border-subtle;
+    border-radius:      12px;
+    padding:            0;
+}
+
+/* ── Main layout ─────────────────────────────────────────────── */
+mainbox {
+    background-color:   transparent;
+    children:           [ inputbar, listview, message ];
+    padding:            0;
+    spacing:            0;
+}
+
+/* ── Input bar ───────────────────────────────────────────────── */
+inputbar {
+    background-color:   @bg-surface;
+    border-radius:      12px 12px 0 0;
+    border:             0 0 1px 0;
+    border-color:       @border-subtle;
+    padding:            14px 18px;
+    spacing:            10px;
+    children:           [ prompt, textbox-prompt-colon, entry ];
+}
+
+prompt {
+    background-color:   transparent;
+    text-color:         @accent;
+    font:               "Iosevka 11";
+    vertical-align:     0.5;
+}
+
+textbox-prompt-colon {
+    background-color:   transparent;
+    text-color:         @border-bright;
+    expand:             false;
+    str:                "›";
+    vertical-align:     0.5;
+}
+
+entry {
+    background-color:   transparent;
+    text-color:         @fg-primary;
+    placeholder-color:  @fg-placeholder;
+    placeholder:        "search…";
+    font:               "Iosevka 11";
+    cursor:             text;
+    vertical-align:     0.5;
+}
+
+/* ── List view ───────────────────────────────────────────────── */
+listview {
+    background-color:   @bg-mid;
+    padding:            8px 0;
+    spacing:            0;
+    lines:              8;
+    fixed-height:       true;
+    scrollbar:          true;
+    border:             0 0 1px 0;
+    border-color:       @border-subtle;
+}
+
+scrollbar {
+    background-color:   @bg-mid;
+    handle-color:       @border-bright;
+    handle-width:       3px;
+    border-radius:      2px;
+    width:              4px;
+    margin:             4px 2px;
+}
+
+/* ── Elements ────────────────────────────────────────────────── */
+element {
+    background-color:   transparent;
+    text-color:         @fg-secondary;
+    padding:            9px 18px;
+    spacing:            10px;
+    border-radius:      0;
+    orientation:        horizontal;
+    children:           [ element-icon, element-text ];
+}
+
+element normal.normal {
+    background-color:   transparent;
+    text-color:         @fg-secondary;
+}
+
+element normal.urgent {
+    background-color:   transparent;
+    text-color:         #f38ba8; /* red */
+}
+
+element normal.active {
+    background-color:   transparent;
+    text-color:         @fg-primary;
+}
+
+element selected.normal {
+    background-color:   @selected-bg;
+    text-color:         @selected-fg;
+    /* left-edge accent bar */
+    border:             0 0 0 2px;
+    border-color:       @accent;
+}
+
+element selected.urgent {
+    background-color:   #f38ba8;
+    text-color:         @bg-deep;
+}
+
+element selected.active {
+    background-color:   @selected-bg;
+    text-color:         @accent-dim;
+}
+
+element alternate.normal {
+    background-color:   rgba(30, 30, 46, 0.4);
+    text-color:         @fg-secondary;
+}
+
+element alternate.urgent  { text-color: #f38ba8; }
+element alternate.active  { text-color: @fg-primary; }
+
+element-icon {
+    background-color:   transparent;
+    size:               20px;
+    vertical-align:     0.5;
+}
+
+element-text {
+    background-color:   transparent;
+    text-color:         inherit;
+    font:               "Iosevka 11";
+    vertical-align:     0.5;
+}
+
+/* ── Message / error bar ─────────────────────────────────────── */
+message {
+    background-color:   @bg-surface;
+    border-radius:      0 0 12px 12px;
+    padding:            8px 18px;
+}
+
+textbox {
+    background-color:   transparent;
+    text-color:         @fg-secondary;
+    font:               "Iosevka 10";
+    vertical-align:     0.5;
+}
+
+/* ── Mode switcher (if used) ─────────────────────────────────── */
+mode-switcher {
+    background-color:   @bg-deep;
+    border-radius:      0 0 12px 12px;
+    padding:            6px 12px;
+    spacing:            6px;
+}
+
+button {
+    background-color:   @bg-surface;
+    text-color:         @fg-secondary;
+    font:               "Iosevka 10";
+    padding:            5px 12px;
+    border-radius:      6px;
+    border:             1px solid;
+    border-color:       @border-subtle;
+}
+
+button selected {
+    background-color:   @selected-bg;
+    text-color:         @accent;
+    border-color:       @accent-dim;
+}
