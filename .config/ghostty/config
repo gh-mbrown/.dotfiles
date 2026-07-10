@@ -1,9 +1,9 @@
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-theme = Ayu
+theme = Catppuccin Mocha
 font-size = 12
-background-opacity = 0.6
+background-opacity = 1
 shell-integration = fish
 shell-integration-features = no-cursor
 cursor-style = block

@@ -59,22 +59,6 @@ window#waybar {
     padding: 8 16px;
 }
 
-#workspaces,
-#window,
-#clock,
-#cpu,
-#memory,
-#battery,
-#network,
-#pulseaudio,
-#tray {
-    border-right: 1px solid @border-subtle
-}
-
-#tray {
-    border-right: none
-}
-
 /* ── Workspaces ───────────────────────────────────────────────── */
 #workspaces {
     padding: 0 4px;
