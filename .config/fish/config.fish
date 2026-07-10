@@ -1,3 +1,4 @@
+set fish_greeting
 if test -f $HOME/.config/fish/vars.fish
     source $HOME/.config/fish/vars.fish
 end

@@ -1,9 +1,8 @@
-alias ls='eza -al --color=always --group-directories-first --icons' # preferred listing
-alias la='eza -a --color=always --group-directories-first --icons'  # all files and dirs
-alias ll='eza -l --color=always --group-directories-first --icons'  # long format
-alias lt='eza -aT --color=always --group-directories-first --icons' # tree listing
-alias l.="eza -a | grep -e '^\.'"                                     # show only dotfiles
-alias l="eza -al --color=always --icons"
+alias la="ls -al --color=always"
+alias ll="ls -l --color=always"
+alias lt="ls -aT --color=always"
+alias l.="ls -a | grep -e '^\.'"
+alias l="ls -al --color=always"
 alias grubup="sudo grub-mkconfig -o /boot/grub/grub.cfg"
 alias fixpacman="sudo rm /var/lib/pacman/db.lck"
 alias tarnow='tar -acf '
@@ -23,14 +22,8 @@ alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
 alias hw='hwinfo --short'                                   # Hardware Info
 alias big="expac -H M '%m\t%n' | sort -h | nl"              # Sort installed packages according to size in MB
-alias gitpkg='pacman -Q | grep -i "\-git" | wc -l'          # List amount of -git packages
-alias update='sudo pacman -Syu'
-alias mirror="sudo cachyos-rate-mirrors"
-alias apt='man pacman'
-alias apt-get='man pacman'
 alias please='sudo'
 alias tb='nc termbin.com 9999'
-alias cleanup='sudo pacman -Rns (pacman -Qtdq)'
 alias jctl="journalctl -p 3 -xb"
 alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
 alias vim "nvim"

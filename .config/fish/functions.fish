@@ -1,6 +1,6 @@
-function fish_greeting
-    fastfetch
-end
+# function fish_greeting
+#     fastfetch
+# end
 function __history_previous_command
   switch (commandline -t)
   case "!"
