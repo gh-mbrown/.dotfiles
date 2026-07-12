@@ -1,9 +1,9 @@
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-theme = Catppuccin Mocha
+theme = Nord
 font-size = 12
-background-opacity = 1
+background-opacity = 0.85
 shell-integration = fish
 shell-integration-features = no-cursor
 cursor-style = block

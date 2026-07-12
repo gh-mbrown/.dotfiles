@@ -1,4 +1,4 @@
-//@theme "catppuccin-mocha"
+//@theme "icy-mountain"
 configuration {
 /*	modes: "window,drun,run,ssh";*/
 /*	font: "mono 12";*/
@@ -168,4 +168,6 @@ configuration {
   }
 }
 
-@theme "/home/mbrown/.config/rofi/themes/catppuccin-mocha.rasi"
+//@theme "/home/mbrown/.config/rofi/themes/catppuccin-mocha.rasi"
+
+@theme "/home/mbrown/.config/rofi/themes/icy-mountain.rasi"

@@ -1,26 +1,18 @@
-# Catppuccin Mocha — Dunst Theme
-# Matches the waybar / rofi / hyprland Catppuccin Mocha setup.
-#
-# Place in: ~/.config/dunst/dunstrc
-
 [global]
     monitor = 0
     follow = mouse
-
     width = (300, 420)
-    height = 130
+    height = (0, 130)
     origin = top-right
-    offset = 12, 42
+    offset = 12x42
     scale = 0
     notification_limit = 5
-
     progress_bar = true
     progress_bar_height = 10
     progress_bar_frame_width = 0
     progress_bar_min_width = 150
     progress_bar_max_width = 300
     progress_bar_corner_radius = 6
-
     indicate_hidden = yes
     transparency = 8
     separator_height = 2
@@ -28,11 +20,10 @@
     horizontal_padding = 14
     text_icon_padding = 10
     frame_width = 1
-    frame_color = "#313244"
+    frame_color = "#4C566A"
     separator_color = frame
     sort = yes
     idle_threshold = 120
-
     font = Iosevka 11
     line_height = 2
     markup = full
@@ -45,72 +36,60 @@
     stack_duplicates = true
     hide_duplicate_count = false
     show_indicators = yes
-
     icon_position = left
     min_icon_size = 36
     max_icon_size = 64
     icon_path = /usr/share/icons/Adwaita/symbolic/status/:/usr/share/icons/Adwaita/symbolic/devices/
-
     sticky_history = yes
     history_length = 20
-
-    dmenu = rofi -dmenu -p dunst -theme catppuccin-mocha
+    dmenu = rofi -dmenu -p dunst -theme icy-mountain 
     browser = xdg-open
-
     always_run_script = true
     title = Dunst
     class = Dunst
     corner_radius = 12
     ignore_dbusclose = false
-
     force_xwayland = false
     mouse_left_click = close_current
     mouse_middle_click = do_action, close_current
     mouse_right_click = close_all
-
 [experimental]
     per_monitor_dpi = false
-
 [urgency_low]
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#313244"
+    background = "#2E3440"
+    foreground = "#D8DEE9"
+    frame_color = "#4C566A"
     timeout = 5
     icon = dialog-information
-
 [urgency_normal]
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#cba6f7"
+    background = "#2E3440"
+    foreground = "#D8DEE9"
+    frame_color = "#81A1C1"
     timeout = 8
     icon = dialog-information
-
 [urgency_critical]
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#f38ba8"
+    background = "#2E3440"
+    foreground = "#D8DEE9"
+    frame_color = "#BF616A"
     timeout = 0
     icon = dialog-warning
-
 # ── Per-app rules ─────────────────────────────────────────────────
-
 [volume]
     appname = "*volume*"
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#89b4fa"
+    background = "#2E3440"
+    foreground = "#D8DEE9"
+    frame_color = "#88C0D0"
     timeout = 2
-
 [battery_warning]
     appname = "*battery*"
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#f9e2af"
+    background = "#2E3440"
+    foreground = "#D8DEE9"
+    frame_color = "#EBCB8B"
     timeout = 6
-
 [screenshot]
     appname = "*screenshot*"
-    background = "#1e1e2e"
-    foreground = "#cdd6f4"
-    frame_color = "#a6e3a1"
+    background = "#2E3440"
+    foreground = "#D8DEE9"
+    frame_color = "#A3BE8C"
     timeout = 4
+

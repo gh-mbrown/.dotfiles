@@ -3,7 +3,7 @@
 set -l script_path (status filename)
 set -g DOTFILES_DIR (cd (dirname (realpath $script_path)); and pwd)
 set -g BACKUP_DIR "$HOME/.dotfiles-backup"(date +%Y%m%d-%H%M%S)
-set -g IGNORE .git .gitignore .gitmodules deploy.fish deploy.sh
+set -g IGNORE .git .gitignore .gitmodules deploy.fish deploy.sh deploy.nu
 set -g EXPAND_DIRS .config/
 
 argparse dry-run force h/help -- $argv

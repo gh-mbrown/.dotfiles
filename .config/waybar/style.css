@@ -6,20 +6,20 @@
  */
 
 /* ── Palette ──────────────────────────────────────────────────── */
-@define-color bg-deep       #11111b; /* crust    */
-@define-color bg-mid        #181825; /* mantle   */
-@define-color bg-surface    #1e1e2e; /* base     */
-@define-color border-subtle #313244; /* surface0 */
-@define-color border-bright #45475a; /* surface1 */
-@define-color fg-primary    #cdd6f4; /* text     */
-@define-color fg-secondary  #a6adc8; /* subtext0 */
-@define-color fg-dim        #6c7086; /* overlay0 */
-@define-color accent        #cba6f7; /* mauve    */
-@define-color accent-dim    #b4befe; /* lavender */
-@define-color urgent        #f38ba8; /* red      */
-@define-color warning       #f9e2af; /* yellow   */
-@define-color good          #a6e3a1; /* green    */
-@define-color info          #89b4fa; /* blue     */
+@define-color bg-deep       #2e3440; /* crust    */
+@define-color bg-mid        #3b4252; /* mantle   */
+@define-color bg-surface    #434c5e; /* base     */
+@define-color border-subtle #4c566a; /* surface0 */
+@define-color border-bright #616e88; /* surface1 */
+@define-color fg-primary    #d8dee9; /* text     */
+@define-color fg-secondary  #e5e9f0; /* subtext0 */
+@define-color fg-dim        #eceff4; /* overlay0 */
+@define-color accent        #8fbcbb; /* mauve    */
+@define-color accent-dim    #88c0d0; /* lavender */
+@define-color urgent        #81a1c1; /* red      */
+@define-color warning       #5e81ac; /* yellow   */
+@define-color good          #bf616a; /* green    */
+@define-color info          #d08770; /* blue     */
 
 /* ── Base ─────────────────────────────────────────────────────── */
 * {

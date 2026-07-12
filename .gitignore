@@ -2,3 +2,8 @@
 !.tmux/plugins/tpm
 !.tmux/plugins/tpm/**
 .config/nushell/history.txt
+.config/cachyos-hello.json
+.config/cachyos
+.config/mozilla
+.config/spotify
+.config/dconf

@@ -9,25 +9,25 @@
 
 * {
     /* ── Palette ─────────────────────────────────────────────── */
-    bg-deep:        #0b1220;   /* deep night sky at zenith        */
-    bg-mid:         #111c30;   /* shadowed snow / mid-tone blue   */
-    bg-surface:     #172540;   /* elevated surface                */
-    bg-entry:       #1a2d4e;   /* input field                     */
+    bg-deep:        #2e3440;   /* deep night sky at zenith        */
+    bg-mid:         #3b4252;   /* shadowed snow / mid-tone blue   */
+    bg-surface:     #434c5e;   /* elevated surface                */
+    bg-entry:       #4c566a;   /* input field                     */
 
-    border-subtle:  #2a4070;   /* distant ridge silhouette        */
-    border-bright:  #3d6fa8;   /* crisp horizon glow              */
+    border-subtle:  #d8dee9;   /* distant ridge silhouette        */
+    border-bright:  #616e88;   /* crisp horizon glow              */
 
-    fg-primary:     #dce9f7;   /* snow-light white text           */
-    fg-secondary:   #7aa3cc;   /* misty-blue secondary text       */
-    fg-placeholder: #3d6070;   /* cloud-haze placeholder          */
+    fg-primary:     #e5e9f0;   /* snow-light white text           */
+    fg-secondary:   #eceff4;   /* misty-blue secondary text       */
+    fg-placeholder: #8fbcbb;   /* cloud-haze placeholder          */
 
-    accent:         #c0773a;   /* auburn hair / warm sun accent   */
-    accent-dim:     #8a4f22;   /* deeper ember                    */
+    accent:         #88c0d0;   /* auburn hair / warm sun accent   */
+    accent-dim:     #81a1c1;   /* deeper ember                    */
     accent-glow:    rgba(192,119,58,0.18);
 
-    selected-bg:    #1e3a60;
-    selected-fg:    #f0f6ff;
-    hover-bg:       #162e50;
+    selected-bg:    #5e81ac;
+    selected-fg:    #a3be8c;
+    hover-bg:       #d08770;
 
     /* ── Resets ──────────────────────────────────────────────── */
     background-color:   transparent;

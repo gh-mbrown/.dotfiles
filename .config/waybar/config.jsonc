@@ -9,7 +9,6 @@
 
     "modules-left": [
         "hyprland/workspaces",
-        "hyprland/window"
     ],
 
     "modules-center": [
@@ -20,29 +19,28 @@
         "pulseaudio",
         "network",
         "memory",
-        "cpu"
+        "cpu",
+        "battery"
     ],
 
     "hyprland/workspaces": {
         "format": "{icon}",
         "format-icons": {
-            "1": "󰲠",
-            "2": "󰲢",
-            "3": "󰲤",
-            "4": "󰲦",
-            "5": "󰲨",
-            "urgent": "󱓻",
-            "active": "󰮯",
-            "default": "󰊠"
+            "1": "[1]",
+            "2": "[2]",
+            "3": "[3]",
+            "4": "[4]",
+            "5": "[5]",
+            "6": "[6]",
+            "7": "[7]",
+            "8": "[8]",
+            "9": "[9]",
+            "urgent": "[!]",
+            "active": "[C]",
+            "default": "[D]"
         },
         "on-click": "activate",
         "sort-by-number": true
-    },
-
-    "hyprland/window": {
-        "format": "  {title}",
-        "max-length": 50,
-        "separate-outputs": true
     },
 
     "clock": {
