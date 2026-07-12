@@ -16,7 +16,13 @@ return {
         keymaps = {
             ["<leader>op"] = "actions.preview",
             ["<leader>oh"] = "actions.toggle_hidden",
-            ["<leader>oc"] = "actions.close"
+            ["<leader>oc"] = "actions.close",
+            ["<C-l>"] = function ()
+                vim.cmd.wincmd("l")
+            end,
+            ["<C-h>"] = function ()
+                vim.cmd.wincmd("h")
+            end
         },
     },
     keys = {

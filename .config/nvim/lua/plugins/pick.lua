@@ -31,29 +31,34 @@ return {
         end
         },
         {
-            "<leader>ph", function ()
-                require("mini.pick").builtin.help()
-            end
+            "<leader>ff", function()
+            require("mini.pick").builtin.files({ tool = "rg" })
+        end
         },
         {
-            "<leader>pb", function ()
-                require("mini.pick").builtin.buffers()
-            end
+            "<leader>ph", function()
+            require("mini.pick").builtin.help()
+        end
         },
         {
-            "<leader>/", function ()
-                require("mini.pick").builtin.grep_live()
-            end
+            "<leader>pb", function()
+            require("mini.pick").builtin.buffers()
+        end
         },
         {
-            "<leader>pt", function ()
-                require("mini.extra").pickers.treesitter()
-            end
+            "<leader>/", function()
+            require("mini.pick").builtin.grep_live()
+        end
         },
         {
-            "<leader>gb", function ()
-                require("mini.extra").pickers.git_branches()
-            end
+            "<leader>pt", function()
+            require("mini.extra").pickers.treesitter()
+        end
+        },
+        {
+            "<leader>gb", function()
+            require("mini.extra").pickers.git_branches()
+        end
         }
     },
     cond = not vim.g.vscode

@@ -87,9 +87,9 @@ code.update_config({
         "workbench.layoutControl.enabled",
         "workbench.notifications.showInTitleBar",
         "workbench.activityBar.location",
+        "workbench.editor.enablePreviewFromQuickOpen",
         "workbench.colorTheme",
         "workbench.iconTheme",
-        "workbench.editor.enablePreviewFromQuickOpen"
     },
     {
         "off",
@@ -107,9 +107,9 @@ code.update_config({
         false,
         false,
         "hidden",
-        "Catppuccin Mocha",
-        "catppuccin-mocha",
-        false
+        false,
+        "Nord",
+        "material-icon-theme"
     }, "global")
 code.update_config({
         "window.titleBarStyle",
@@ -174,22 +174,6 @@ code.update_config({
         true,
         "none",
     }, "global")
--- code.update_config({
---     "[python]",
---     "python.analysis.typeCheckingMode",
---     "powershell.integratedConsole.startInBackground",
--- },
--- {
---     {
---
---         ["diffeditor.ignoreTrimWhitespace"] = false,
---         ["editor.defaultColorDecorators"] = "never",
---         ["editor.formatOnType"] = false,
---         ["editor.wordBasedSuggestions"] = "off",
---     },
---     "standard",
---     true
--- }, "global")
 code.update_config({
         "breadcrumbs.enabled",
         "chat.titleBar.signIn.enabled",
