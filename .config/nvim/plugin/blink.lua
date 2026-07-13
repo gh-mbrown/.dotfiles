@@ -47,7 +47,7 @@ vim.api.nvim_create_autocmd("InsertEnter", {
                 },
             },
             fuzzy = {
-                implementation = "rust",
+                implementation = vim.fn.has("win32") == 0 and "rust" or "lua",
             },
         })
     end

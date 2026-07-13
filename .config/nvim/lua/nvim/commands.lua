@@ -79,16 +79,28 @@ end
 
 local function clean_plugins()
     vim.iter(vim.pack.get())
-    :filter(function (p)
-        return not p.active
-    end)
-    :map(function (p)
-        return p.spec.name
-    end)
-    :each(function (p)
-        local input = vim.fn.input("Remove the plugin " .. p .. " y/n: ")
-        if input == "y" then vim.pack.del({p}) end
-    end)
+        :filter(function(p)
+            return not p.active
+        end)
+        :map(function(p)
+            return p.spec.name
+        end)
+        :each(function(p)
+            local input = vim.fn.input("Remove the plugin " .. p .. " y/n: ")
+            if input == "y" then vim.pack.del({ p }) end
+        end)
+end
+
+local function list_plugins()
+    require("utils").buffer.list_to_buffer(vim.iter(vim.pack.get())
+        :filter(function(p)
+            return p.active
+        end)
+        :map(function(p)
+            local s = string.gsub(p.spec.src, GIT_ROOT, "")
+            return s
+        end)
+        :totable())
 end
 
 vim.api.nvim_create_user_command("OpenPreviousBuffer", open_previous_buffer, {})
@@ -96,3 +108,4 @@ vim.api.nvim_create_user_command("CloseBuffer", close_buffer, {})
 vim.api.nvim_create_user_command("OpenTerminal", open_terminal, {})
 vim.api.nvim_create_user_command("UpdatePlugins", update_plugins, {})
 vim.api.nvim_create_user_command("CleanPlugins", clean_plugins, {})
+vim.api.nvim_create_user_command("ListPlugins", list_plugins, {})

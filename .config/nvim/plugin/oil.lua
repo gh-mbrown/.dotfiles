@@ -1,14 +1,13 @@
 vim.pack.add({
         { src = GIT_ROOT .. "stevearc/oil.nvim" },
-        { src = GIT_ROOT .. "nvim-mini/mini.icons" },
     },
     {
         confirm = false,
     })
 
 local oil = require("oil")
-if not package.loaded["mini.icons"] then require("mini.icons").setup({}) end
 oil.setup({
+    columns = {},
     delete_to_trash = true,
     view_options = {
         show_hidden = true,
