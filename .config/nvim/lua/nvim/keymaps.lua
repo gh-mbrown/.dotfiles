@@ -1,12 +1,11 @@
 vim.keymap.set("v", "<leader>y", '"+y')
+vim.keymap.set("n", "<leader>rr", vim.cmd.restart)
 vim.keymap.set("n", "<leader>up", vim.cmd.UpdatePlugins, {
     desc = "Update Plugins"
 })
+vim.keymap.set("n", "<leader>cp", vim.cmd.CleanPlugins)
 vim.keymap.set("n", "<leader>bd", vim.cmd.CloseBuffer, {
     desc = "Close Buffer"
-})
-vim.keymap.set("n", "<leader>bc", vim.cmd.CloseBufferToOil, {
-    desc = "Close Buffer To Oil"
 })
 vim.keymap.set("n", "<leader>bp", vim.cmd.OpenPreviousBuffer, {
     desc = "Open Previous Buffer"

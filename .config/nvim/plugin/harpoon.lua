@@ -1,0 +1,37 @@
+vim.pack.add({
+        { src = GIT_ROOT .. "ThePrimeagen/harpoon", version = "harpoon2" },
+        { src = GIT_ROOT .. "nvim-lua/plenary.nvim" },
+    },
+    {
+        confirm = false,
+        load = function() end,
+    })
+
+local loaded = false
+
+local function harpoon_load()
+    if loaded then return end
+    loaded = true
+    vim.cmd.packadd("harpoon")
+    vim.cmd.packadd("plenary.nvim")
+    require("harpoon").setup({
+        settings = {
+            save_on_toggle = true,
+        },
+    })
+end
+
+vim.keymap.set("n", "<leader>hh", function ()
+    harpoon_load()
+    require("harpoon").ui:toggle_quick_menu(require("harpoon"):list())
+end)
+vim.keymap.set("n", "<leader>ha", function ()
+    harpoon_load()
+    require("harpoon"):list():add()
+end)
+for i = 1, 9 do
+    vim.keymap.set("n", "<leader>h" .. i, function ()
+        harpoon_load()
+        require("harpoon"):list():select(i)
+    end)
+end

@@ -23,18 +23,6 @@ local function open_previous_buffer()
         end))
 end
 
-local function close_buffer_to_oil()
-    local ok, oil = pcall(require, "oil")
-    local buf = vim.fn.bufnr("%")
-    vim.print(buf)
-    if not ok then
-        vim.cmd.Explore()
-    else
-        oil.open()
-    end
-    vim.api.nvim_buf_delete(buf, { force = vim.bo[buf].buftype == "terminal" })
-end
-
 local function close_buffer()
     local buf = vim.fn.bufnr("%")
 
@@ -50,11 +38,8 @@ local function close_buffer()
         open_previous_buffer()
     else
         local ok, oil = pcall(require, "oil")
-        if not ok then
-            vim.cmd.Explore()
-        else
-            oil.open()
-        end
+        local func = ok and oil.open or vim.cmd.Explore
+        func()
     end
 
     vim.api.nvim_buf_delete(buf, { force = buf_type == "terminal" })
@@ -81,7 +66,33 @@ local function open_terminal()
     end
 end
 
+local function update_plugins()
+    vim.iter(vim.pack.get())
+        :filter(function(p)
+            return p.active
+        end)
+        :map(function(p)
+            return { p.spec.name }
+        end)
+        :each(vim.pack.update)
+end
+
+local function clean_plugins()
+    vim.iter(vim.pack.get())
+    :filter(function (p)
+        return not p.active
+    end)
+    :map(function (p)
+        return p.spec.name
+    end)
+    :each(function (p)
+        local input = vim.fn.input("Remove the plugin " .. p .. " y/n: ")
+        if input == "y" then vim.pack.del({p}) end
+    end)
+end
+
 vim.api.nvim_create_user_command("OpenPreviousBuffer", open_previous_buffer, {})
 vim.api.nvim_create_user_command("CloseBuffer", close_buffer, {})
-vim.api.nvim_create_user_command("CloseBufferToOil", close_buffer_to_oil, {})
 vim.api.nvim_create_user_command("OpenTerminal", open_terminal, {})
+vim.api.nvim_create_user_command("UpdatePlugins", update_plugins, {})
+vim.api.nvim_create_user_command("CleanPlugins", clean_plugins, {})
