@@ -4,6 +4,7 @@ vim.keymap.set("n", "<leader>up", vim.cmd.UpdatePlugins, {
     desc = "Update Plugins"
 })
 vim.keymap.set("n", "<leader>cp", vim.cmd.CleanPlugins)
+vim.keymap.set("n", "<leader>lp", vim.cmd.ListPlugins)
 vim.keymap.set("n", "<leader>bd", vim.cmd.CloseBuffer, {
     desc = "Close Buffer"
 })

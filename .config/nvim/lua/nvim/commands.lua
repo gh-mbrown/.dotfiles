@@ -12,7 +12,7 @@ local function bufs_by_last_access()
             return vim.api.nvim_buf_is_valid(b) and vim.bo[b].buflisted
         end)
         :totable(), function(x, y)
-            return (buf_access_time[x] or 0) > (buf_access_time[y] or 0)
+            return (buf_access_time[x] or 0) < (buf_access_time[y] or 0)
         end)
 end
 
@@ -36,13 +36,11 @@ local function close_buffer()
 
     if #buffers > 0 then
         open_previous_buffer()
+        vim.api.nvim_buf_delete(buf, { force = buf_type == "terminal" })
     else
-        local ok, oil = pcall(require, "oil")
-        local func = ok and oil.open or vim.cmd.Explore
-        func()
+        vim.notify("Last Buffer", vim.log.levels.WARN)
     end
 
-    vim.api.nvim_buf_delete(buf, { force = buf_type == "terminal" })
 end
 
 local function open_terminal()
@@ -83,12 +81,9 @@ local function clean_plugins()
             return not p.active
         end)
         :map(function(p)
-            return p.spec.name
+            return { p.spec.name }
         end)
-        :each(function(p)
-            local input = vim.fn.input("Remove the plugin " .. p .. " y/n: ")
-            if input == "y" then vim.pack.del({ p }) end
-        end)
+        :each(vim.pack.del)
 end
 
 local function list_plugins()

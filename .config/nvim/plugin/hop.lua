@@ -1,7 +1,6 @@
 vim.pack.add({
         { src = GIT_ROOT .. "smoka7/hop.nvim" },
     },
-
     {
         confirm = false,
         load = function() end,
