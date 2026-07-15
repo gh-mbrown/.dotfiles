@@ -1,13 +1,27 @@
 vim.pack.add({
-        { src = GIT_ROOT .. "shaunsingh/nord.nvim" },
+        { src = GIT_ROOT .. "nordtheme/vim" },
     },
     {
         confirm = false,
     })
 
-vim.g.nord_disable_background = not vim.g.neovide
-vim.g.nord_cursorline_transparent = not vim.g.neovide
-require("nord").set()
-local cursor = vim.api.nvim_get_hl(0, { name = "CursorLine" })
+vim.cmd.colorscheme("nord")
+vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
 vim.api.nvim_set_hl(0, "CursorLine", { bg = "none" })
-vim.api.nvim_set_hl(0, "Visual", cursor)
+vim.api.nvim_set_hl(0, "Visual", { bg = "#616e88" })
+vim.api.nvim_set_hl(0, "HopNextKey", (function()
+    local hi = vim.api.nvim_get_hl(0, { name = "@variable" })
+    hi.bold = true
+    return hi
+end)())
+vim.api.nvim_set_hl(0, "HopNextKey1", (function()
+    local hi = vim.api.nvim_get_hl(0, { name = "Function" })
+    hi.bold = true
+    return hi
+end)())
+vim.api.nvim_set_hl(0, "HopNextKey2", (function()
+    local hi = vim.api.nvim_get_hl(0, { name = "@variable" })
+    hi.bold = true
+    return hi
+end)())

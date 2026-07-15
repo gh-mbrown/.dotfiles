@@ -31,8 +31,6 @@ vim.opt.updatetime = 50
 vim.o.winborder = "rounded"
 vim.opt.wrap = true
 vim.opt.guicursor = "n-v-c-i:block"
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
 vim.diagnostic.config({
     virtual_text = {
         spacing = 4,

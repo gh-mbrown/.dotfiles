@@ -8,6 +8,11 @@ vim.keymap.set("n", "<leader>lp", vim.cmd.ListPlugins)
 vim.keymap.set("n", "<leader>bd", vim.cmd.CloseBuffer, {
     desc = "Close Buffer"
 })
+vim.keymap.set("n", "<leader>bc", function()
+    local buf = vim.fn.bufnr("%")
+    vim.cmd.Ex()
+    vim.api.nvim_buf_delete(buf, { force = vim.bo[buf].buftype == "terminal" })
+end)
 vim.keymap.set("n", "<leader>bp", vim.cmd.OpenPreviousBuffer, {
     desc = "Open Previous Buffer"
 })
