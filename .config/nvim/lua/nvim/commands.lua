@@ -40,15 +40,14 @@ local function close_buffer()
     else
         vim.notify("Last Buffer", vim.log.levels.WARN)
     end
-
 end
 
 local function open_terminal()
     local terms = vim.iter(vim.api.nvim_list_bufs())
         :filter(function(b)
             return vim.api.nvim_buf_is_valid(b) and vim.bo[b].buflisted and vim.bo[b].buftype == "terminal"
-        end):
-        map(vim.fn.bufname)
+        end)
+        :map(vim.fn.bufname)
         :totable()
 
     if #terms > 1 then
