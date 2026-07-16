@@ -8,7 +8,7 @@ vim.pack.add({
 
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
     once = true,
-    callback = function ()
+    callback = function()
         vim.cmd.packadd("nvim-treesitter")
         local ts = require("nvim-treesitter")
 
@@ -33,8 +33,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
         vim.keymap.set("n", "<leader>tl", function()
             require("utils").buffer.list_to_buffer(ts.get_installed())
         end)
-        vim.keymap.set("n", "<leader>ti", vim.cmd.InspectTree)
-        vim.keymap.set("n", "<leader>te", vim.cmd.EditQuery)
+        vim.keymap.set("n", "<leader>ti", "<cmd>InspectTree<CR>")
+        vim.keymap.set("n", "<leader>te", "<cmd>EditQuery<CR>")
     end
 })
-

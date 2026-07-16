@@ -1,11 +1,11 @@
 vim.keymap.set("v", "<leader>y", '"+y')
-vim.keymap.set("n", "<leader>rr", vim.cmd.restart)
-vim.keymap.set("n", "<leader>up", vim.cmd.UpdatePlugins, {
+vim.keymap.set("n", "<leader>rr", "<cmd>restart<CR>")
+vim.keymap.set("n", "<leader>up", "<cmd>UpdatePlugins<CR>", {
     desc = "Update Plugins"
 })
-vim.keymap.set("n", "<leader>cp", vim.cmd.CleanPlugins)
-vim.keymap.set("n", "<leader>lp", vim.cmd.ListPlugins)
-vim.keymap.set("n", "<leader>bd", vim.cmd.CloseBuffer, {
+vim.keymap.set("n", "<leader>cp", "<cmd>CleanPlugins<CR>")
+vim.keymap.set("n", "<leader>lp", "<cmd>ListPlugins<CR>")
+vim.keymap.set("n", "<leader>bd", "<cmd>CloseBuffer<CR>", {
     desc = "Close Buffer"
 })
 vim.keymap.set("n", "<leader>bc", function()
@@ -13,36 +13,29 @@ vim.keymap.set("n", "<leader>bc", function()
     vim.cmd.Ex()
     vim.api.nvim_buf_delete(buf, { force = vim.bo[buf].buftype == "terminal" })
 end)
-vim.keymap.set("n", "<leader>bp", vim.cmd.OpenPreviousBuffer, {
+vim.keymap.set("n", "<leader>bp", "<cmd>OpenPreviousBuffer<CR>", {
     desc = "Open Previous Buffer"
 })
-vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action)
-vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, {
-    desc = "Rename Action"
-})
-vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, {
-    desc = "Format Code"
-})
-vim.keymap.set("n", "<leader>cl", function() vim.cmd.checkhealth("vim.lsp") end, {
+vim.keymap.set("n", "<leader>cl", "<cmd>checkhealth vim.lsp<CR>", {
     desc = "Check LSP Health"
 })
-vim.keymap.set("n", "<leader>ws", vim.cmd.split, {
+vim.keymap.set("n", "<leader>ws", "<cmd>split<CR>", {
     desc = "Split Screen"
 })
-vim.keymap.set("n", "<leader>wv", vim.cmd.vsplit, {
+vim.keymap.set("n", "<leader>wv", "<cmd>vsplit<CR>", {
     desc = "Split Screen Vertical"
 })
-vim.keymap.set("n", "<leader>wq", vim.cmd.close, {
+vim.keymap.set("n", "<leader>wq", "<cmd>close<CR>", {
     desc = "Close Window"
 })
-vim.keymap.set("n", "<leader>wt", vim.cmd.tabclose, {
+vim.keymap.set("n", "<leader>wt", "<cmd>tabclose<CR>", {
     desc = "Close Tab"
 })
-vim.keymap.set("n", "<leader>ii", vim.cmd.Inspect)
-vim.keymap.set("n", "<leader>tt", vim.cmd.OpenTerminal)
-vim.keymap.set("n", "<leader>tn", vim.cmd.terminal)
-vim.keymap.set("t", "<C-b>", vim.cmd.OpenPreviousBuffer)
-vim.keymap.set("t", "<C-x>", vim.cmd.CloseBuffer)
+vim.keymap.set("n", "<leader>ii", "<cmd>Inspect<CR>")
+vim.keymap.set("n", "<leader>tt", "<cmd>OpenTerminal<CR>")
+vim.keymap.set("n", "<leader>tn", "<cmd>terminal<CR>")
+vim.keymap.set("t", "<C-b>", "<C-\\><C-n>:OpenPreviousBuffer<CR>")
+vim.keymap.set("t", "<C-x>", "<C-\\><C-n>:CloseBuffer<CR>")
 vim.keymap.set("t", "<C-e><C-e>", "<C-\\><C-n>")
 vim.keymap.set("v", "<", "<gv", {
     desc = "Outdent"
@@ -59,7 +52,7 @@ vim.keymap.set("n", ">", ">>", {
 vim.keymap.set("v", "p", "P", {
     desc = "Paste"
 })
-vim.keymap.set("n", "<C-n>", vim.cmd.nohlsearch, {
+vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", {
     desc = "Clear Search"
 })
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", {
@@ -68,19 +61,8 @@ vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", {
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", {
     desc = "Move Lines Up"
 })
-vim.keymap.set("n", "K", vim.lsp.buf.hover, {
-    desc = "Hover LSP Info"
-})
-vim.keymap.set("n", "J", vim.diagnostic.open_float, {
+vim.keymap.set("n", "J", function ()
+    vim.diagnostic.open_float()
+end, {
     desc = "Hover Diagnostic Info"
-})
-vim.api.nvim_create_autocmd("BufEnter", {
-    pattern = "*.go",
-    once = true,
-    callback = function(args)
-        vim.keymap.set("n", "<leader>bse", "oif err != nil {\nreturn err\n}<Esc>", {
-            buf = args.bufnr,
-            desc = "Go: Add Error Check"
-        })
-    end
 })

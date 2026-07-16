@@ -1,60 +1,35 @@
-vim.opt.mouse = "a"
-vim.opt.tabstop = 4
-vim.opt.softtabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.expandtab = true
-vim.opt.autoindent = true
-vim.opt.cindent = true
+vim.o.mouse = "a"
+vim.o.tabstop = 4
+vim.o.softtabstop = 4
+vim.o.shiftwidth = 4
+vim.o.expandtab = true
+vim.o.autoindent = true
+vim.o.cindent = true
 vim.opt.cinoptions = {
     "g0",
     "N-s",
     "t0",
     "(0",
 }
-vim.opt.number = true
-vim.opt.relativenumber = true
-vim.opt.nu = true
-vim.opt.cursorline = true
-vim.opt.splitbelow = true
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.cursorline = true
+vim.o.splitbelow = true
 vim.o.showmode = true
-vim.opt.splitright = true
-vim.opt.incsearch = true
-vim.opt.hlsearch = true
-vim.opt.termguicolors = true
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
-vim.opt.backup = false
-vim.opt.scrolloff = 8
-vim.opt.signcolumn = "yes"
+vim.o.splitright = true
+vim.o.incsearch = true
+vim.o.hlsearch = true
+vim.o.termguicolors = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.o.backup = false
+vim.o.scrolloff = 8
+vim.o.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
-vim.opt.updatetime = 50
+vim.o.updatetime = 50
 vim.o.winborder = "rounded"
-vim.opt.wrap = true
-vim.opt.guicursor = "n-v-c-i:block"
+vim.o.wrap = true
+vim.o.guicursor = "n-v-c-i:block"
 vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro"
-vim.diagnostic.config({
-    virtual_text = {
-        spacing = 4,
-        source = "if_many",
-        prefix = "●",
-    },
-    signs = {
-        text = {
-            [vim.diagnostic.severity.ERROR] = "✘",
-            [vim.diagnostic.severity.WARN] = "▲",
-            [vim.diagnostic.severity.INFO] = "⚠",
-            [vim.diagnostic.severity.HINT] = "⚡",
-        },
-    },
-    underline = true,
-    update_in_insert = false,
-    severity_sort = true,
-    float = {
-        focusable = false,
-        style = "minimal",
-        border = "rounded",
-        source = "always",
-        header = "",
-        prefix = "",
-    },
-})
+vim.g.loaded_fzf = 1
+vim.g.loaded_skim = 1
