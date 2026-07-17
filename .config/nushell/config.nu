@@ -1,13 +1,7 @@
-def greeting [] {
-  fastfetch
-}
-
 # Starts TMUX
 if "TMUX" not-in ($env | columns) and (which tmux | is-not-empty) {
     ^tmux new-session -A -s main
 }
-
-greeting 
 
 $env.config.show_banner = false
 $env.config.buffer_editor = "nvim"

@@ -9,3 +9,5 @@
 .config/dconf
 .config/VSCodium
 .config/micro
+.config/QtProject.conf
+.config/dolphinrc
