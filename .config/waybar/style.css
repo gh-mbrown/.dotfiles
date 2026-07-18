@@ -1,27 +1,18 @@
-/*
- * Catppuccin Mocha — Waybar Theme
- * Matches the catppuccin-mocha rofi theme, hyprland setup, and wallpaper.
- *
- * Place in: ~/.config/waybar/style.css
- */
+@define-color bg-deep       #191724; 
+@define-color bg-mid        #1f1d2e;
+@define-color bg-surface    #26233a;
+@define-color border-subtle #403d52; 
+@define-color border-bright #524f67; 
+@define-color fg-primary    #e0def4; 
+@define-color fg-secondary  #e0def4; 
+@define-color fg-dim        #908caa; 
+@define-color accent        #9ccfd8; 
+@define-color accent-dim    #c4a7e7; 
+@define-color urgent        #eb6f92; 
+@define-color warning       #f6c177; 
+@define-color good          #31748f; 
+@define-color info          #ebbcba; 
 
-/* ── Palette ──────────────────────────────────────────────────── */
-@define-color bg-deep       #2e3440; /* crust    */
-@define-color bg-mid        #3b4252; /* mantle   */
-@define-color bg-surface    #434c5e; /* base     */
-@define-color border-subtle #4c566a; /* surface0 */
-@define-color border-bright #616e88; /* surface1 */
-@define-color fg-primary    #d8dee9; /* text     */
-@define-color fg-secondary  #e5e9f0; /* subtext0 */
-@define-color fg-dim        #eceff4; /* overlay0 */
-@define-color accent        #8fbcbb; /* mauve    */
-@define-color accent-dim    #88c0d0; /* lavender */
-@define-color urgent        #81a1c1; /* red      */
-@define-color warning       #5e81ac; /* yellow   */
-@define-color good          #bf616a; /* green    */
-@define-color info          #d08770; /* blue     */
-
-/* ── Base ─────────────────────────────────────────────────────── */
 * {
     font-family: "Iosevka", "Symbols Nerd Font", monospace;
     font-size: 13px;
@@ -37,7 +28,6 @@ window#waybar {
     margin: 0 4px;
 }
 
-/* ── Three equal-width sections for true centering ───────────── */
 .modules-left,
 .modules-center,
 .modules-right {
@@ -46,7 +36,6 @@ window#waybar {
     margin: 0;
 }
 
-/* Force left and right to equal width so center stays true */
 .modules-left {
     padding: 0 6px;
 }
@@ -59,14 +48,13 @@ window#waybar {
     padding: 8 16px;
 }
 
-/* ── Workspaces ───────────────────────────────────────────────── */
 #workspaces {
     padding: 0 4px;
 }
 
 #workspaces button {
     background: transparent;
-    color: @fg-dim;
+    color: @fg-primary;
     padding: 0 7px;
     border-radius: 8px;
     transition: all 0.15s ease;
@@ -89,7 +77,6 @@ window#waybar {
     background: alpha(@urgent, 0.12);
 }
 
-/* ── Window title ─────────────────────────────────────────────── */
 #window {
     color: @fg-secondary;
     padding: 0 12px;
@@ -97,19 +84,16 @@ window#waybar {
     font-style: italic;
 }
 
-/* ── Clock ────────────────────────────────────────────────────── */
 #clock {
     color: @fg-primary;
     padding: 0 4px;
     letter-spacing: 0.04em;
 }
 
-/* Style the separator dot between time and date */
 #clock .time {
     font-weight: 600;
 }
 
-/* ── Generic right modules ────────────────────────────────────── */
 #cpu,
 #memory,
 #battery,
@@ -128,7 +112,6 @@ window#waybar {
     color: @fg-primary;
 }
 
-/* ── Battery states ───────────────────────────────────────────── */
 #battery.charging {
     color: @good;
 }
@@ -148,17 +131,14 @@ window#waybar {
     100% { opacity: 1; }
 }
 
-/* ── Network ──────────────────────────────────────────────────── */
 #network.disconnected {
     color: @fg-dim;
 }
 
-/* ── Audio ────────────────────────────────────────────────────── */
 #pulseaudio.muted {
     color: @fg-dim;
 }
 
-/* ── Tray ─────────────────────────────────────────────────────── */
 #tray {
     padding: 0 10px;
 }
@@ -172,7 +152,6 @@ window#waybar {
     color: @accent;
 }
 
-/* ── Tooltip ──────────────────────────────────────────────────── */
 tooltip {
     background-color: @bg-deep;
     border: 1px solid @border-subtle;

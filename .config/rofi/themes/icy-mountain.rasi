@@ -1,35 +1,24 @@
-/**
- * Icy Mountain — Rofi Theme
- * Inspired by a cold alpine vista: deep cobalt skies, snow-white peaks,
- * soft cloud mist, and the warm auburn glow of a lone figure above the world.
- *
- * Place in: ~/.config/rofi/themes/icy-mountain.rasi
- * Use with: rofi -show drun -theme icy-mountain
- */
-
 * {
-    /* ── Palette ─────────────────────────────────────────────── */
-    bg-deep:        #2e3440;   /* deep night sky at zenith        */
-    bg-mid:         #3b4252;   /* shadowed snow / mid-tone blue   */
-    bg-surface:     #434c5e;   /* elevated surface                */
-    bg-entry:       #4c566a;   /* input field                     */
+    bg-deep:        #191724;  /* base */
+    bg-mid:         #1f1d2e;  /* surface */
+    bg-surface:     #26233a;  /* overlay */
+    bg-entry:       #403d52;  /* highlight med */
 
-    border-subtle:  #d8dee9;   /* distant ridge silhouette        */
-    border-bright:  #616e88;   /* crisp horizon glow              */
+    border-subtle:  #403d52;  /* highlight med */
+    border-bright:  #524f67;  /* highlight high */
 
-    fg-primary:     #e5e9f0;   /* snow-light white text           */
-    fg-secondary:   #eceff4;   /* misty-blue secondary text       */
-    fg-placeholder: #8fbcbb;   /* cloud-haze placeholder          */
+    fg-primary:     #e0def4;  /* text */
+    fg-secondary:   #e0def4;  /* text */
+    fg-placeholder: #908caa;  /* subtle */
 
-    accent:         #88c0d0;   /* auburn hair / warm sun accent   */
-    accent-dim:     #81a1c1;   /* deeper ember                    */
-    accent-glow:    rgba(192,119,58,0.18);
+    accent:         #9ccfd8;  /* foam */
+    accent-dim:     #c4a7e7;  /* iris */
+    accent-glow:    rgba(235,188,186,0.18); /* rose, glow */
 
-    selected-bg:    #5e81ac;
-    selected-fg:    #a3be8c;
-    hover-bg:       #d08770;
+    selected-bg:    #403d52;  /* highlight med */
+    selected-fg:    #9ccfd8;  /* foam */
+    hover-bg:       #ebbcba;  /* rose */
 
-    /* ── Resets ──────────────────────────────────────────────── */
     background-color:   transparent;
     text-color:         @fg-primary;
     border:             0;
@@ -38,7 +27,6 @@
     spacing:            0;
 }
 
-/* ── Window ──────────────────────────────────────────────────── */
 window {
     width:              520px;
     background-color:   @bg-deep;
@@ -46,14 +34,8 @@ window {
     border-color:       @border-subtle;
     border-radius:      12px;
     padding:            0;
-
-    /* layered shadow for depth — like looking down into cloud cover */
-    // box-shadow:         0 8px 40px rgba(0,0,0,0.7),
-    //                     0 2px 8px  rgba(0,0,0,0.5),
-    //                     inset 0 1px 0 rgba(220,233,247,0.04);
 }
 
-/* ── Main layout ─────────────────────────────────────────────── */
 mainbox {
     background-color:   transparent;
     children:           [ inputbar, listview, message ];
@@ -61,7 +43,6 @@ mainbox {
     spacing:            0;
 }
 
-/* ── Input bar ───────────────────────────────────────────────── */
 inputbar {
     background-color:   @bg-surface;
     border-radius:      12px 12px 0 0;
@@ -97,7 +78,6 @@ entry {
     vertical-align:     0.5;
 }
 
-/* ── List view ───────────────────────────────────────────────── */
 listview {
     background-color:   @bg-mid;
     padding:            8px 0;
@@ -118,7 +98,6 @@ scrollbar {
     margin:             4px 2px;
 }
 
-/* ── Elements ────────────────────────────────────────────────── */
 element {
     background-color:   transparent;
     text-color:         @fg-secondary;
@@ -147,7 +126,6 @@ element normal.active {
 element selected.normal {
     background-color:   @selected-bg;
     text-color:         @selected-fg;
-    /* left-edge accent bar — like the ridge line of a peak */
     border:             0 0 0 2px;
     border-color:       @accent;
 }
@@ -181,10 +159,8 @@ element-text {
     text-color:         inherit;
     font:               "Iosevka 11";
     vertical-align:     0.5;
-    // highlight:          bold @accent;
 }
 
-/* ── Message / error bar ─────────────────────────────────────── */
 message {
     background-color:   @bg-surface;
     border-radius:      0 0 12px 12px;
@@ -198,7 +174,6 @@ textbox {
     vertical-align:     0.5;
 }
 
-/* ── Mode switcher (if used) ─────────────────────────────────── */
 mode-switcher {
     background-color:   @bg-deep;
     border-radius:      0 0 12px 12px;
