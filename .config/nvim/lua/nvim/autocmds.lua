@@ -1,4 +1,3 @@
--- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
     callback = function()
         vim.hl.on_yank()
@@ -13,7 +12,7 @@ vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter" }, {
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
-    callback = function (args)
+    callback = function(args)
         local opts = { buffer = args.buf }
         vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
         vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, opts)
@@ -22,12 +21,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
         vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
         vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
+
+        local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
+        if client:supports_method("textDocument/completion") then
+            vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+        end
     end
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
     once = true,
-    callback = function ()
+    callback = function()
         vim.diagnostic.config({
             virtual_text = {
                 spacing = 4,

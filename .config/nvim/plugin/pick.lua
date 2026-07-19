@@ -27,7 +27,7 @@ local function pick_load()
                 row = math.floor(0.5 * (vim.o.lines - height)),
                 col = math.floor(0.5 * (vim.o.columns - width))
             },
-            prompt_prefix = "-> ",
+            prompt_prefix = "|> ",
             prompt_caret = "󰗧"
         },
         mappings = {
@@ -86,11 +86,11 @@ vim.keymap.set("n", "gr", function()
     pick_load()
     require("mini.extra").pickers.lsp({ scope = "references" })
 end)
-vim.keymap.set("n", "<leader>gb", function ()
+vim.keymap.set("n", "<leader>gb", function()
     pick_load()
     require("mini.extra").pickers.git_branches()
 end)
-vim.keymap.set("n", "<leader>gh", function ()
+vim.keymap.set("n", "<leader>gh", function()
     pick_load()
     require("mini.extra").pickers.git_hunks()
 end)

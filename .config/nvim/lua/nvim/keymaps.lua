@@ -37,6 +37,7 @@ vim.keymap.set("n", "<leader>tn", "<cmd>terminal<CR>")
 vim.keymap.set("t", "<C-b>", "<C-\\><C-n>:OpenPreviousBuffer<CR>")
 vim.keymap.set("t", "<C-x>", "<C-\\><C-n>:CloseBuffer<CR>")
 vim.keymap.set("t", "<C-e><C-e>", "<C-\\><C-n>")
+vim.keymap.set("n", "<leader>oo", "<cmd>Explore<CR>")
 vim.keymap.set("v", "<", "<gv", {
     desc = "Outdent"
 })

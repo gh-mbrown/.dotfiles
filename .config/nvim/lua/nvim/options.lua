@@ -33,3 +33,8 @@ vim.o.guicursor = "n-v-c-i:block"
 vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro"
 vim.g.loaded_fzf = 1
 vim.g.loaded_skim = 1
+vim.o.autocomplete = true
+vim.opt.complete:append("o")
+vim.opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
+vim.o.pumborder = "rounded"
+vim.o.pumheight = 10
