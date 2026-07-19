@@ -6,34 +6,37 @@ vim.pack.add({
         load = function() end
     })
 
+local function new_treesitter()
+    local ts = require("nvim-treesitter")
+    local remaps = {
+        cs = "c_sharp",
+        jsonc = "json",
+        sh = "bash",
+    }
+    local ft = vim.bo.filetype
+    local rft = remaps[ft] or ft
+    if not vim.tbl_contains(ts.get_installed(), rft) and vim.tbl_contains(ts.get_available(), rft) then
+        ts.install({ rft })
+    end
+    pcall(vim.treesitter.start)
+end
+
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
     once = true,
     callback = function()
         vim.cmd.packadd("nvim-treesitter")
-        local ts = require("nvim-treesitter")
 
         vim.api.nvim_create_autocmd("FileType", {
             pattern = "*",
-            callback = function(args)
-                local remaps = {
-                    cs = "c_sharp",
-                    jsonc = "json",
-                    sh = "bash",
-                }
-                local ft = vim.bo.filetype
-                local rft = remaps[ft] or ft
-                if not vim.tbl_contains(ts.get_installed(), rft) and vim.tbl_contains(ts.get_available(), rft) then
-                    ts.install({ rft })
-                end
-                pcall(vim.treesitter.start, args.buf)
-            end
+            callback = new_treesitter
         })
 
         vim.keymap.set("n", "<leader>tu", vim.cmd.TSUpdate)
         vim.keymap.set("n", "<leader>tl", function()
-            require("utils").buffer.list_to_buffer(ts.get_installed())
+            require("utils").buffer.list_to_buffer(require("nvim-treesitter").get_installed())
         end)
         vim.keymap.set("n", "<leader>ti", "<cmd>InspectTree<CR>")
         vim.keymap.set("n", "<leader>te", "<cmd>EditQuery<CR>")
+        new_treesitter()
     end
 })

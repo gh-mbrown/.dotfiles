@@ -1,17 +1,4 @@
-@define-color bg-deep       #191724; 
-@define-color bg-mid        #1f1d2e;
-@define-color bg-surface    #26233a;
-@define-color border-subtle #403d52; 
-@define-color border-bright #524f67; 
-@define-color fg-primary    #e0def4; 
-@define-color fg-secondary  #e0def4; 
-@define-color fg-dim        #908caa; 
-@define-color accent        #9ccfd8; 
-@define-color accent-dim    #c4a7e7; 
-@define-color urgent        #eb6f92; 
-@define-color warning       #f6c177; 
-@define-color good          #31748f; 
-@define-color info          #ebbcba; 
+@import "./themes/rose-pine.css";
 
 * {
     font-family: "Iosevka", "Symbols Nerd Font", monospace;
@@ -22,8 +9,8 @@
 }
 
 window#waybar {
-    background-color: alpha(@bg-deep, 0.92);
-    border: 1px solid @border-subtle;
+    background-color: alpha(@base, 0.92);
+    border: 1px solid @highlightMed;
     border-radius: 10px;
     margin: 0 4px;
 }
@@ -54,7 +41,7 @@ window#waybar {
 
 #workspaces button {
     background: transparent;
-    color: @fg-primary;
+    color: @text;
     padding: 0 7px;
     border-radius: 8px;
     transition: all 0.15s ease;
@@ -62,30 +49,30 @@ window#waybar {
 }
 
 #workspaces button:hover {
-    background: @bg-surface;
-    color: @fg-secondary;
+    background: @overlay;
+    color: @text;
 }
 
 #workspaces button.active {
-    background: @bg-surface;
-    color: @accent;
-    border-bottom: 2px solid @accent;
+    background: @overlay;
+    color: @foam;
+    border-bottom: 2px solid @foam;
 }
 
 #workspaces button.urgent {
-    color: @urgent;
-    background: alpha(@urgent, 0.12);
+    color: @love;
+    background: alpha(@love, 0.12);
 }
 
 #window {
-    color: @fg-secondary;
+    color: @text;
     padding: 0 12px;
     font-size: 12px;
     font-style: italic;
 }
 
 #clock {
-    color: @fg-primary;
+    color: @text;
     padding: 0 4px;
     letter-spacing: 0.04em;
 }
@@ -100,7 +87,7 @@ window#waybar {
 #network,
 #pulseaudio,
 #tray {
-    color: @fg-secondary;
+    color: @text;
     padding: 0 11px;
     transition: color 0.15s ease;
 }
@@ -109,19 +96,19 @@ window#waybar {
 #memory:hover,
 #network:hover,
 #pulseaudio:hover {
-    color: @fg-primary;
+    color: @texxt;
 }
 
 #battery.charging {
-    color: @good;
+    color: @pine;
 }
 
 #battery.warning:not(.charging) {
-    color: @warning;
+    color: @gold;
 }
 
 #battery.critical:not(.charging) {
-    color: @urgent;
+    color: @love;
     animation: blink 1s steps(1) infinite;
 }
 
@@ -132,11 +119,11 @@ window#waybar {
 }
 
 #network.disconnected {
-    color: @fg-dim;
+    color: @subtle;
 }
 
 #pulseaudio.muted {
-    color: @fg-dim;
+    color: @subtle;
 }
 
 #tray {
@@ -149,18 +136,18 @@ window#waybar {
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
-    color: @accent;
+    color: @foam;
 }
 
 tooltip {
-    background-color: @bg-deep;
-    border: 1px solid @border-subtle;
+    background-color: @base;
+    border: 1px solid @highlightMed;
     border-radius: 8px;
-    color: @fg-primary;
+    color: @text;
     font-size: 12px;
     padding: 6px 10px;
 }
 
 tooltip label {
-    color: @fg-primary;
+    color: @text;
 }

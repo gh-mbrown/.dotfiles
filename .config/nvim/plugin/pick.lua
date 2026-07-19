@@ -27,7 +27,8 @@ local function pick_load()
                 row = math.floor(0.5 * (vim.o.lines - height)),
                 col = math.floor(0.5 * (vim.o.columns - width))
             },
-            prompt_prefix = "$ "
+            prompt_prefix = "-> ",
+            prompt_caret = "󰗧"
         },
         mappings = {
             scroll_down = "<C-d>",
@@ -49,7 +50,7 @@ vim.keymap.set("n", "<leader>/", function()
 end)
 vim.keymap.set("n", "<leader>ff", function()
     pick_load()
-    require("mini.pick").builtin.files({ tool = "rg" })
+    require("mini.pick").builtin.files({ tool = "fd" })
 end)
 vim.keymap.set("n", "<leader>ph", function()
     pick_load()

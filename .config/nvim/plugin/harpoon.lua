@@ -36,7 +36,7 @@ vim.keymap.set("n", "<leader>ha", function ()
     require("harpoon"):list():add()
 end)
 for i = 1, 9 do
-    vim.keymap.set("n", "<leader>" .. i, function ()
+    vim.keymap.set("n", "<leader>h" .. i, function ()
         harpoon_load()
         require("harpoon"):list():select(i)
     end)

@@ -14,13 +14,16 @@ require("rose-pine").setup({
             bg = "none"
         },
         MiniPickMatchCurrent = {
-            bg = "base"
+            bg = "love"
         },
         MiniPickPreviewLine = {
-            bg = "base"
+            bg = "love"
         },
         Visual = {
-            bg = "base"
+            bg = "love"
+        },
+        BlinkCmpMenuSelection = {
+            bg = "love"
         }
     }
 })

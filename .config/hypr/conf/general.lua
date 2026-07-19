@@ -1,3 +1,4 @@
+local rose_pine = require("themes.rose-pine")
 hl.config({
     general = {
         gaps_in = 5,
@@ -6,14 +7,16 @@ hl.config({
         col = {
             active_border = {
                 colors = {
-                    "#ebbcba",
-                    "#c4a7e7"
+                    rose_pine.rose,
+                    rose_pine.pine,
+                    rose_pine.love,
+                    rose_pine.iris
                 },
-                angle = 45
+                angle = 90
             },
             inactive_border = {
                 colors = {
-                    "#191724"
+                    rose_pine.muted,
                 }
             }
         },
