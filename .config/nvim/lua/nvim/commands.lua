@@ -103,3 +103,13 @@ vim.api.nvim_create_user_command("OpenTerminal", open_terminal, {})
 vim.api.nvim_create_user_command("UpdatePlugins", update_plugins, {})
 vim.api.nvim_create_user_command("CleanPlugins", clean_plugins, {})
 vim.api.nvim_create_user_command("ListPlugins", list_plugins, {})
+vim.api.nvim_create_user_command("Messages", function()
+    vim.cmd("redir @a")
+    vim.cmd("silent messages")
+    vim.cmd("redir end")
+    vim.cmd("new")
+    vim.cmd("put a")
+    vim.bo.buftype = "nofile"
+    vim.bo.bufhidden = "wipe"
+    vim.bo.filetype = "messages"
+end, {})

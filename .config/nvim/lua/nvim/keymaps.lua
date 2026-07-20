@@ -44,6 +44,7 @@ vim.keymap.set("i", "<CR>", function()
     end
     return "<CR>"
 end, { expr = true })
+vim.keymap.set("n", "<leader>mm", "<cmd>Messages<CR>")
 vim.keymap.set("v", "<", "<gv", {
     desc = "Outdent"
 })
