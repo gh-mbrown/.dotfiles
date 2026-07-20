@@ -91,7 +91,7 @@ local function list_plugins()
             return p.active
         end)
         :map(function(p)
-            local s = string.gsub(p.spec.src, GIT_ROOT, "")
+            local s = string.gsub(p.spec.src, git_root, "")
             return s
         end)
         :totable())

@@ -1,5 +1,5 @@
 vim.pack.add({
-        { src = GIT_ROOT .. "neovim/nvim-lspconfig" },
+        { src = _G.git_root .. "neovim/nvim-lspconfig" },
     },
     {
         confirm = false,

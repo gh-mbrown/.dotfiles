@@ -35,6 +35,9 @@ vim.g.loaded_fzf = 1
 vim.g.loaded_skim = 1
 vim.o.autocomplete = true
 vim.opt.complete:append("o")
-vim.opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
+vim.opt.completeopt = { "menuone", "noinsert", "popup", "fuzzy" }
 vim.o.pumborder = "rounded"
 vim.o.pumheight = 10
+vim.o.wildoptions = "pum,fuzzy"
+vim.o.wildmode = "noselect:lastused,full"
+vim.o.wildignorecase = true

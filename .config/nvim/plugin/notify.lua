@@ -1,5 +1,5 @@
 vim.pack.add({
-    { src = GIT_ROOT .. "nvim-mini/mini.notify" }
+    { src = _G.git_root .. "nvim-mini/mini.notify" }
 },
 {
     confirm = false,

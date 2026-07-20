@@ -24,7 +24,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
         local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
         if client:supports_method("textDocument/completion") then
-            vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+            vim.lsp.completion.enable(true, client.id, args.buf, {
+                autotrigger = true,
+            })
         end
     end
 })
@@ -61,7 +63,22 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 })
 
+vim.api.nvim_create_autocmd("CmdlineChanged", {
+    callback = function()
+        if vim.fn.wildmenumode() == 0 then
+            vim.fn.wildtrigger()
+        end
+    end
+})
+
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     pattern = ".fish_profile",
     command = "setfiletype fish"
+})
+
+vim.api.nvim_create_autocmd("UIEnter", {
+    callback = function()
+        local elapsed_ms = (vim.loop.hrtime() - _G.start_hrtime) / 1e6
+        vim.notify(("Time to start: %.2fms"):format(elapsed_ms))
+    end
 })

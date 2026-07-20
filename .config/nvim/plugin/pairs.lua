@@ -1,5 +1,5 @@
 vim.pack.add({
-    { src = GIT_ROOT .. "nvim-mini/mini.pairs" },
+    { src = _G.git_root .. "nvim-mini/mini.pairs" },
 },
 {
     confirm = false,

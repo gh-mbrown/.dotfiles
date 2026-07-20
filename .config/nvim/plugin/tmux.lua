@@ -1,5 +1,5 @@
 vim.pack.add({
-    { src = GIT_ROOT .. "christoomey/vim-tmux-navigator" },
+    { src = _G.git_root .. "christoomey/vim-tmux-navigator" },
 },
 {
     confirm = false,

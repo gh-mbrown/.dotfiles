@@ -38,6 +38,12 @@ vim.keymap.set("t", "<C-b>", "<C-\\><C-n>:OpenPreviousBuffer<CR>")
 vim.keymap.set("t", "<C-x>", "<C-\\><C-n>:CloseBuffer<CR>")
 vim.keymap.set("t", "<C-e><C-e>", "<C-\\><C-n>")
 vim.keymap.set("n", "<leader>oo", "<cmd>Explore<CR>")
+vim.keymap.set("i", "<CR>", function()
+    if vim.fn.pumvisible() == 1 then
+        return "<C-e><CR>"
+    end
+    return "<CR>"
+end, { expr = true })
 vim.keymap.set("v", "<", "<gv", {
     desc = "Outdent"
 })
@@ -62,7 +68,7 @@ vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", {
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", {
     desc = "Move Lines Up"
 })
-vim.keymap.set("n", "J", function ()
+vim.keymap.set("n", "J", function()
     vim.diagnostic.open_float()
 end, {
     desc = "Hover Diagnostic Info"

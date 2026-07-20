@@ -1,5 +1,5 @@
 vim.pack.add({
-        { src = GIT_ROOT .. "smoka7/hop.nvim" },
+        { src = _G.git_root .. "smoka7/hop.nvim" },
     },
     {
         confirm = false,

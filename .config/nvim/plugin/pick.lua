@@ -1,7 +1,7 @@
 vim.pack.add({
-        { src = GIT_ROOT .. "nvim-mini/mini.pick" },
-        { src = GIT_ROOT .. "nvim-mini/mini.extra" },
-        { src = GIT_ROOT .. "nvim-mini/mini.icons" },
+        { src = _G.git_root .. "nvim-mini/mini.pick" },
+        { src = _G.git_root .. "nvim-mini/mini.extra" },
+        { src = _G.git_root .. "nvim-mini/mini.icons" },
     },
     {
         confirm = false,

@@ -1,5 +1,5 @@
 vim.pack.add({
-        { src = GIT_ROOT .. "mbbill/undotree" }
+        { src = _G.git_root .. "mbbill/undotree" }
     },
     {
         confirm = false,
@@ -9,8 +9,8 @@ vim.pack.add({
 vim.g.undotree_DiffCommand = vim.fn.has("win32") == 1 and "FC" or "diff"
 vim.g.undotree_SetFocusWhenToggle = 1
 vim.g.undotree_WindowLayout = 2
-vim.opt.undofile = true
-vim.opt.undodir = vim.fn.stdpath("data") .. "/undo"
+vim.o.undofile = true
+vim.o.undodir = vim.fn.stdpath("data") .. "/undo"
 
 local loaded = false
 vim.keymap.set("n", "<leader>ut", function()

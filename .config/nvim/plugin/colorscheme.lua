@@ -1,5 +1,5 @@
 vim.pack.add({
-        { src = GIT_ROOT .. "rose-pine/neovim", name = "rose-pine" },
+        { src = _G.git_root .. "rose-pine/neovim", name = "rose-pine" },
     },
     {
         confirm = false

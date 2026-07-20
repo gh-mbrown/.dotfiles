@@ -1,5 +1,5 @@
 vim.pack.add({
-        { src = GIT_ROOT .. "nvim-treesitter/nvim-treesitter" },
+        { src = _G.git_root .. "nvim-treesitter/nvim-treesitter" },
     },
     {
         confirm = false,

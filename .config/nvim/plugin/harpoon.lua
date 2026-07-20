@@ -1,6 +1,6 @@
 vim.pack.add({
-    { src = GIT_ROOT .. "ThePrimeagen/harpoon", version = "harpoon2" },
-    { src = GIT_ROOT .. "nvim-lua/plenary.nvim" },
+    { src = _G.git_root .. "ThePrimeagen/harpoon", version = "harpoon2" },
+    { src = _G.git_root .. "nvim-lua/plenary.nvim" },
 },
 {
     confirm = false,

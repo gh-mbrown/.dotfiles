@@ -1,5 +1,5 @@
 vim.pack.add({
-        { src = GIT_ROOT .. "tpope/vim-fugitive" },
+        { src = _G.git_root .. "tpope/vim-fugitive" },
     },
     {
         confirm = false,

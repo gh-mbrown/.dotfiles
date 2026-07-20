@@ -1,5 +1,6 @@
+_G.start_hrtime = vim.loop.hrtime()
+_G.git_root = "https://github.com/"
 vim.loader.enable()
-GIT_ROOT = "https://github.com/"
 vim.g.mapleader = " "
 vim.g.localleader = "\\"
 
