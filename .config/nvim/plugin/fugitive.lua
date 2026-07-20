@@ -22,7 +22,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "gitcommit",
     callback = function(args)
-        vim.keymap.set("i", "<C-c><C-c>", vim.cmd.wq, { buffer = args.buf })
+        vim.keymap.set("i", "<C-c><C-c>", "<cmd>wq<CR>", { buffer = args.buf })
     end
 })
 
