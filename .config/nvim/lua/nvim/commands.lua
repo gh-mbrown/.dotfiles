@@ -32,11 +32,9 @@ local function close_buffer()
         end)
         :totable()
 
-    local buf_type = vim.bo.buftype
-
     if #buffers > 0 then
         open_previous_buffer()
-        vim.api.nvim_buf_delete(buf, { force = buf_type == "terminal" })
+        vim.api.nvim_buf_delete(buf, { force = vim.bo.buftype == "terminal" })
     else
         vim.notify("Last Buffer", vim.log.levels.WARN)
     end

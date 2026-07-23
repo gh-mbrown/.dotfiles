@@ -52,7 +52,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
         vim.schedule(function()
             pick_load()
             require("mini.pick").builtin.cli({
-                    command = { "fd", "-tf", "-H" },
+                    command = { "fd", "-tf", "-H", "-E", ".git" },
                 },
                 {
                     source = {
@@ -86,10 +86,6 @@ vim.keymap.set("n", "<leader>pb", function()
     require("mini.pick").builtin.buffers({
         include_current = false,
     })
-end)
-vim.keymap.set("n", "<leader>pe", function()
-    pick_load()
-    require("mini.extra").pickers.explorer()
 end)
 vim.keymap.set("n", "<leader>pd", function()
     pick_load()
