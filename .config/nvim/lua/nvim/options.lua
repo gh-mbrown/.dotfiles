@@ -30,12 +30,13 @@ vim.o.updatetime = 50
 vim.o.winborder = "rounded"
 vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
-vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro"
 vim.o.autocomplete = true
 vim.opt.complete:append("o")
-vim.opt.completeopt = { "menuone", "noinsert", "popup", "fuzzy" }
+vim.opt.completeopt = { "menuone", "noinsert", "popup" }
 vim.o.pumborder = "rounded"
 vim.o.pumheight = 10
 vim.o.wildoptions = "pum,fuzzy"
 vim.o.wildmode = "noselect:lastused,full"
 vim.o.wildignorecase = true
+vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_netrw = 1

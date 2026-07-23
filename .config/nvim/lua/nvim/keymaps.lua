@@ -8,11 +8,6 @@ vim.keymap.set("n", "<leader>lp", "<cmd>ListPlugins<CR>")
 vim.keymap.set("n", "<leader>bd", "<cmd>CloseBuffer<CR>", {
     desc = "Close Buffer"
 })
-vim.keymap.set("n", "<leader>bc", function()
-    local buf = vim.fn.bufnr("%")
-    vim.cmd.Ex()
-    vim.api.nvim_buf_delete(buf, { force = vim.bo[buf].buftype == "terminal" })
-end)
 vim.keymap.set("n", "<leader>bp", "<cmd>OpenPreviousBuffer<CR>", {
     desc = "Open Previous Buffer"
 })
@@ -37,10 +32,23 @@ vim.keymap.set("n", "<leader>tn", "<cmd>terminal<CR>")
 vim.keymap.set("t", "<C-b>", "<C-\\><C-n>:OpenPreviousBuffer<CR>")
 vim.keymap.set("t", "<C-x>", "<C-\\><C-n>:CloseBuffer<CR>")
 vim.keymap.set("t", "<C-e><C-e>", "<C-\\><C-n>")
-vim.keymap.set("n", "<leader>oo", "<cmd>Explore<CR>")
 vim.keymap.set("i", "<CR>", function()
     if vim.fn.pumvisible() == 1 then
         return "<C-e><CR>"
+    end
+    local col = vim.fn.col(".")
+    local line = vim.fn.getline(".")
+    local before = line:sub(col - 1, col - 1)
+    local after = line:sub(col, col)
+
+    local pairs = {
+        ["{"] = "}",
+        ["("] = ")",
+        ["["] = "]",
+    }
+
+    if pairs[before] and after == pairs[before] then
+        return "<CR><Esc>O"
     end
     return "<CR>"
 end, { expr = true })
