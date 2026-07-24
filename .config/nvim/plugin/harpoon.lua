@@ -1,11 +1,11 @@
 vim.pack.add({
-    { src = _G.git_root .. "ThePrimeagen/harpoon", version = "harpoon2" },
-    { src = _G.git_root .. "nvim-lua/plenary.nvim" },
-},
-{
-    confirm = false,
-    load = function() end,
-})
+        { src = _G.git_root .. "ThePrimeagen/harpoon", version = "harpoon2" },
+        { src = _G.git_root .. "nvim-lua/plenary.nvim" },
+    },
+    {
+        confirm = false,
+        load = function() end,
+    })
 
 local loaded = false
 local function harpoon_load()
@@ -27,16 +27,16 @@ local function harpoon_load()
     harpoon:extend(ext.builtins.navigate_with_number())
 end
 
-vim.keymap.set("n", "<leader>hh", function ()
+vim.keymap.set("n", "<leader>hh", function()
     harpoon_load()
     require("harpoon").ui:toggle_quick_menu(require("harpoon"):list())
 end)
-vim.keymap.set("n", "<leader>ha", function ()
+vim.keymap.set("n", "<leader>ha", function()
     harpoon_load()
     require("harpoon"):list():add()
 end)
 for i = 1, 9 do
-    vim.keymap.set("n", "<leader>h" .. i, function ()
+    vim.keymap.set("n", "<leader>h" .. i, function()
         harpoon_load()
         require("harpoon"):list():select(i)
     end)
