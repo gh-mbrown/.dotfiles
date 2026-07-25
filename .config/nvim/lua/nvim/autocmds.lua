@@ -68,10 +68,3 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     pattern = ".fish_profile",
     command = "setfiletype fish"
 })
-
-vim.api.nvim_create_autocmd("UIEnter", {
-    callback = function()
-        local elapsed_ms = (vim.loop.hrtime() - _G.start_hrtime) / 1e6
-        vim.notify(("Time to start: %.2fms"):format(elapsed_ms))
-    end
-})

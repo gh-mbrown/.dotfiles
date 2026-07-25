@@ -19,17 +19,14 @@ vim.api.nvim_create_autocmd("UIEnter", {
                     bg = "none"
                 },
                 MiniPickMatchCurrent = {
-                    bg = "love"
+                    bg = "muted"
                 },
                 MiniPickPreviewLine = {
-                    bg = "love"
+                    bg = "muted"
                 },
                 Visual = {
-                    bg = "love"
+                    bg = "rose"
                 },
-                BlinkCmpMenuSelection = {
-                    bg = "love"
-                }
             }
         })
         vim.cmd.colorscheme("rose-pine")

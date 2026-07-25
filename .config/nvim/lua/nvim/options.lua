@@ -32,7 +32,7 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.autocomplete = true
 vim.opt.complete:append("o")
-vim.opt.completeopt = { "menuone", "noinsert", "popup" }
+vim.opt.completeopt = { "menuone", "noselect", "popup" }
 vim.o.pumborder = "rounded"
 vim.o.pumheight = 10
 vim.o.wildoptions = "pum,fuzzy"

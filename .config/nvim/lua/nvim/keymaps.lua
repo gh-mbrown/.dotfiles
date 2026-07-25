@@ -32,26 +32,26 @@ vim.keymap.set("n", "<leader>tn", "<cmd>terminal<CR>")
 vim.keymap.set("t", "<C-b>", "<C-\\><C-n>:OpenPreviousBuffer<CR>")
 vim.keymap.set("t", "<C-x>", "<C-\\><C-n>:CloseBuffer<CR>")
 vim.keymap.set("t", "<C-e><C-e>", "<C-\\><C-n>")
-vim.keymap.set("i", "<CR>", function()
-    if vim.fn.pumvisible() == 1 then
-        return "<C-e><CR>"
-    end
-    local col = vim.fn.col(".")
-    local line = vim.fn.getline(".")
-    local before = line:sub(col - 1, col - 1)
-    local after = line:sub(col, col)
-
-    local pairs = {
-        ["{"] = "}",
-        ["("] = ")",
-        ["["] = "]",
-    }
-
-    if pairs[before] and after == pairs[before] then
-        return "<CR><Esc>O"
-    end
-    return "<CR>"
-end, { expr = true })
+-- vim.keymap.set("i", "<CR>", function()
+--     if vim.fn.pumvisible() == 1 then
+--         return "<C-e><CR>"
+--     end
+--     local col = vim.fn.col(".")
+--     local line = vim.fn.getline(".")
+--     local before = line:sub(col - 1, col - 1)
+--     local after = line:sub(col, col)
+--
+--     local pairs = {
+--         ["{"] = "}",
+--         ["("] = ")",
+--         ["["] = "]",
+--     }
+--
+--     if pairs[before] and after == pairs[before] then
+--         return "<CR><Esc>O"
+--     end
+--     return "<CR>"
+-- end, { expr = true })
 vim.keymap.set("n", "<leader>mm", "<cmd>Messages<CR>")
 vim.keymap.set("v", "<", "<gv", {
     desc = "Outdent"
