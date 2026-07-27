@@ -8,7 +8,6 @@ vim.pack.add({
         load = function() end,
     })
 
-
 local loaded = false
 local function pick_load()
     if loaded then return end
@@ -28,7 +27,7 @@ local function pick_load()
                 row = math.floor(0.5 * (vim.o.lines - height)),
                 col = math.floor(0.5 * (vim.o.columns - width))
             },
-            prompt_prefix = "|> ",
+            prompt_prefix = "> ",
             prompt_caret = "󰗧"
         },
         mappings = {
@@ -40,30 +39,6 @@ local function pick_load()
     require("mini.extra").setup()
     require("mini.icons").setup()
 end
-
-vim.api.nvim_create_autocmd("VimEnter", {
-    once = true,
-    callback = function(data)
-        if vim.fn.isdirectory(data.file) == 0 then return end
-        local buf = vim.api.nvim_get_current_buf()
-        vim.cmd.cd(data.file)
-        vim.cmd.enew()
-        vim.api.nvim_buf_delete(buf, { force = true })
-        vim.schedule(function()
-            pick_load()
-            require("mini.pick").builtin.cli({
-                    command = { "fd", "-tf", "-H", "-E", ".git" },
-                },
-                {
-                    source = {
-                        show = function(buf_id, items, query)
-                            return require("mini.pick").default_show(buf_id, items, query, { show_icons = true })
-                        end,
-                    }
-                })
-        end)
-    end,
-})
 
 vim.keymap.set("n", "<leader>pf", function()
     pick_load()
