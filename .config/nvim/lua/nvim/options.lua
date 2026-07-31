@@ -38,5 +38,5 @@ vim.o.pumheight = 10
 vim.o.wildoptions = "pum,fuzzy"
 vim.o.wildmode = "noselect:lastused,full"
 vim.o.wildignorecase = true
-vim.g.loaded_netrwPlugin = 1
-vim.g.loaded_netrw = 1
+vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro"
+vim.o.laststatus = 0
