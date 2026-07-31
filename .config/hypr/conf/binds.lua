@@ -1,13 +1,12 @@
 local main_mod = "SUPER"
+hl.unbind("all")
 
 hl.bind(main_mod .. " + Return", hl.dsp.exec_cmd("ghostty"))
-hl.bind(main_mod .. " + T", hl.dsp.exec_cmd("wezterm start --always-new-process"))
 hl.bind(main_mod .. " + B", hl.dsp.exec_cmd("firefox"))
-hl.bind(main_mod .. " + ALT + B", hl.dsp.exec_cmd("firefox --private-window"))
-hl.bind(main_mod .. " + ALT + Space", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind(main_mod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd("btop"))
+hl.bind(main_mod .. " + SHIFT + B", hl.dsp.exec_cmd("firefox --private-window"))
+hl.bind(main_mod .. " + Space", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(main_mod .. " + SHIFT + S", hl.dsp.exec_cmd("shutdown -h now"))
-hl.bind(main_mod .. " + SHIFT + L", hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind(main_mod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(
     main_mod .. " + SHIFT + E",
     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit")
@@ -16,22 +15,14 @@ hl.bind(main_mod .. " + X", hl.dsp.window.close())
 hl.bind(main_mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(main_mod .. " + F", hl.dsp.window.float({ action = "fullscreen" }))
 hl.bind(main_mod .. " + P", hl.dsp.window.pseudo())
+hl.bind(main_mod .. " + E", hl.dsp.exec_cmd("dolphin"))
 
 -- Workspace bindings
-hl.bind(main_mod .. " + 1", hl.dsp.focus({ workspace = "1" }))
-hl.bind(main_mod .. " + 2", hl.dsp.focus({ workspace = "2" }))
-hl.bind(main_mod .. " + 3", hl.dsp.focus({ workspace = "3" }))
-hl.bind(main_mod .. " + 4", hl.dsp.focus({ workspace = "4" }))
-hl.bind(main_mod .. " + 5", hl.dsp.focus({ workspace = "5" }))
-hl.bind(main_mod .. " + 6", hl.dsp.focus({ workspace = "6" }))
-hl.bind(main_mod .. " + 7", hl.dsp.focus({ workspace = "7" }))
-hl.bind(main_mod .. " + 8", hl.dsp.focus({ workspace = "8" }))
-hl.bind(main_mod .. " + 9", hl.dsp.focus({ workspace = "9" }))
-hl.bind(main_mod .. " + ALT + 1", hl.dsp.window.move({ workspace = "1" }))
-hl.bind(main_mod .. " + ALT + 2", hl.dsp.window.move({ workspace = "2" }))
-hl.bind(main_mod .. " + ALT + 3", hl.dsp.window.move({ workspace = "3" }))
-hl.bind(main_mod .. " + ALT + 4", hl.dsp.window.move({ workspace = "4" }))
-hl.bind(main_mod .. " + ALT + 5", hl.dsp.window.move({ workspace = "5" }))
+for i = 1, 10 do
+    local key = tostring(i % 10)
+    hl.bind(main_mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+    hl.bind(main_mod .. " + ALT + " .. key, hl.dsp.window.move({ workspace = i, follow = true, }))
+end
 
 -- Window Bindings
 hl.bind(main_mod .. " + H", hl.dsp.focus({ direction = "left" }))
@@ -46,7 +37,7 @@ hl.bind(main_mod .. " + ALT + L", hl.dsp.window.move({ direction = "right" }))
 -- System stuff
 hl.bind(
     "XF86AudioRaiseVolume",
-    function ()
+    function()
         hl.dispatch(hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"))
         hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/volume-notify.sh"))
     end,
@@ -54,7 +45,7 @@ hl.bind(
 )
 hl.bind(
     "XF86AudioLowerVolume",
-    function ()
+    function()
         hl.dispatch(hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-"))
         hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/volume-notify.sh"))
     end,
@@ -62,7 +53,7 @@ hl.bind(
 )
 hl.bind(
     "XF86AudioMute",
-    function ()
+    function()
         hl.dispatch(hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
         hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/volume-notify.sh"))
     end,
@@ -73,8 +64,14 @@ hl.bind(
     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
     { locked = true, repeating = true }
 )
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", function()
+    hl.dispatch(hl.dsp.exec_cmd("brightnessctl set 5%+"))
+    hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/brightness-notify.sh +"))
+end, { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", function()
+    hl.dispatch(hl.dsp.exec_cmd("brightnessctl set 5%-"))
+    hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/brightness-notify.sh -"))
+end, { locked = true, repeating = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })

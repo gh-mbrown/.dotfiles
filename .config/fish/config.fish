@@ -25,9 +25,9 @@ if status is-interactive
     and not set -q VSCODE_INJECTION
     tmux attach -t main; or tmux new -s main
 end
-if command -q starship 
-    starship init fish | source
-end
+# if command -q starship 
+#     starship init fish | source
+# end
 if test -f "$XDG_CONFIG_HOME/fish/aliases.fish"
     source "$XDG_CONFIG_HOME/fish/aliases.fish"
 end

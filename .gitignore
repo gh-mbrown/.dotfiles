@@ -11,3 +11,6 @@
 .config/micro
 .config/QtProject.conf
 .config/dolphinrc
+.config/session
+.config/pulse
+.config/xfce4

@@ -1,7 +1,7 @@
 @import "./themes/rose-pine.css";
 
 * {
-    font-family: "Iosevka", "Symbols Nerd Font", monospace;
+    font-family: "JetBrains Mono", "Symbols Nerd Font", monospace;
     font-size: 13px;
     border: none;
     border-radius: 0;
@@ -9,25 +9,25 @@
 }
 
 window#waybar {
-    background-color: alpha(@base, 0.92);
-    border: 1px solid @highlightMed;
-    border-radius: 10px;
-    margin: 0 4px;
+    background-color: transparent;
 }
 
 .modules-left,
 .modules-center,
 .modules-right {
-    background-color: transparent;
-    border: none;
-    margin: 0;
+    background-color: alpha(@base, 0.92);
+    border: 1px solid @base;
+    border-radius: 10px;
+    margin: 0 4px;
 }
 
 .modules-left {
+    min-width: 100px;
     padding: 0 6px;
 }
 
 .modules-right {
+    min-width: 100px;
     padding: 0 6px;
 }
 
@@ -64,6 +64,13 @@ window#waybar {
     background: alpha(@love, 0.12);
 }
 
+#custom-window {
+  padding: 0 12px;
+  margin: 5px 4px;
+  background: @accent;
+  color: @accent-fg;
+  font-weight: bold;
+}
 #window {
     color: @text;
     padding: 0 12px;
