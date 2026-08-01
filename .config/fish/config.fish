@@ -37,3 +37,6 @@ end
 if command -q go
     fish_add_path "$HOME/go/bin"
 end
+if command -q dotnet
+    fish_add_path "$HOME/.dotnet/tools"
+end

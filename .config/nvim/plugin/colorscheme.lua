@@ -19,8 +19,12 @@ vim.api.nvim_create_autocmd("UIEnter", {
         vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
         vim.api.nvim_set_hl(0, "CursorLineNr", (function ()
             local hi = vim.api.nvim_get_hl(0, { name = "CursorLineNr" })
-            local hi2 = vim.api.nvim_get_hl(0, { name = "LineNr" })
-            hi.bg = hi2.bg
+            hi.bg = "none"
+            return hi
+        end)())
+        vim.api.nvim_set_hl(0, "LineNr", (function ()
+            local hi = vim.api.nvim_get_hl(0, { name = "LineNr" })
+            hi.bg = "none"
             return hi
         end)())
     end

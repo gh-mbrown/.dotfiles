@@ -21,6 +21,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
         vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
         vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
+        local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
+        if not client:supports_method("textDocument/completion") then
+            return
+        end
+        vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = false })
     end
 })
 

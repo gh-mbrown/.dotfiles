@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "colorful-menu.nvim": {
-      "rev": "196ddf16d5f8fec09ba7f20e6b153aa5188e907b",
-      "src": "https://github.com/xzbdmw/colorful-menu.nvim"
-    },
     "harpoon": {
       "rev": "87b1a3506211538f460786c23f98ec63ad9af4e5",
       "src": "https://github.com/ThePrimeagen/harpoon",
