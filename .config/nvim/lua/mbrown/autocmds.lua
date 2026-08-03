@@ -26,7 +26,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
             return
         end
         vim.lsp.completion.enable(true, client.id, args.buf, {
-            autotrigger = false,
+            autotrigger = true,
             cmp = function(a, b)
                 local a_is_lsp = vim.tbl_get(a, "user_data", "nvim", "lsp", "client_id") ~= nil
                 local b_is_lsp = vim.tbl_get(b, "user_data", "nvim", "lsp", "client_id") ~= nil
