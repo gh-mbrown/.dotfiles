@@ -25,7 +25,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
         if not client:supports_method("textDocument/completion") then
             return
         end
-        vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = false })
+        vim.lsp.completion.enable(true, client.id, args.buf, {
+            autotrigger = false,
+            cmp = function(a, b)
+                local a_is_lsp = vim.tbl_get(a, "user_data", "nvim", "lsp", "client_id") ~= nil
+                local b_is_lsp = vim.tbl_get(b, "user_data", "nvim", "lsp", "client_id") ~= nil
+                if a_is_lsp ~= b_is_lsp then
+                    return a_is_lsp
+                end
+                return false
+            end
+        })
     end
 })
 
