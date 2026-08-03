@@ -40,6 +40,12 @@ local function close_buffer()
     end
 end
 
+local function close_buffer_netrw()
+    local buf = vim.api.nvim_get_current_buf()
+    vim.cmd.Ex()
+    vim.api.nvim_buf_delete(buf, { force = vim.bo[buf].buftype == "terminal" })
+end
+
 local function open_terminal()
     local terms = vim.iter(vim.api.nvim_list_bufs())
         :filter(function(b)
@@ -111,3 +117,4 @@ vim.api.nvim_create_user_command("Messages", function()
     vim.bo.bufhidden = "wipe"
     vim.bo.filetype = "messages"
 end, {})
+vim.api.nvim_create_user_command("CloseBufferNR", close_buffer_netrw, {})
