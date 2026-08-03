@@ -167,4 +167,4 @@ configuration {
   }
 }
 
-@theme "/home/mbrown/.config/rofi/themes/rose-pine.rasi"
+@theme "/usr/share/rofi/themes/DarkBlue.rasi"

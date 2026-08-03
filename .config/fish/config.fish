@@ -1,4 +1,6 @@
-set fish_greeting
+function fish_greeting
+    fastfetch
+end
 if test -f $HOME/.config/fish/vars.fish
     source $HOME/.config/fish/vars.fish
 end
@@ -23,7 +25,7 @@ if status is-interactive
     and not set -q TMUX
     and not set -q SSH_CONNECTION
     and not set -q VSCODE_INJECTION
-    tmux attach -t main; or tmux new -s main
+    exec tmux new-session -A -s main
 end
 if command -q starship 
     starship init fish | source
