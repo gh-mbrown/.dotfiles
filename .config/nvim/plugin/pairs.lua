@@ -10,6 +10,6 @@ vim.api.nvim_create_autocmd("InsertEnter", {
     once = true,
     callback = function()
         vim.cmd.packadd("mini.pairs")
-        require("mini.pairs").setup({})
+        require("mini.pairs").setup()
     end
 })

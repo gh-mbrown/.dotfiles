@@ -35,8 +35,6 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
     end
 })
 
--- vim.o.statusline = "%<%f %h%m%r%{exists('*FugitiveStatusline') ? FugitiveStatusline() : ''}%=%-14.(%l,%c%V%) %P"
-
 vim.keymap.set("n", "<leader>gg", function()
     fugitive_load()
     vim.cmd.Git()
