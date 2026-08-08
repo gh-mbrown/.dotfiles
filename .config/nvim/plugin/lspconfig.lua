@@ -26,7 +26,8 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
             "nushell",
             "ruff",
             "bashls",
-            "vimls"
+            "vimls",
+            "qmlls",
         })
     end
 })

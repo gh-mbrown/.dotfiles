@@ -7,7 +7,25 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter" }, {
     pattern = "term://*",
     callback = function()
+        vim.wo.number = true
+        vim.wo.relativenumber = true
         vim.cmd.startinsert()
+    end
+})
+
+vim.api.nvim_create_autocmd("TermEnter", {
+    pattern = "term://*",
+    callback = function()
+        vim.wo.number = false
+        vim.wo.relativenumber = false
+    end
+})
+
+vim.api.nvim_create_autocmd("TermLeave", {
+    pattern = "term://*",
+    callback = function()
+        vim.wo.number = true
+        vim.wo.relativenumber = true
     end
 })
 

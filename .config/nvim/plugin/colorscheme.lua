@@ -1,5 +1,5 @@
 vim.pack.add({
-        { src = _G.git_root .. "cocopon/iceberg.vim" },
+        { src = _G.git_root .. "folke/tokyonight.nvim" },
     },
     {
         confirm = false,
@@ -9,23 +9,18 @@ vim.pack.add({
 vim.api.nvim_create_autocmd("UIEnter", {
     once = true,
     callback = function()
-        vim.cmd.packadd("iceberg.vim")
-        vim.cmd.colorscheme("iceberg")
-        local cursor = vim.api.nvim_get_hl(0, { name = "CursorLine" })
-        vim.api.nvim_set_hl(0, "MiniPickMatchCurrent", cursor)
-        vim.api.nvim_set_hl(0, "MiniPickPreviewLine", cursor)
-        vim.api.nvim_set_hl(0, "CursorLine", { bg = "none" })
-        vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
-        vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-        vim.api.nvim_set_hl(0, "CursorLineNr", (function ()
-            local hi = vim.api.nvim_get_hl(0, { name = "CursorLineNr" })
-            hi.bg = "none"
-            return hi
-        end)())
-        vim.api.nvim_set_hl(0, "LineNr", (function ()
-            local hi = vim.api.nvim_get_hl(0, { name = "LineNr" })
-            hi.bg = "none"
-            return hi
-        end)())
+        vim.cmd.packadd("tokyonight.nvim")
+        require("tokyonight").setup({
+            theme = "night",
+            transparent = true,
+            on_highlights = function (hl, c)
+                hl.MiniPickMatchCurrent = hl.CursorLine
+                hl.MiniPickPreviewLine = hl.CursorLine
+                hl.CursorLine = {
+                    bg = "none",
+                }
+            end
+        })
+        vim.cmd.colorscheme("tokyonight-night")
     end
 })
