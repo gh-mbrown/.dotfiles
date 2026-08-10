@@ -29,6 +29,14 @@ vim.api.nvim_create_autocmd("TermLeave", {
     end
 })
 
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "help",
+    callback = function ()
+        vim.wo.number = true
+        vim.wo.relativenumber = true
+    end
+})
+
 vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(args)
         local opts = { buffer = args.buf }

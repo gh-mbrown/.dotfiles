@@ -39,5 +39,3 @@ vim.o.wildoptions = "pum,fuzzy"
 vim.o.wildmode = "noselect:lastused,full"
 vim.o.wildignorecase = true
 vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro"
-vim.o.laststatus = 0
-vim.o.winbar = "%f %m"
