@@ -90,7 +90,7 @@ local function clean_plugins()
 end
 
 local function list_plugins()
-    require("utils").buffer.list_to_buffer(vim.iter(vim.pack.get())
+    local plugins = vim.iter(vim.pack.get())
         :filter(function(p)
             return p.active
         end)
@@ -98,7 +98,9 @@ local function list_plugins()
             local s = string.gsub(p.spec.src, git_root, "")
             return s
         end)
-        :totable())
+        :totable()
+    table.sort(plugins)
+    require("utils").buffer.list_to_buffer(plugins)
 end
 
 vim.api.nvim_create_user_command("OpenPreviousBuffer", open_previous_buffer, {})
@@ -107,14 +109,4 @@ vim.api.nvim_create_user_command("OpenTerminal", open_terminal, {})
 vim.api.nvim_create_user_command("UpdatePlugins", update_plugins, {})
 vim.api.nvim_create_user_command("CleanPlugins", clean_plugins, {})
 vim.api.nvim_create_user_command("ListPlugins", list_plugins, {})
-vim.api.nvim_create_user_command("Messages", function()
-    vim.cmd("redir @a")
-    vim.cmd("silent messages")
-    vim.cmd("redir end")
-    vim.cmd("new")
-    vim.cmd("put a")
-    vim.bo.buftype = "nofile"
-    vim.bo.bufhidden = "wipe"
-    vim.bo.filetype = "messages"
-end, {})
 vim.api.nvim_create_user_command("CloseBufferNR", close_buffer_netrw, {})

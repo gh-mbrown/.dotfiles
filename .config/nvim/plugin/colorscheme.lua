@@ -19,7 +19,7 @@ vim.api.nvim_create_autocmd("UIEnter", {
                 hl.CursorLine = {
                     bg = "none",
                 }
-            end
+            end,
         })
         vim.cmd.colorscheme("tokyonight-night")
     end

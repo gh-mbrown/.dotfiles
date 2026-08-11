@@ -1,5 +1,4 @@
 function fish_greeting
-    fastfetch
 end
 if test -f $HOME/.config/fish/vars.fish
     source $HOME/.config/fish/vars.fish

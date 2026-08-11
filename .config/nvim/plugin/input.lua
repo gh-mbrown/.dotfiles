@@ -6,27 +6,52 @@ vim.pack.add({
         load = function() end,
     })
 
-vim.api.nvim_create_autocmd("VimEnter", {
-    once = true,
-    callback = function()
-        vim.cmd.packadd("mini.input")
-        local inp = require("mini.input")
-        inp.setup()
+local loaded = false
+local function load_input()
+    if loaded then return end
+    loaded = true
 
-        -- local cmd_opts = { prompt = "Command", scope = "editor" }
-        -- local hi_vim = inp.gen_highlight.treesitter("vim")
-        -- local hi_cmd = function (state)
-        --     state = hi_vim(state) or state
-        --     return inp.default_highlight(state) or state
-        -- end
-        -- cmd_opts.handlers = { highlight = hi_cmd }
-        -- cmd_opts.completion = "cmdline"
-        --
-        -- local in_cmd = function ()
-        --     local cmd = inp.get(cmd_opts)
-        --     if cmd ~= nil then vim.cmd(cmd) end
-        -- end
-        --
-        -- vim.keymap.set("n", ":", in_cmd)
-    end
-})
+    vim.cmd.packadd("mini.input")
+    require("mini.input").setup()
+end
+
+local function cmd_options()
+    local input = require("mini.input")
+    return {
+        prompt = "Command",
+        scope = "editor",
+        handlers = {
+            highlight = function(state)
+                state = (input.gen_highlight.treesitter("vim"))(state) or state
+                return input.default_highlight(state) or state
+            end,
+            view = input.gen_view.floatwin({
+                style = "TM",
+                adjust_config = function(_, config)
+                    local width = math.floor(0.15 * vim.o.columns)
+                    config.width = width
+                    config.col = math.floor(0.5 * (vim.o.columns - width))
+                    return config
+                end
+            })
+        },
+        completion = "cmdline"
+    }
+end
+
+vim.keymap.set("n", ":", function()
+    load_input()
+
+    local input = require("mini.input")
+    local cmd = input.get(cmd_options())
+    if cmd ~= nil then vim.cmd(cmd) end
+end)
+
+vim.keymap.set("x", ":", function()
+    vim.cmd("normal! \27")
+    load_input()
+
+    local input = require("mini.input")
+    local cmd = input.get(cmd_options())
+    if cmd ~= nil then vim.cmd("'<,'>" .. cmd) end
+end)
