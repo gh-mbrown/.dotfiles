@@ -13,22 +13,6 @@ vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter" }, {
     end
 })
 
-vim.api.nvim_create_autocmd("TermEnter", {
-    pattern = "term://*",
-    callback = function()
-        vim.wo.number = false
-        vim.wo.relativenumber = false
-    end
-})
-
-vim.api.nvim_create_autocmd("TermLeave", {
-    pattern = "term://*",
-    callback = function()
-        vim.wo.number = true
-        vim.wo.relativenumber = true
-    end
-})
-
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "help",
     callback = function ()

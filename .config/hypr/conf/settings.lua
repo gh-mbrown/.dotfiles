@@ -6,12 +6,12 @@ hl.config({
         col = {
             active_border = {
                 colors = {
-                    "#541575",
-                    "#4c68bc"
+                    "#7847c8",
+                    "#ebe8ef"
                 },
                 angle = 45,
             },
-            inactive_border = "#d6f9fb",
+            inactive_border = "#000000",
         },
         resize_on_border = false,
         allow_tearing = false,
@@ -44,7 +44,7 @@ hl.config({
     },
     misc = {
         force_default_wallpaper = -1,
-        disable_hyprland_logo = false,
+        disable_hyprland_logo = true,
         mouse_move_enables_dpms = true,
         key_press_enables_dpms = true,
     },
@@ -65,13 +65,11 @@ hl.config({
         no_donation_nag = true,
     },
 })
-
 hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
 hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
 hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1.0 } } })
 hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
-
 hl.animation({ leaf = "global", enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows", enabled = true, speed = 4.79, bezier = "easeOutQuint" })
@@ -88,7 +86,6 @@ hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "a
 hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-
 hl.gesture({
     fingers = 3,
     direction = "horizontal",

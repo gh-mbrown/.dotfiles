@@ -1,26 +1,33 @@
 vim.pack.add({
-        { src = _G.git_root .. "folke/tokyonight.nvim" },
+        { src = _G.git_root .. "scottmckendry/cyberdream.nvim" },
     },
     {
         confirm = false,
-        load = function() end,
     })
 
-vim.api.nvim_create_autocmd("UIEnter", {
-    once = true,
-    callback = function()
-        vim.cmd.packadd("tokyonight.nvim")
-        require("tokyonight").setup({
-            theme = "night",
-            transparent = true,
-            on_highlights = function (hl, c)
-                hl.MiniPickMatchCurrent = hl.CursorLine
-                hl.MiniPickPreviewLine = hl.CursorLine
-                hl.CursorLine = {
-                    bg = "none",
-                }
-            end,
-        })
-        vim.cmd.colorscheme("tokyonight-night")
+require("cyberdream").setup({
+    transparent = true,
+    extensions = {
+        mini = true,
+        hop = true,
+        treesitter = true,
+    },
+    overrides = function (colors)
+        return {
+            CursorLine = {
+                bg = "none",
+            },
+            MiniPickMatchCurrent = {
+                bg = colors.bg_highlight
+            },
+            MiniPickPreviewLine = {
+                bg = colors.bg_highlight,
+            },
+            CursorLineNr = {
+                fg = colors.pink
+            }
+        }
     end
 })
+
+vim.cmd.colorscheme("cyberdream")

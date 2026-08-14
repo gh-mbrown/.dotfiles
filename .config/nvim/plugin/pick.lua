@@ -5,92 +5,55 @@ vim.pack.add({
     },
     {
         confirm = false,
-        load = function() end,
     })
 
-local loaded = false
-local function pick_load()
-    if loaded then return end
-    loaded = true
-    vim.cmd.packadd("mini.pick")
-    vim.cmd.packadd("mini.extra")
-    vim.cmd.packadd("mini.icons")
-
-    local height = math.floor(0.618 * vim.o.lines)
-    local width = math.floor(0.618 * vim.o.columns)
-    require("mini.pick").setup({
-        window = {
-            config = {
-                anchor = "NW",
-                height = height,
-                width = width,
-                row = math.floor(0.5 * (vim.o.lines - height)),
-                col = math.floor(0.5 * (vim.o.columns - width))
-            },
-            prompt_prefix = "> ",
-            prompt_caret = "󰗧"
+local height = math.floor(0.618 * vim.o.lines)
+local width = math.floor(0.618 * vim.o.columns)
+local pick = require("mini.pick")
+local extra = require("mini.extra")
+pick.setup({
+    window = {
+        config = {
+            anchor = "NW",
+            height = height,
+            width = width,
+            row = math.floor(0.5 * (vim.o.lines - height)),
+            col = math.floor(0.5 * (vim.o.columns - width))
         },
-        mappings = {
-            scroll_down = "<C-d>",
-            scroll_up = "<C-u>",
-            delete_left = "<C-b>"
-        }
-    })
-    require("mini.extra").setup()
-    require("mini.icons").setup()
-end
+        prompt_prefix = "> ",
+        prompt_caret = "󰗧"
+    },
+    mappings = {
+        scroll_down = "<C-d>",
+        scroll_up = "<C-u>",
+        delete_left = "<C-b>"
+    }
+})
+extra.setup()
+require("mini.icons").setup()
 
-vim.keymap.set("n", "<leader>pf", function()
-    pick_load()
-    require("mini.extra").pickers.git_files()
-end)
-vim.keymap.set("n", "<leader>/", function()
-    pick_load()
-    require("mini.pick").builtin.grep_live()
-end)
+vim.keymap.set("n", "<leader>pf", extra.pickers.git_files)
+vim.keymap.set("n", "<leader>/", pick.builtin.grep_live)
 vim.keymap.set("n", "<leader>ff", function()
-    pick_load()
-    require("mini.pick").builtin.files({ tool = "fd" })
+    pick.builtin.files({ tool = "fd" })
 end)
-vim.keymap.set("n", "<leader>ph", function()
-    pick_load()
-    require("mini.pick").builtin.help()
-end)
+vim.keymap.set("n", "<leader>ph", pick.builtin.help)
 vim.keymap.set("n", "<leader>pb", function()
-    pick_load()
-    require("mini.pick").builtin.buffers({
+    pick.builtin.buffers({
         include_current = false,
     })
 end)
-vim.keymap.set("n", "<leader>pd", function()
-    pick_load()
-    require("mini.extra").pickers.diagnostic()
-end)
-vim.keymap.set("n", "<leader>pt", function()
-    pick_load()
-    require("mini.extra").pickers.treesitter()
-end)
+vim.keymap.set("n", "<leader>pd", extra.pickers.diagnostic)
+vim.keymap.set("n", "<leader>pt", extra.pickers.treesitter)
 vim.keymap.set("n", "<leader>ps", function()
-    pick_load()
-    require("mini.extra").pickers.lsp({ scope = "document_symbol" })
+    extra.pickers.lsp({ scope = "document_symbol" })
 end)
 vim.keymap.set("n", "<leader>pS", function()
-    pick_load()
-    require("mini.extra").pickers.lsp({ scope = "workspace_symbol" })
+    extra.pickers.lsp({ scope = "workspace_symbol" })
 end)
 vim.keymap.set("n", "gr", function()
-    pick_load()
-    require("mini.extra").pickers.lsp({ scope = "references" })
+    extra.pickers.lsp({ scope = "references" })
 end)
-vim.keymap.set("n", "<leader>gb", function()
-    pick_load()
-    require("mini.extra").pickers.git_branches()
-end)
-vim.keymap.set("n", "<leader>gh", function()
-    pick_load()
-    require("mini.extra").pickers.git_hunks()
-end)
-vim.keymap.set("n", "<leader>?", function ()
-    pick_load()
-    require("mini.extra").pickers.keymaps()
-end)
+vim.keymap.set("n", "<leader>gb", extra.pickers.git_branches)
+vim.keymap.set("n", "<leader>gh", extra.pickers.git_hunks)
+vim.keymap.set("n", "<leader>?", extra.pickers.keymaps)

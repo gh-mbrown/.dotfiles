@@ -1,7 +1,7 @@
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-theme = TokyoNight Night
+theme = cyberdream
 font-size = 12
 background-opacity = 0.85
 shell-integration = fish
