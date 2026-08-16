@@ -1,3 +1,6 @@
+vim.o.undofile = true
+vim.o.autoread = true
+vim.o.laststatus = 3
 vim.o.mouse = "a"
 vim.o.tabstop = 4
 vim.o.softtabstop = 4
@@ -38,4 +41,3 @@ vim.o.pumheight = 10
 vim.o.wildoptions = "pum,fuzzy"
 vim.o.wildmode = "noselect:lastused,full"
 vim.o.wildignorecase = true
-vim.g.netrw_bufsettings = "noma nomod nu nobl nowrap ro"

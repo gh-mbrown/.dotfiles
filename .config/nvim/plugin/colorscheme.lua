@@ -1,33 +1,23 @@
 vim.pack.add({
-        { src = _G.git_root .. "scottmckendry/cyberdream.nvim" },
+        { src = _G.git_root .. "gbprod/nord.nvim" },
     },
     {
         confirm = false,
     })
 
-require("cyberdream").setup({
+require("nord").setup({
     transparent = true,
-    extensions = {
-        mini = true,
-        hop = true,
-        treesitter = true,
-    },
-    overrides = function (colors)
-        return {
-            CursorLine = {
-                bg = "none",
-            },
-            MiniPickMatchCurrent = {
-                bg = colors.bg_highlight
-            },
-            MiniPickPreviewLine = {
-                bg = colors.bg_highlight,
-            },
-            CursorLineNr = {
-                fg = colors.pink
-            }
+    on_highlights = function(hl, colors)
+        hl.CursorLine = {
+            bg = colors.none
+        }
+        hl.MiniPickMatchCurrent  = {
+            bg = colors.polar_night.bright
+        }
+        hl.MiniPickPreviewLine = {
+            bg = colors.polar_night.bright
         }
     end
 })
 
-vim.cmd.colorscheme("cyberdream")
+vim.cmd.colorscheme("nord")

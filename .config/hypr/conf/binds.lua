@@ -16,13 +16,11 @@ hl.bind(main_mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(main_mod .. " + F", hl.dsp.window.float({ action = "fullscreen" }))
 hl.bind(main_mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(main_mod .. " + E", hl.dsp.exec_cmd("dolphin"))
--- Workspace bindings
 for i = 1, 10 do
     local key = tostring(i % 10)
     hl.bind(main_mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
     hl.bind(main_mod .. " + ALT + " .. key, hl.dsp.window.move({ workspace = i, follow = true, }))
 end
--- Window Bindings
 hl.bind(main_mod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(main_mod .. " + J", hl.dsp.focus({ direction = "down" }))
 hl.bind(main_mod .. " + K", hl.dsp.focus({ direction = "up" }))
@@ -31,7 +29,6 @@ hl.bind(main_mod .. " + ALT + H", hl.dsp.window.move({ direction = "left" }))
 hl.bind(main_mod .. " + ALT + J", hl.dsp.window.move({ direction = "down" }))
 hl.bind(main_mod .. " + ALT + K", hl.dsp.window.move({ direction = "up" }))
 hl.bind(main_mod .. " + ALT + L", hl.dsp.window.move({ direction = "right" }))
--- System stuff
 hl.bind(
     "XF86AudioRaiseVolume",
     function()
@@ -73,6 +70,4 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-hl.bind("switch:Lid Switch", function()
-    G.monitor_check()
-end)
+hl.bind("switch:Lid Switch", function() G.monitor_check() end)

@@ -31,8 +31,8 @@ vim.keymap.set("n", "<leader>wt", "<cmd>tabclose<CR>", {
 vim.keymap.set("n", "<leader>ii", "<cmd>Inspect<CR>")
 vim.keymap.set("n", "<leader>tt", "<cmd>OpenTerminal<CR>")
 vim.keymap.set("n", "<leader>tn", "<cmd>terminal<CR>")
-vim.keymap.set("t", "<C-b>", "<C-\\><C-n>:OpenPreviousBuffer<CR>")
-vim.keymap.set("t", "<C-x>", "<C-\\><C-n>:CloseBuffer<CR>")
+vim.keymap.set("t", "<C-b>", "<C-\\><C-n><cmd>OpenPreviousBuffer<CR>")
+vim.keymap.set("t", "<C-x>", "<C-\\><C-n><cmd>CloseBuffer<CR>")
 vim.keymap.set("t", "<C-e><C-e>", "<C-\\><C-n>")
 vim.keymap.set("v", "<", "<gv", {
     desc = "Outdent"
@@ -52,11 +52,13 @@ vim.keymap.set("v", "p", "P", {
 vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", {
     desc = "Clear Search"
 })
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", {
-    desc = "Move Lines Down"
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", {
+    desc = "Move Lines Down",
+    silent = true,
 })
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", {
-    desc = "Move Lines Up"
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", {
+    desc = "Move Lines Up",
+    silent = true,
 })
 vim.keymap.set("n", "J", function()
     vim.diagnostic.open_float()

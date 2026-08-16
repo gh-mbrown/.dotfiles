@@ -6,8 +6,8 @@ hl.config({
         col = {
             active_border = {
                 colors = {
-                    "#7847c8",
-                    "#ebe8ef"
+                    "#3d404d",
+                    "#cbcdae"
                 },
                 angle = 45,
             },
@@ -22,14 +22,8 @@ hl.config({
         rounding_power = 2,
         active_opacity = 1.0,
         inactive_opacity = 1.0,
-        shadow = {
-            enabled = true,
-            range = 25,
-            render_power = 3,
-            color = "rgba(121010aa)"
-        },
         blur = {
-            enabled = true,
+            enabled = false,
             size = 5,
             passes = 3,
             popups = true,
@@ -86,8 +80,4 @@ hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "a
 hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.gesture({
-    fingers = 3,
-    direction = "horizontal",
-    action = "workspace",
-})
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })

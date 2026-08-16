@@ -6,12 +6,26 @@ vim.pack.add({
         load = function() end
     })
 
+vim.api.nvim_create_autocmd("PackChanged", {
+    callback = function (ev)
+        local name, kind = ev.data.spec.name, ev.data.kind
+        if name == "nvim-treesitter" and (kind == "install" or kind == "update") then
+            if not ev.data.active then
+                vim.cmd.packadd("nvim-treesitter")
+            end
+            vim.cmd("TSUpdate")
+        end
+
+    end
+})
+
 local function new_treesitter()
     local ts = require("nvim-treesitter")
     local remaps = {
         cs = "c_sharp",
         jsonc = "json",
         sh = "bash",
+        help = "vimdoc",
     }
     local ft = vim.bo.filetype
     local rft = remaps[ft] or ft
@@ -28,7 +42,9 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 
         vim.api.nvim_create_autocmd("FileType", {
             pattern = "*",
-            callback = new_treesitter
+            callback = function ()
+                new_treesitter()
+            end
         })
 
         vim.keymap.set("n", "<leader>tu", vim.cmd.TSUpdate)
