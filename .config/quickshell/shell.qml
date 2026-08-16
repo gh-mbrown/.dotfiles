@@ -59,12 +59,13 @@ PanelWindow {
     Process {
         id: cpuTemp
         property string value: ""
-        command: ["sh", "-c", "sensors | grep CPU: | grep -oP '\\+\\K[0-9.]+°C' | head -n1"]
+        command: ["sh", "-c", "sensors | grep CPU:"]
         stdout: SplitParser {
             onRead: data => {
-                cpuTemp.value = data.trim()
+                var parts = data.trim().split(/\s+/)
+                cpuTemp.value = parts[1].slice(1)
             }
-        }
+        } 
         Component.onCompleted: running = true
     }
 
@@ -112,7 +113,7 @@ PanelWindow {
                 text: index + 1
                 color: isActive ? Catppuccin.peach : Catppuccin.surface2
                 font { 
-                    pixelSize: 14 
+                    pixelSize: 16
                     bold: true 
                 }
 
@@ -163,7 +164,7 @@ PanelWindow {
         }
 
         Text {
-            text: "Mem " + memProc.value + "%"
+            text: "Memory: " + memProc.value + "%"
             color: Catppuccin.teal
             font {
                 family: root.fontFamily
