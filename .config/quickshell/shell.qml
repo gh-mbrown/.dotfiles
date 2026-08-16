@@ -18,26 +18,24 @@ PanelWindow {
 
     id: root
     property string fontFamily: "JetBrainsMono Nerd Font"
-
-    property int cpuUsage: 0
-    property var lastCpuIdle: 0
-    property var lastCpuTotal: 0
-
-    property int memUsage: 0
+    property int fontSize: 14
 
     Process {
         id: cpuProc
+        property int value: 0
+        property int lastCpuTotal: 0
+        property int lastCpuIdle: 0
         command: ["sh", "-c", "head -1 /proc/stat"]
         stdout: SplitParser {
             onRead: data => {
                 var p = data.trim().split(/\s+/)
                 var idle = parseInt(p[4]) + parseInt(p[5])
                 var total = p.slice(1, 8).reduce((a, b) => a + parseInt(b), 0)
-                if (lastCpuTotal > 0) {
-                    cpuUsage = Math.round(100 * (1 - (idle - lastCpuIdle) / (total - lastCpuTotal)))
+                if (cpuProc.lastCpuTotal > 0) {
+                    cpuProc.value = Math.round(100 * (1 - (idle - cpuProc.lastCpuIdle) / (total - cpuProc.lastCpuTotal)))
                 }
-                lastCpuTotal = total
-                lastCpuIdle = idle
+                cpuProc.lastCpuTotal = total
+                cpuProc.lastCpuIdle = idle
             }
         }
         Component.onCompleted: running = true
@@ -45,13 +43,26 @@ PanelWindow {
 
     Process {
         id: memProc
+        property int value: 0
         command: ["sh", "-c", "free | grep Mem"]
         stdout: SplitParser {
             onRead: data => {
                 var parts = data.trim().split(/\s+/)
                 var total = parseInt(parts[1]) || 1
                 var used = parseInt(parts[2]) || 0
-                memUsage = Math.round(100 * used / total)
+                memProc.value = Math.round(100 * used / total)
+            }
+        }
+        Component.onCompleted: running = true
+    }
+
+    Process {
+        id: cpuTemp
+        property string value: ""
+        command: ["sh", "-c", "sensors | grep CPU: | grep -oP '\\+\\K[0-9.]+°C' | head -n1"]
+        stdout: SplitParser {
+            onRead: data => {
+                cpuTemp.value = data.trim()
             }
         }
         Component.onCompleted: running = true
@@ -63,21 +74,28 @@ PanelWindow {
         repeat: true
         onTriggered: {
             cpuProc.running = true
-            cpuMem.running = true
+            memProc.running = true
+            cpuTemp.running = true
         }
     }
 
     Text {
         anchors.centerIn: parent
         id: clock
-        text: Qt.formatDateTime(new Date(), "ddd, MMM dd - HH:mm")
-        color: Catppuccin.blue
+        property string dateStr: "dddd MMMM dd - HH:mm:ss"
+        text: Qt.formatDateTime(new Date(), clock.dateStr)
+        color: Catppuccin.text
+        font {
+            pixelSize: 16
+            bold: true
+            family: root.fontFamily
+        }
 
         Timer {
             interval: 1000
             running: true
             repeat: true
-            onTriggered: clock.text = Qt.formatDateTime(new Date(), "ddd, MMM dd - HH:mm")
+            onTriggered: clock.text = Qt.formatDateTime(new Date(), clock.dateStr)
         }
     }
 
@@ -113,8 +131,24 @@ PanelWindow {
         }
 
         Text {
-            text: "CPU: " + cpuUsage + "%"
+            text: "CPU: " + cpuProc.value + "%"
             color: Catppuccin.yellow
+            font {
+                family: root.fontFamily
+                pixelSize: root.fontSize
+                bold: true
+            }
+        }
+
+        Rectangle {
+            width: 1
+            height: 16
+            color: Catppuccin.muted
+        }
+
+        Text {
+            text: "CPU Temp: " + cpuTemp.value
+            color: Catppuccin.red
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize
@@ -129,7 +163,7 @@ PanelWindow {
         }
 
         Text {
-            text: "Mem " + memUsage + "%"
+            text: "Mem " + memProc.value + "%"
             color: Catppuccin.teal
             font {
                 family: root.fontFamily
