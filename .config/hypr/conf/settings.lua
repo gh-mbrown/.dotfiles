@@ -3,16 +3,6 @@ hl.config({
         gaps_in = 5,
         gaps_out = 15,
         border_size = 1,
-        col = {
-            active_border = {
-                colors = {
-                    "#3d404d",
-                    "#cbcdae"
-                },
-                angle = 45,
-            },
-            inactive_border = "#000000",
-        },
         resize_on_border = false,
         allow_tearing = false,
         layout = "dwindle",
@@ -22,6 +12,12 @@ hl.config({
         rounding_power = 2,
         active_opacity = 1.0,
         inactive_opacity = 1.0,
+        shadow = {
+            enabled = true,
+            range = 15,
+            render_power = 3,
+            color = "#3d404d"
+        },
         blur = {
             enabled = false,
             size = 5,

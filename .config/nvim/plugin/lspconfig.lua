@@ -28,6 +28,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
             "bashls",
             "vimls",
             "qmlls",
+            "marksman",
         })
     end
 })
