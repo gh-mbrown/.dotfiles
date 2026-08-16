@@ -1,11 +1,3 @@
-vim.pack.add({
-        { src = _G.git_root .. "nvim-treesitter/nvim-treesitter" },
-    },
-    {
-        confirm = false,
-        load = function() end
-    })
-
 vim.api.nvim_create_autocmd("PackChanged", {
     callback = function (ev)
         local name, kind = ev.data.spec.name, ev.data.kind
@@ -18,6 +10,14 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
     end
 })
+
+vim.pack.add({
+        { src = _G.git_root .. "nvim-treesitter/nvim-treesitter" },
+    },
+    {
+        confirm = false,
+        load = function() end
+    })
 
 local function new_treesitter()
     local ts = require("nvim-treesitter")

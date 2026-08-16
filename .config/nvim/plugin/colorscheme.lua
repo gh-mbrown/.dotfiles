@@ -1,23 +1,29 @@
 vim.pack.add({
-        { src = _G.git_root .. "gbprod/nord.nvim" },
+        { src = _G.git_root .. "catppuccin/nvim" },
     },
     {
         confirm = false,
     })
 
-require("nord").setup({
-    transparent = true,
-    on_highlights = function(hl, colors)
-        hl.CursorLine = {
-            bg = colors.none
+require("catppuccin").setup({
+    flavour = "mocha",
+    transparent_background = true,
+    float = {
+        transparent = true,
+    },
+    custom_highlights = function (colors)
+        return {
+            CursorLine = { bg = "none"}
         }
-        hl.MiniPickMatchCurrent  = {
-            bg = colors.polar_night.bright
-        }
-        hl.MiniPickPreviewLine = {
-            bg = colors.polar_night.bright
-        }
-    end
+    end,
+    auto_integrations = false,
+    integrations = {
+        telescope = {
+            enabled = true,
+        },
+        notify = true,
+        hop = true,
+    }
 })
 
-vim.cmd.colorscheme("nord")
+vim.cmd.colorscheme("catppuccin-nvim")

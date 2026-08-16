@@ -1,10 +1,13 @@
 vim.pack.add({
-        { src = _G.git_root .. "nvim-mini/mini.notify" },
+        { src = _G.git_root .. "rcarriga/nvim-notify" },
     },
     {
         confirm = false,
     })
 
-local notify = require("mini.notify")
-notify.setup()
-vim.keymap.set("n", "<leader>ns", notify.show_history)
+local notify = require("notify")
+notify.setup({
+    render = "compact",
+    stages = "static"
+})
+vim.notify = notify

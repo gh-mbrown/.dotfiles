@@ -41,3 +41,4 @@ end
 if command -q dotnet
     fish_add_path "$HOME/.dotnet/tools"
 end
+fish_config theme choose catppuccin-mocha --color-theme=dark

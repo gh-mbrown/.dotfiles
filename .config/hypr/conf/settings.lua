@@ -3,6 +3,16 @@ hl.config({
         gaps_in = 5,
         gaps_out = 15,
         border_size = 1,
+        col = {
+            active_border = {
+                colors = {
+                    Colors.maroon,
+                    Colors.red,
+                },
+                angle = 45,
+            },
+            inactive_border = Colors.base,
+        },
         resize_on_border = false,
         allow_tearing = false,
         layout = "dwindle",
@@ -16,15 +26,15 @@ hl.config({
             enabled = true,
             range = 15,
             render_power = 3,
-            color = "#3d404d"
+            color = Colors.surface0
         },
-        blur = {
-            enabled = false,
-            size = 5,
-            passes = 3,
-            popups = true,
-            input_methods = true,
-        }
+        -- blur = {
+        --     enabled = true,
+        --     size = 5,
+        --     passes = 1,
+        --     popups = true,
+        --     input_methods = true,
+        -- }
     },
     animations = {
         enabled = true,

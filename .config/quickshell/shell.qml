@@ -4,7 +4,8 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Wayland
-// import Quickshell.Services.SystemTray
+
+import "themes/catppuccin.js" as Catppuccin
 
 PanelWindow {
     anchors {
@@ -13,13 +14,9 @@ PanelWindow {
         right: true
     }
     implicitHeight: 30
-    color: "#1a1b26"
+    color: Catppuccin.crust
 
     id: root
-    property color colBg: "#1a1b26"
-    property color colCyan: "#0db9d7"
-    property color colBlue: "#7aa2d7"
-    property color colYellow: "#e0af68"
     property string fontFamily: "JetBrainsMono Nerd Font"
 
     property int cpuUsage: 0
@@ -74,7 +71,7 @@ PanelWindow {
         anchors.centerIn: parent
         id: clock
         text: Qt.formatDateTime(new Date(), "ddd, MMM dd - HH:mm")
-        color: root.colBlue
+        color: Catppuccin.blue
 
         Timer {
             interval: 1000
@@ -95,15 +92,17 @@ PanelWindow {
                 property var ws: Hyprland.workspaces.values.find(w => w.id == index + 1)
                 property bool isActive: Hyprland.focusedWorkspace?.id == (index + 1)
                 text: index + 1
-                color: isActive ? "#0db9d7" : "#444b6a"
+                color: isActive ? Catppuccin.peach : Catppuccin.surface2
                 font { 
                     pixelSize: 14 
                     bold: true 
                 }
 
                 MouseArea {
-                    anchors.fill: parent
-                    onClicked: Hyprland.dispatch("workspace " + (index + 1))
+                    anchors {
+                        fill: parent
+                    }
+                    onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + (index + 1) + " })")
                 }
             }
 
@@ -115,7 +114,7 @@ PanelWindow {
 
         Text {
             text: "CPU: " + cpuUsage + "%"
-            color: root.colYellow
+            color: Catppuccin.yellow
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize
@@ -126,12 +125,12 @@ PanelWindow {
         Rectangle {
             width: 1
             height: 16
-            color: root.colMuted
+            color: Catppuccin.muted
         }
 
         Text {
             text: "Mem " + memUsage + "%"
-            color: root.colCyan
+            color: Catppuccin.teal
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize

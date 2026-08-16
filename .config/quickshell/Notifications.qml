@@ -5,7 +5,7 @@ import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
 
-import "config.js" as Config
+import "themes/catppuccin.js" as Catppuccin
 
 Scope {
     id: root
@@ -73,7 +73,7 @@ Scope {
 
                     Timer {
                         running: card.modelData.urgency !== NotificationUrgency.Critical
-                        interval: Config.notifications.timeout
+                        interval: 5000
                         onTriggered: card.modelData.dismiss()
                     }
 
@@ -81,9 +81,9 @@ Scope {
                     Layout.preferredHeight: 60
                     // Layout.preferredHeight: layout.implicitHeigth + 20
                     radius: 8
-                    color: Config.colors.bg
+                    color: Catppuccin.base
                     border.width: 2
-                    border.color: modelData.urgency === NotificationUrgency.Critical ? Config.colors.red : Config.colors.purple
+                    border.color: modelData.urgency === NotificationUrgency.Critical ? Catppuccin.red : Catppuccin.lavender
 
                     RowLayout {
                         id: layout
@@ -109,10 +109,10 @@ Scope {
                             Text {
                                 Layout.fillWidth: true
                                 text: card.modelData.summary
-                                color: Config.colors.cyan
+                                color: Catppuccin.teal
                                 font {
-                                    family: Config.bar.fontFamily
-                                    pixelSize: Config.bar.fontSize
+                                    family: "JetBrainsMono Nerd Font"
+                                    pixelSize: 16
                                     bold: true
                                 }
                                 elide: Text.ElideRight
@@ -120,18 +120,18 @@ Scope {
 
                             Text {
                                 text: mode.time
-                                color: Config.colors.muted
+                                color: Catppuccin.mantle
                                 font {
-                                    family: Config.bar.fontFamily
-                                    pixelSize: Config.bar.fontSize - 3
+                                    family: "JetBrainsMono Nerd Font"
+                                    pixelSize: 13
                                 }
                             }
                             Text {
                                 text: "x"
-                                color: Config.colors.muted
+                                color: Catppuccin.mantle
                                 font {
-                                    family: Config.bar.fontFamily
-                                    pixelSize: Config.bar.fontSize - 1
+                                    family: "JetBrainsMono Nerd Font"
+                                    pixelSize: 15
                                 }
 
                                 MouseArea {
@@ -146,10 +146,10 @@ Scope {
                                 Layout.fillWidth: true
                                 visible: text !== ""
                                 text: card.modelData.body
-                                color: Config.colors.fg
+                                color: Catppuccin.text
                                 font {
-                                    family: Config.bar.fontFamily
-                                    pixelSize: Config.bar.fontSize - 1
+                                    family: "JetBrainsMono Nerd Font"
+                                    pixelSize: 15
                                 }
                                 wrapMode: Text.WordWrap
                             }
@@ -157,10 +157,10 @@ Scope {
                             Text {
                                 visible: model.appName !== ""
                                 text: model.appName
-                                color: Config.colors.muted
+                                color: Catppuccin.mantle
                                 font {
-                                    family: Config.bar.fontFamily
-                                    pixelSize: Config.bar.fontSize - 3
+                                    family: "JetBrainsMono Nerd Font"
+                                    pixelSize: 13
                                 }
                             }
                         }
@@ -200,10 +200,10 @@ Scope {
                 fill: parent
             }
             radius: 10
-            color: Config.colors.bg
+            color: Catppuccin.base
             border {
                 width: 2
-                color: Config.colors.purple
+                color: Catppuccin.lavender
             }
         }
 
@@ -221,20 +221,20 @@ Scope {
                 Text {
                     Layout.fillWidth: true
                     text: "Notifications"
-                    color: Config.colors.cyan
+                    color: Catppuccin.teal
                     font {
-                        family: Config.bar.fontFamily
-                        pixelSize: Config.bar.fontSize + 2
+                        family: "JetBrainsMono Nerd Font"
+                        pixelSize: 18
                         bold: true
                     }
                 }
                 Text {
                     text: "Clear all"
                     visible: server.history.count > 0
-                    color: Config.colors.red
+                    color: Catppuccin.red
                     font {
-                        family: Config.bar.fontFamily
-                        pixelSize: Config.bar.fontSize - 1
+                        family: "JetBrainsMono Nerd Font"
+                        pixelSize: 15
                     }
                     MouseArea {
                         anchors {
