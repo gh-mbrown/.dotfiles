@@ -1,10 +1,10 @@
 vim.pack.add({
-    { src = _G.git_root .. "christoomey/vim-tmux-navigator" },
-},
-{
-    confirm = false,
-    load = function () end,
-})
+        { src = _G.git_root .. "christoomey/vim-tmux-navigator" },
+    },
+    {
+        confirm = false,
+        load = function() end,
+    })
 
 local loaded = false
 local function lazy_nav(lhs)
@@ -20,4 +20,3 @@ end
 for _, lhs in ipairs({ "<C-h>", "<C-j>", "<C-k>", "<C-l>", "<C-\\>" }) do
     vim.keymap.set("n", lhs, lazy_nav(lhs))
 end
-
