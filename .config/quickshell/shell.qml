@@ -1,3 +1,5 @@
+//@ pragma UseQApplication
+//@ pragma IgnoreSystemSettings
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -5,7 +7,7 @@ import Quickshell.Io
 import Quickshell.Hyprland
 import Quickshell.Wayland
 
-import "themes/catppuccin.js" as Catppuccin
+import "./config" as C
 
 PanelWindow {
     anchors {
@@ -14,7 +16,7 @@ PanelWindow {
         right: true
     }
     implicitHeight: 30
-    color: Catppuccin.crust
+    color: C.Config.theme.crust
 
     id: root
     property string fontFamily: "JetBrainsMono Nerd Font"
@@ -85,7 +87,7 @@ PanelWindow {
         id: clock
         property string dateStr: "dddd MMMM dd - HH:mm:ss"
         text: Qt.formatDateTime(new Date(), clock.dateStr)
-        color: Catppuccin.text
+        color: C.Config.theme.text
         font {
             pixelSize: 16
             bold: true
@@ -111,10 +113,10 @@ PanelWindow {
                 property var ws: Hyprland.workspaces.values.find(w => w.id == index + 1)
                 property bool isActive: Hyprland.focusedWorkspace?.id == (index + 1)
                 text: index + 1
-                color: isActive ? Catppuccin.peach : Catppuccin.surface2
+                color: isActive ? C.Config.theme.peach : C.Config.theme.surface2
                 font { 
-                    pixelSize: 16
-                    bold: true 
+                    pixelSize: isActive ? 16 : 14
+                    bold: isActive
                 }
 
                 MouseArea {
@@ -133,7 +135,7 @@ PanelWindow {
 
         Text {
             text: "CPU: " + cpuProc.value + "%"
-            color: Catppuccin.yellow
+            color: C.Config.theme.yellow
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize
@@ -144,12 +146,12 @@ PanelWindow {
         Rectangle {
             width: 1
             height: 16
-            color: Catppuccin.muted
+            color: C.Config.theme.muted
         }
 
         Text {
             text: "CPU Temp: " + cpuTemp.value
-            color: Catppuccin.red
+            color: C.Config.theme.red
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize
@@ -160,12 +162,12 @@ PanelWindow {
         Rectangle {
             width: 1
             height: 16
-            color: Catppuccin.muted
+            color: C.Config.theme.muted
         }
 
         Text {
             text: "Memory: " + memProc.value + "%"
-            color: Catppuccin.teal
+            color: C.Config.theme.teal
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize
