@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/env sh
 
 set -euo pipefail
 
@@ -8,7 +8,7 @@ IGNORE=(
     ".git"
     ".gitignore" 
     ".gitmodules"
-    "deploy.sh"
+    "deploy.sh",
 )
 EXPAND_DIRS=(".config")
 
