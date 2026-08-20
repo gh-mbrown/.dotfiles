@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/env sh
 
 id=9999
 bright_raw=$(brightnessctl -m | awk -F, '{print $4}')

@@ -1,2 +1,2 @@
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
-Funcs.monitor_check()
+hl.exec_cmd("~/.config/hypr/scripts/lidcheck.sh")
