@@ -52,13 +52,10 @@ command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 
 [[ -f "$HOME/.fzf.zsh" ]] && source "$HOME/.fzf.zsh"
 
-for _p in \
-    /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh \
-    /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-do
-    [[ -f "$_p" ]] && source "$_p"
-done
-unset _p
+source "$HOME/.config/zsh/highlights/catppuccin_mocha-zsh-syntax-highlighting.zsh"
+
+syntax="/usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+[[ -f $syntax ]] && source $syntax
 
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=10000
