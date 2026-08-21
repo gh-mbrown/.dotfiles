@@ -27,7 +27,7 @@ _history_previous_command_arguments() {
 zle -N _history_previous_command_arguments
 
 bindkey '!' _history_previous_command
-bindkey '$' _history_previous_command_arguments
+# bindkey '$' _history_previous_command_arguments
 
 if [[ -o interactive ]] && [[ -z "$TMUX" ]] && [[ -z "$SSH_CONNECTION" ]] && [[ -z "$VSCODE_INJECTION" ]]; then
     exec tmux new-session -A -s main

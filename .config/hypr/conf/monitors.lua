@@ -1,2 +1,7 @@
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
-hl.exec_cmd("~/.config/hypr/scripts/lidcheck.sh")
+local state = Io.exec("cat /proc/acpi/button/lid/*/state")
+if state and state:match("open") then
+    hl.monitor({ output = "eDP-1", disabled = false })
+else
+    hl.monitor({ output = "eDP-1", disabled = true })
+end

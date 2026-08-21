@@ -11,7 +11,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
             return
         end
         vim.lsp.completion.enable(true, client.id, args.buf, {
-            autotrigger = true,
+            autotrigger = false,
             cmp = function(a, b)
                 local a_is_lsp = vim.tbl_get(a, "user_data", "nvim", "lsp", "client_id") ~= nil
                 local b_is_lsp = vim.tbl_get(b, "user_data", "nvim", "lsp", "client_id") ~= nil
@@ -21,6 +21,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 return false
             end
         })
+        vim.keymap.set("i", "<C-space>", function()
+            vim.lsp.completion.get()
+        end)
     end
 })
 

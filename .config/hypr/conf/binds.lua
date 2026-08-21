@@ -70,4 +70,11 @@ hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-hl.bind("switch:Lid Switch", hl.dsp.exec_cmd("~/.config/hypr/scripts/lidcheck.sh"))
+hl.bind("switch:Lid Switch", function()
+    local state = Io.exec("cat /proc/acpi/button/lid/*/state")
+    if state and state:match("open") then
+        hl.monitor({ output = "eDP-1", disabled = false })
+    else
+        hl.monitor({ output = "eDP-1", disabled = true })
+    end
+end)

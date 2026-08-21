@@ -18,10 +18,10 @@ hl.config({
         layout = "dwindle",
     },
     decoration = {
-        rounding = 6,
         rounding_power = 2,
         active_opacity = 1.0,
         inactive_opacity = 1.0,
+        rounding = 6,
         shadow = {
             enabled = true,
             range = 15,
