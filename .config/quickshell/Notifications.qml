@@ -183,18 +183,14 @@ Scope {
             top: true
             right: true
         }
-
         margins {
             top: 12
             right: 12
         }
-
         implicitWidth: 380
         implicitHeight: centerCol.implicitHeight + 24
         color: "transparent"
-
         exclusionMode: ExclusionMode.Ignore
-
         Rectangle {
             anchors {
                 fill: parent
@@ -205,42 +201,70 @@ Scope {
                 width: 2
                 color: Catppuccin.lavender
             }
-        }
-
-        ColumnLayout {
-            id: centerCol
-            anchors {
-                fill: parent
-                margins: 12
-            }
-            spacing: 10
-
-            RowLayout {
-                Layout.fillWidth: true
-
-                Text {
-                    Layout.fillWidth: true
-                    text: "Notifications"
-                    color: Catppuccin.teal
-                    font {
-                        family: "JetBrainsMono Nerd Font"
-                        pixelSize: 18
-                        bold: true
-                    }
+            ColumnLayout {
+                id: centerCol
+                spacing: 10
+                anchors {
+                    fill: parent
+                    margins: 12
                 }
-                Text {
-                    text: "Clear all"
-                    visible: server.history.count > 0
-                    color: Catppuccin.red
-                    font {
-                        family: "JetBrainsMono Nerd Font"
-                        pixelSize: 15
-                    }
-                    MouseArea {
-                        anchors {
-                            fill: parent
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Text {
+                        Layout.fillWidth: true
+                        text: server.summary
+                        color: Catppuccin.teal
+                        elide: Text.ElideRight
+                        font {
+                            family: "JetBrainsMono Nerd Font"
+                            pixelSize: 18
+                            bold: true
                         }
-                        onClicked: server.history.clear()
+                        Text {
+                            text: server.time
+                            color: Catppuccin.overlay0
+                            font {
+                                family: "JetBrainsMono Nerd Font"
+                                pixelSize: 15
+                            }
+                        }
+                        Text {
+                            text: "x"
+                            color: Catppuccin.overlay0
+                            font {
+                                pixelSize: 17
+                            }
+                            MouseArea {
+                                anchors {
+                                    fill: parent
+                                }
+                                onClicked: history.remove(index)
+                            }
+                        }
+                    }
+                    Text {
+                        Layout {
+                            fillWidth: true
+                            visibile: server.body !== ""
+                            text: server.body
+                            color: Catppuccin.peach
+                            font {
+                                family: "JetBrainsMono Nerd Font"
+                                pixelSize: 15
+                            }
+                            wrapMode: Text.WordWrap
+                        }
+                    }
+                    Text {
+                        visible: server.appName !== ""
+                        text: server.appName
+                        color: Catppuccin.peach
+                        font {
+                            family: "JetBrainsMono Nerd Font"
+                            pixelSize: 15
+                        }
                     }
                 }
             }

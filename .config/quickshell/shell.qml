@@ -16,7 +16,7 @@ PanelWindow {
         right: true
     }
     implicitHeight: 30
-    color: C.Config.theme.crust
+    color: C.Config.theme.base
 
     id: root
     property string fontFamily: "JetBrainsMono Nerd Font"
@@ -71,6 +71,19 @@ PanelWindow {
         Component.onCompleted: running = true
     }
 
+    Process {
+        id: battery
+        property string value: ""
+        command: ["sh", "-c", "upower -i /org/freedesktop/UPower/devices/battery_BAT0 | grep percentage"]
+        stdout: SplitParser {
+            onRead: data => {
+                var parts = data.trim().split(/\s+/)
+                battery.value = parts[1]
+            }
+        }
+        Component.onCompleted: running = true
+    }
+
     Timer {
         interval: 2000
         running: true
@@ -79,6 +92,7 @@ PanelWindow {
             cpuProc.running = true
             memProc.running = true
             cpuTemp.running = true
+            battery.running = true
         }
     }
 
@@ -168,6 +182,22 @@ PanelWindow {
         Text {
             text: "Memory: " + memProc.value + "%"
             color: C.Config.theme.teal
+            font {
+                family: root.fontFamily
+                pixelSize: root.fontSize
+                bold: true
+            }
+        }
+
+        Rectangle {
+            width: 1
+            height: 16
+            color: C.Config.theme.muted
+        }
+
+        Text {
+            text: "Battery: " + battery.value
+            color: C.Config.theme.lavender
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize

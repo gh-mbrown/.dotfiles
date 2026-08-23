@@ -1,0 +1,6 @@
+[Unit]
+Description=Mail check
+
+[Service]
+Type=oneshot
+ExecStart=/home/%u/.config/hypr/scripts/mailcheck.sh

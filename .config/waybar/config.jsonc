@@ -1,50 +1,48 @@
 {
-    "layer": "top",
+    "layer": "bottom",
     "position": "top",
     "height": 34,
 
     "modules-left": [
-        "hyprland/workspaces",
-        "custom/window"
+        "network",
+        "pulseaudio",
+        "cpu",
+        "memory",
+        "battery",
+        "tray",
+        "hyprland/window"
     ],
 
     "modules-center": [
-        "clock"
+        "hyprland/workspaces"
     ],
 
     "modules-right": [
-        "pulseaudio",
-        "network",
-        "battery",
-        "tray"
+        "clock"
     ],
 
     "hyprland/workspaces": {
         "format": "{icon}",
-        "format-icons": {
-            "1": "[1]",
-            "2": "[2]",
-            "3": "[3]",
-            "4": "[4]",
-            "5": "[5]",
-            "6": "[6]",
-            "7": "[7]",
-            "8": "[8]",
-            "9": "[9]",
-            "10": "[10]",
-            "urgent": "[!]",
-        },
+        "on-click": "activate",
         "sort-by-number": true,
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": []
+        }
     },
 
-    "custom/window": {
-        "exec": "~/.config/waybar/scripts/window-name.sh",
-        "interval": 1,
-        "max-length": 40
+    "hyprland/window": {
+        "format": "{title}",
+        "rewrite": {
+            "(.*) (Mozilla) (Firefox)": "$3"
+        }
     },
 
     "clock": {
-        "format": "{:%a %b %d %H:%M}"
+        "format": "{:%A %B %d %H:%M}"
     },
 
     "cpu": {

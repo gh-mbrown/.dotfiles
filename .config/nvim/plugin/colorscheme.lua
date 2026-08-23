@@ -11,7 +11,7 @@ require("catppuccin").setup({
     float = {
         transparent = true,
     },
-    custom_highlights = function (colors)
+    custom_highlights = function (_)
         return {
             CursorLine = { bg = "none"}
         }

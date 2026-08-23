@@ -6,29 +6,6 @@ _prepend_path() {
 _prepend_path "$HOME/.local/bin"
 _prepend_path "$HOME/Applications/depot_tools"
 
-_history_previous_command() {
-    if [[ $LBUFFER == *! ]]; then
-        LBUFFER=${LBUFFER%!}
-        LBUFFER+="$(fc -ln 1)"
-    else
-        LBUFFER+='!'
-    fi
-}
-zle -N _history_previous_command
-
-_history_previous_command_arguments() {
-    if [[ $LBUFFER == *! ]]; then
-        LBUFFER=${LBUFFER%!}
-        zle insert-last-word
-    else
-        LBUFFER+='!'
-    fi
-}
-zle -N _history_previous_command_arguments
-
-bindkey '!' _history_previous_command
-# bindkey '$' _history_previous_command_arguments
-
 if [[ -o interactive ]] && [[ -z "$TMUX" ]] && [[ -z "$SSH_CONNECTION" ]] && [[ -z "$VSCODE_INJECTION" ]]; then
     exec tmux new-session -A -s main
 fi
@@ -50,12 +27,13 @@ unset -f _prepend_path
 
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 
-[[ -f "$HOME/.fzf.zsh" ]] && source "$HOME/.fzf.zsh"
+if command -v fzf >/dev/null 2>&1; then
+    [[ ! -f "$HOME/.fzf.zsh" ]] && fzf --zsh > "$HOME/.fzf.zsh"
+    source "$HOME/.fzf.zsh"
+fi
 
-source "$HOME/.config/zsh/highlights/catppuccin_mocha-zsh-syntax-highlighting.zsh"
-
-syntax="/usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-[[ -f $syntax ]] && source $syntax
+SYNTAX="/usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+[[ -f $SYNTAX ]] && source $SYNTAX
 
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=10000

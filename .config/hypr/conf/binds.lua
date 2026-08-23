@@ -29,6 +29,9 @@ hl.bind(main_mod .. " + ALT + H", hl.dsp.window.move({ direction = "left" }))
 hl.bind(main_mod .. " + ALT + J", hl.dsp.window.move({ direction = "down" }))
 hl.bind(main_mod .. " + ALT + K", hl.dsp.window.move({ direction = "up" }))
 hl.bind(main_mod .. " + ALT + L", hl.dsp.window.move({ direction = "right" }))
+hl.bind(main_mod .. " + N", hl.dsp.exec_cmd("dunstctl close"))
+hl.bind(main_mod .. " + SHIFT + N", hl.dsp.exec_cmd("dunstctl close-all"))
+hl.bind(main_mod .. " + I", hl.dsp.exec_cmd("dunstctl context"))
 hl.bind(
     "XF86AudioRaiseVolume",
     function()
