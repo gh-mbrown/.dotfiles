@@ -3,3 +3,5 @@
 	email = malcolm.brown@brcon.net
 [init]
 	defaultBranch = master
+[core]
+    editor = "nvim"

@@ -6,7 +6,6 @@ import Quickshell.Wayland
 import Quickshell.Io
 import "../../services"
 import "../../config"
-import "."
 
 PanelWindow {
     id: centerWindow
@@ -128,6 +127,81 @@ PanelWindow {
                     fillWidth: true
                     fillHeight: true
                 }
+                clip: true
+                spacing: 4
+                model: Notifications.groupedList
+
+                delegate: ColumnLayout {
+                    width: ListView.view.width
+                    spacing: 4
+
+                    RowLayout {
+                        Layout {
+                            fillWidth: true
+                            topMargin: 6
+                        }
+
+                        Label {
+                            text: modelData.appName
+                            font {
+                                pixelSize: 11
+                                bold: true
+                            }
+                            color: Config.overlay0
+                            Layout {
+                                fillWidth: true
+                            }
+                        }
+
+                        Label {
+                            text: modelData.entries.length
+                            font {
+                                pixelSize: 11
+                            }
+                            color: Conifg.text
+                        }
+                    }
+
+                    Repeater {
+                        model: modelData.entries
+                        delegate: CenterEntry {
+                            entry: modelData
+                            width: ListView.view ? ListView.view.width : parent.width
+                        }
+                    }
+                }
+            }
+
+            RowLayout {
+                Layout {
+                    fillWidth: true
+                }
+                spacing: 8
+
+                Button {
+                    text: "Clear All"
+                    enabled: Notifications.history.length > 0
+                    Layout {
+                        fillWidth: true
+                    }
+                    onClicked: Notifications.clearHistory()
+                }
+
+                Button {
+                    text: "Dismiss popups"
+                    onClicked: Notifications.dismissAllPopups()
+                }
+            }
         }
+    }
+
+    IpcHandler {
+        target: "notifications"
+
+        function toggle(): void { Notifications.toggleCenter() }
+        function open(): void { Notifications.centerOpen = true; Notifications.markAllRead() }
+        function close(): void { Notifications.closeCenter() }
+        function toggleDnd(): void { Notifications.toggleDnd() }
+        function clear(): void { Notifications.clearHistory() }
     }
 }

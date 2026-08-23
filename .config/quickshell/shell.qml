@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
-import Quickshell.Wayland
 
 import "./config" as C
 
@@ -16,7 +15,7 @@ PanelWindow {
         right: true
     }
     implicitHeight: 30
-    color: C.Config.theme.base
+    color: C.Config.base
 
     id: root
     property string fontFamily: "JetBrainsMono Nerd Font"
@@ -101,7 +100,7 @@ PanelWindow {
         id: clock
         property string dateStr: "dddd MMMM dd - HH:mm:ss"
         text: Qt.formatDateTime(new Date(), clock.dateStr)
-        color: C.Config.theme.text
+        color: C.Config.text
         font {
             pixelSize: 16
             bold: true
@@ -127,7 +126,7 @@ PanelWindow {
                 property var ws: Hyprland.workspaces.values.find(w => w.id == index + 1)
                 property bool isActive: Hyprland.focusedWorkspace?.id == (index + 1)
                 text: index + 1
-                color: isActive ? C.Config.theme.peach : C.Config.theme.surface2
+                color: isActive ? C.Config.peach : C.Config.surface2
                 font { 
                     pixelSize: isActive ? 16 : 14
                     bold: isActive
@@ -149,7 +148,7 @@ PanelWindow {
 
         Text {
             text: "CPU: " + cpuProc.value + "%"
-            color: C.Config.theme.yellow
+            color: C.Config.yellow
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize
@@ -160,12 +159,12 @@ PanelWindow {
         Rectangle {
             width: 1
             height: 16
-            color: C.Config.theme.muted
+            color: C.Config.muted
         }
 
         Text {
             text: "CPU Temp: " + cpuTemp.value
-            color: C.Config.theme.red
+            color: C.Config.red
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize
@@ -176,12 +175,12 @@ PanelWindow {
         Rectangle {
             width: 1
             height: 16
-            color: C.Config.theme.muted
+            color: C.Config.muted
         }
 
         Text {
             text: "Memory: " + memProc.value + "%"
-            color: C.Config.theme.teal
+            color: C.Config.teal
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize
@@ -192,12 +191,12 @@ PanelWindow {
         Rectangle {
             width: 1
             height: 16
-            color: C.Config.theme.muted
+            color: C.Config.muted
         }
 
         Text {
             text: "Battery: " + battery.value
-            color: C.Config.theme.lavender
+            color: C.Config.lavender
             font {
                 family: root.fontFamily
                 pixelSize: root.fontSize

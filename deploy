@@ -8,7 +8,7 @@ IGNORE=(
     ".git"
     ".gitignore" 
     ".gitmodules"
-    "deploy.sh",
+    "deploy",
 )
 EXPAND_DIRS=(".config")
 
