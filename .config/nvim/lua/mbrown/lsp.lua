@@ -6,24 +6,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, opts)
         vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
         vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
-        local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
-        if not client:supports_method("textDocument/completion") then
-            return
+
+        local success, blink = pcall(require, "blink.cmp")
+
+        if success then
+            local cap = vim.lsp.protocol.make_client_capabilities()
+            cap = vim.tbl_deep_extend("force", cap, blink.get_lsp_capabilities({}, false))
         end
-        vim.lsp.completion.enable(true, client.id, args.buf, {
-            autotrigger = true,
-            cmp = function(a, b)
-                local a_is_lsp = vim.tbl_get(a, "user_data", "nvim", "lsp", "client_id") ~= nil
-                local b_is_lsp = vim.tbl_get(b, "user_data", "nvim", "lsp", "client_id") ~= nil
-                if a_is_lsp ~= b_is_lsp then
-                    return a_is_lsp
-                end
-                return false
-            end
-        })
-        vim.keymap.set("i", "<C-space>", function()
-            vim.lsp.completion.get()
-        end)
     end
 })
 

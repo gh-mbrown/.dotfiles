@@ -18,11 +18,14 @@ require("catppuccin").setup({
     end,
     auto_integrations = false,
     integrations = {
-        telescope = {
-            enabled = true,
-        },
         notify = true,
         hop = true,
+        blink_cmp = {
+            style = "bordered"
+        },
+        blink_pairs = true,
+        blink_indent = true,
+        harpoon = true,
     }
 })
 
