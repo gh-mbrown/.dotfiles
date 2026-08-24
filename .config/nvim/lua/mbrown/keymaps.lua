@@ -28,6 +28,7 @@ vim.keymap.set("n", "<leader>wq", "<cmd>close<CR>", {
 vim.keymap.set("n", "<leader>wt", "<cmd>tabclose<CR>", {
     desc = "Close Tab"
 })
+vim.keymap.set("n", "<leader>qq", "<cmd>cclose<CR>")
 vim.keymap.set("n", "<leader>ii", "<cmd>Inspect<CR>")
 vim.keymap.set("n", "<leader>tt", "<cmd>OpenTerminal<CR>")
 vim.keymap.set("n", "<leader>tn", "<cmd>terminal<CR>")

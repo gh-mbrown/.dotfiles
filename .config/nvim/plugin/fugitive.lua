@@ -29,9 +29,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
     once = true,
     callback = function()
-        if vim.fn.finddir(".git", ".;") ~= "" then
-            fugitive_load()
-        end
+        if vim.fn.finddir(".git", ".;") ~= "" then fugitive_load() end
     end
 })
 
