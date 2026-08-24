@@ -9,10 +9,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
         vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
         vim.keymap.set("n", "<leader>dd", vim.diagnostic.setqflist, opts)
+        vim.keymap.set("n", "J", vim.diagnostic.open_float, {
+            desc = "Hover Diagnostic Info",
+            buffer = args.buf,
+        })
         vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
 
         local success, blink = pcall(require, "blink.cmp")
-
         if success then
             local cap = vim.lsp.protocol.make_client_capabilities()
             cap = vim.tbl_deep_extend("force", cap, blink.get_lsp_capabilities({}, false))
