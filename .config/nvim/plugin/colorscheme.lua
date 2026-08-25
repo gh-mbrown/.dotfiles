@@ -13,7 +13,7 @@ require("catppuccin").setup({
     },
     custom_highlights = function (_)
         return {
-            CursorLine = { bg = "none"}
+            CursorLine = { bg = "none"},
         }
     end,
     auto_integrations = false,
@@ -26,7 +26,8 @@ require("catppuccin").setup({
         blink_pairs = true,
         blink_indent = true,
         harpoon = true,
-    }
+    },
+    compile_path = vim.fn.stdpath("cache").. "/catppuccin",
 })
 
 vim.cmd.colorscheme("catppuccin-nvim")

@@ -12,13 +12,12 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 vim.pack.add({
-        { src = _G.git_root .. "saghen/blink.lib" },
-        { src = _G.git_root .. "saghen/blink.pairs", version = vim.version.range("*") },
-    },
-    {
-        confirm = false,
-        load = function() end,
-    })
+    { src = _G.git_root .. "saghen/blink.lib" },
+    { src = _G.git_root .. "saghen/blink.pairs", version = vim.version.range("*") },
+}, {
+    confirm = false,
+    load = function() end,
+})
 
 vim.api.nvim_create_autocmd("InsertEnter", {
     once = true,
@@ -38,6 +37,9 @@ vim.api.nvim_create_autocmd("InsertEnter", {
                     "BlinkPairsCyan",
                 },
             },
+            mappings = {
+                disabled_filetypes = { "fff_input", }
+            }
         })
     end
 })
