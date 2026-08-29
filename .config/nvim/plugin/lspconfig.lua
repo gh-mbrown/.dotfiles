@@ -1,10 +1,9 @@
 vim.pack.add({
-        { src = _G.git_root .. "neovim/nvim-lspconfig" },
-    },
-    {
-        confirm = false,
-        load = function() end
-    })
+    { src = _G.git_root .. "neovim/nvim-lspconfig" },
+}, {
+    confirm = false,
+    load = function() end
+})
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
     once = true,
     callback = function()

@@ -1,11 +1,10 @@
 vim.pack.add({
-        { src = _G.git_root .. "ThePrimeagen/harpoon", version = "harpoon2", },
-        { src = _G.git_root .. "nvim-lua/plenary.nvim" },
-    },
-    {
-        confirm = false,
-        load = function() end,
-    })
+    { src = _G.git_root .. "ThePrimeagen/harpoon", version = "harpoon2", },
+    { src = _G.git_root .. "nvim-lua/plenary.nvim" },
+}, {
+    confirm = false,
+    load = function() end,
+})
 
 local loaded = false
 local function load_harpoon()

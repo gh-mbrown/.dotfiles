@@ -1,10 +1,9 @@
 vim.pack.add({
-        { src = _G.git_root .. "mbbill/undotree" }
-    },
-    {
-        confirm = false,
-        load = function () end
-    })
+    { src = _G.git_root .. "mbbill/undotree" }
+}, {
+    confirm = false,
+    load = function() end
+})
 
 vim.g.undotree_DiffCommand = vim.fn.has("win32") == 1 and "FC" or "diff"
 vim.g.undotree_SetFocusWhenToggle = 1

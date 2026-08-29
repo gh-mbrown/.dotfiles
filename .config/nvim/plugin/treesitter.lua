@@ -13,7 +13,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.pack.add({
     { src = _G.git_root .. "nvim-treesitter/nvim-treesitter" },
-    { src = _G.git_root .. "nvim-treesitter/nvim-treesitter-context" },
     { src = _G.git_root .. "nvim-treesitter/nvim-treesitter-textobjects" }
 }, {
     confirm = false,
@@ -55,9 +54,6 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
         end)
         vim.keymap.set("n", "<leader>ti", "<cmd>InspectTree<CR>")
         vim.keymap.set("n", "<leader>te", "<cmd>EditQuery<CR>")
-        vim.keymap.set("n", "[c", function()
-            require("treesitter-context").go_to_context(vim.v.count1)
-        end, { silent = true })
         new_treesitter()
     end
 })

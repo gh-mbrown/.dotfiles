@@ -1,17 +1,8 @@
 vim.pack.add({
-        { src = _G.git_root .. "tpope/vim-fugitive" },
-    },
-    {
-        confirm = false,
-        load = function() end
-    })
-
-local loaded = false
-local function fugitive_load()
-    if loaded then return end
-    loaded = true
-    vim.cmd.packadd("vim-fugitive")
-end
+    { src = _G.git_root .. "tpope/vim-fugitive" },
+}, {
+    confirm = false,
+})
 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "gitcommit",
@@ -26,57 +17,19 @@ vim.api.nvim_create_autocmd("FileType", {
     end
 })
 
-vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
-    once = true,
-    callback = function()
-        if vim.fn.finddir(".git", ".;") ~= "" then fugitive_load() end
-    end
-})
-
-vim.keymap.set("n", "<leader>gg", function()
-    fugitive_load()
-    vim.cmd.Git()
-end)
-vim.keymap.set("n", "<leader>gB", function()
-    fugitive_load()
-    vim.cmd.Git("blame")
-end)
-vim.keymap.set("n", "<leader>gl", function()
-    fugitive_load()
-    vim.cmd.Git("--paginate log")
-end)
-vim.keymap.set("n", "<leader>gD", function()
-    fugitive_load()
-    vim.cmd.Git("--paginate diff")
-end)
-vim.keymap.set("n", "<leader>gd", function()
-    fugitive_load()
-    vim.cmd.Gvdiffsplit()
-end)
-vim.keymap.set("n", "<leader>gm", function()
-    fugitive_load()
-    vim.cmd.Git("mergetool")
-end)
-vim.keymap.set("n", "<leader>gt", function()
-    fugitive_load()
-    vim.cmd.Git("difftool")
-end)
-vim.keymap.set("n", "<leader>gp", function()
-    fugitive_load()
-    vim.cmd.Git("pull --rebase")
-end)
-vim.keymap.set("n", "<leader>gP", function()
-    fugitive_load()
-    vim.cmd.Git("push")
-end)
+vim.keymap.set("n", "<leader>gg", "<cmd>Git<CR>")
+vim.keymap.set("n", "<leader>gb", "<cmd>Git blame<CR>")
+vim.keymap.set("n", "<leader>gl", "<cmd>Git --paginate log<CR>")
+vim.keymap.set("n", "<leader>gD", "<cmd>Git --paginate diff<CR>")
+vim.keymap.set("n", "<leader>gd", "<cmd>Gvdiffsplit<CR>")
+vim.keymap.set("n", "<leader>gm", "<cmd>Git mergetool<CR>")
+vim.keymap.set("n", "<leader>gt", "<cmd>Git difftool<CR>")
+vim.keymap.set("n", "<leader>gp", "<cmd>Git pull --rebase<CR>")
+vim.keymap.set("n", "<leader>gP", "<cmd>Git push<CR>")
 vim.keymap.set("n", "<leader>gc", function()
-    fugitive_load()
     local branch = vim.fn.input("Branch Name: ")
     if not branch or branch == "" then return end
     vim.cmd.Git("checkout -b " .. branch)
     vim.cmd.Git("push -u origin " .. branch)
 end)
-vim.keymap.set("n", "<leader>gi", function()
-    fugitive_load()
-    vim.cmd.Git("init")
-end)
+vim.keymap.set("n", "<leader>gi", "<cmd>Git init<CR>")
