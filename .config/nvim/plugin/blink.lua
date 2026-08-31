@@ -33,7 +33,7 @@ vim.api.nvim_create_autocmd("InsertEnter", {
 		local blink = require("blink.cmp")
 		blink.setup({
 			enabled = function()
-				return not vim.tbl_contains({ "fff_input" }, vim.bo.filetype)
+				return not vim.tbl_contains({ "fff_input", "oil" }, vim.bo.filetype)
 			end,
 			keymap = { preset = "default" },
 			appearance = {
@@ -63,7 +63,7 @@ vim.api.nvim_create_autocmd("InsertEnter", {
 				},
 			},
 			mappings = {
-				disabled_filetypes = { "fff_input", "vim" },
+				disabled_filetypes = { "fff_input", "vim", "oil" },
 			},
 		})
 	end,
@@ -78,6 +78,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 				filetypes = {
 					include_defaults = true,
 					"git",
+					"oil",
 				},
 			},
 		})
