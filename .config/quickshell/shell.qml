@@ -22,7 +22,7 @@ PanelWindow {
     property int fontSize: 14
 
     Process {
-        id: cpuProc
+        id: cpu
         property int value: 0
         property int lastCpuTotal: 0
         property int lastCpuIdle: 0
@@ -32,18 +32,18 @@ PanelWindow {
                 var p = data.trim().split(/\s+/)
                 var idle = parseInt(p[4]) + parseInt(p[5])
                 var total = p.slice(1, 8).reduce((a, b) => a + parseInt(b), 0)
-                if (cpuProc.lastCpuTotal > 0) {
-                    cpuProc.value = Math.round(100 * (1 - (idle - cpuProc.lastCpuIdle) / (total - cpuProc.lastCpuTotal)))
+                if (cpu.lastCpuTotal > 0) {
+                    cpu.value = Math.round(100 * (1 - (idle - cpu.lastCpuIdle) / (total - cpu.lastCpuTotal)))
                 }
-                cpuProc.lastCpuTotal = total
-                cpuProc.lastCpuIdle = idle
+                cpu.lastCpuTotal = total
+                cpu.lastCpuIdle = idle
             }
         }
         Component.onCompleted: running = true
     }
 
     Process {
-        id: memProc
+        id: mem
         property int value: 0
         command: ["sh", "-c", "free | grep Mem"]
         stdout: SplitParser {
@@ -51,22 +51,9 @@ PanelWindow {
                 var parts = data.trim().split(/\s+/)
                 var total = parseInt(parts[1]) || 1
                 var used = parseInt(parts[2]) || 0
-                memProc.value = Math.round(100 * used / total)
+                mem.value = Math.round(100 * used / total)
             }
         }
-        Component.onCompleted: running = true
-    }
-
-    Process {
-        id: cpuTemp
-        property string value: ""
-        command: ["sh", "-c", "sensors | grep CPU:"]
-        stdout: SplitParser {
-            onRead: data => {
-                var parts = data.trim().split(/\s+/)
-                cpuTemp.value = parts[1].slice(1)
-            }
-        } 
         Component.onCompleted: running = true
     }
 
@@ -88,8 +75,8 @@ PanelWindow {
         running: true
         repeat: true
         onTriggered: {
-            cpuProc.running = true
-            memProc.running = true
+            cpu.running = true
+            mem.running = true
             cpuTemp.running = true
             battery.running = true
         }
@@ -147,7 +134,7 @@ PanelWindow {
         }
 
         Text {
-            text: "CPU: " + cpuProc.value + "%"
+            text: "CPU: " + cpu.value + "%"
             color: C.Config.yellow
             font {
                 family: root.fontFamily
@@ -157,29 +144,13 @@ PanelWindow {
         }
 
         Rectangle {
-            width: 1
-            height: 16
+            implicitWidth: 1
+            implicitHeight: 16
             color: C.Config.muted
         }
 
         Text {
-            text: "CPU Temp: " + cpuTemp.value
-            color: C.Config.red
-            font {
-                family: root.fontFamily
-                pixelSize: root.fontSize
-                bold: true
-            }
-        }
-        
-        Rectangle {
-            width: 1
-            height: 16
-            color: C.Config.muted
-        }
-
-        Text {
-            text: "Memory: " + memProc.value + "%"
+            text: "Memory: " + mem.value + "%"
             color: C.Config.teal
             font {
                 family: root.fontFamily
@@ -189,8 +160,8 @@ PanelWindow {
         }
 
         Rectangle {
-            width: 1
-            height: 16
+            implicitWidth: 1
+            implicitHeight: 16
             color: C.Config.muted
         }
 

@@ -31,4 +31,10 @@ QtObject {
     readonly property color crust: "#11111b"
     readonly property int radius: 12
     readonly property int popupWidth: 380
+
+    function urgencyColor(urgency) {
+        if (urgency === "critical") return red
+        if (urgency === "low") return surface2
+        return blue
+    }
 }
