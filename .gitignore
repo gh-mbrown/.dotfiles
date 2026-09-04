@@ -17,3 +17,8 @@
 .config/fish/fish_variables
 .config/GIMP
 .config/retroarch
+.config/btop/btop.log
+.config/sublime-text/Installed Packages
+.config/sublime-text/Lib
+.config/sublime-text/Local
+.config/sublime-text/Packages/mdpopups

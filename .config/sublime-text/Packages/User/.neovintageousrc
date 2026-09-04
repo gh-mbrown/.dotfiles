@@ -1,0 +1,37 @@
+" A double quote character starts a comment.
+set hlsearch
+set ignorecase
+set smartcase
+set incsearch
+
+let mapleader=<space>
+vnoremap <Leader>y "+y
+nnoremap <C-n> :nohlsearch<CR>
+vnoremap <lt> <lt>gv
+vnoremap > >gv
+nnoremap > >>
+vnoremap p P
+xnoremap J :SwapLineDown<CR>
+xnoremap K :SwapLineUp<CR>
+nnoremap <Leader>ws :split<CR>
+nnoremap <Leader>wv :vsplit<CR>
+nnoremap <Leader>wq :close<CR>
+nnoremap gd :LspSymbolDefinition<CR>
+nnoremap gi :LspSymbolImplementation<CR>
+nnoremap gr :LspSymbolReference<CR>
+nnoremap K :LspHover<CR>
+nnoremap <Leader>ca :LspCodeActions<CR>
+nnoremap <Leader>cr :LspSymbolRename<CR>
+nnoremap <Leader>cf :LspFormatDocument<CR>
+nnoremap <Leader>dd :LspShowDiagnosticsPanel<CR>
+nnoremap <Leader>pf :ShowOverlay overlay=goto show_files=true<CR>
+nnoremap <Leader>/ :ShowPanel panel=find_in_files<CR>
+nnoremap <Leader>gg :GitStatus<CR>
+nnoremap <Leader>gb :GitBlame<CR>
+nnoremap <Leader>gl :GitLog<CR>
+nnoremap <Leader>gd :GitDiff<CR>
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+nnoremap <Leader><Leader> :ShowOverlay overlay=command_palette<CR>

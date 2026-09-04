@@ -1,0 +1,23 @@
+{
+	"bootstrapped": true,
+	"in_process_packages":
+	[
+	],
+	"installed_packages":
+	[
+		"ayu",
+		"Catppuccin color schemes",
+		"FileIcons",
+		"Git",
+		"LSP",
+		"LSP-bash",
+		"LSP-lua",
+		"LSP-pyright",
+		"LSP-rust-analyzer",
+		"NeoVintageous",
+		"Origami",
+		"Package Control",
+		"Terminus",
+		"Zig Language",
+	],
+}
