@@ -9,10 +9,10 @@ vim.o.expandtab = true
 vim.o.autoindent = true
 vim.o.cindent = true
 vim.opt.cinoptions = {
-    "g0",
-    "N-s",
-    "t0",
-    "(0",
+	"g0",
+	"N-s",
+	"t0",
+	"(0",
 }
 vim.o.number = true
 vim.o.relativenumber = true
@@ -35,6 +35,3 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.pumborder = "rounded"
 vim.o.pumheight = 10
-vim.o.wildoptions = "pum,fuzzy"
-vim.o.wildmode = "noselect:lastused,full"
-vim.o.wildignorecase = true

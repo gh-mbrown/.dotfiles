@@ -22,9 +22,14 @@ require("catppuccin").setup({
 		blink_cmp = {
 			style = "bordered",
 		},
-		blink_pairs = true,
-		blink_indent = true,
 		harpoon = true,
+		telescope = {
+			enabled = true,
+		},
+		mini = {
+			enabled = true,
+			indentscope_color = "text",
+		},
 	},
 	compile_path = vim.fn.stdpath("cache") .. "/catppuccin",
 })

@@ -1,4 +1,0 @@
-[
-   { "keys": ["ctrl+y"], "command": "commit_completion", "context": [{"key": "auto_complete_visible"}] },
-   { "keys": ["enter"], "command": "insert", "args": {"characters": "\n"}, "context": [{"key": "auto_complete_visible"}] } 
-]

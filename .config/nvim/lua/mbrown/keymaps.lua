@@ -1,17 +1,16 @@
-vim.keymap.set("v", "<leader>y", '"+y')
-vim.keymap.set("n", "<leader>rr", "<cmd>restart<CR>")
-vim.keymap.set("n", "<leader>up", "<cmd>UpdatePlugins<CR>", {
+vim.keymap.set("v", "<leader>y", '"+y', { desc = "Yank to register" })
+vim.keymap.set("n", "<leader>rr", "<cmd>restart<CR>", { desc = "Restart Nvim" })
+vim.keymap.set("n", "<leader>xu", "<cmd>UpdatePlugins<CR>", {
 	desc = "Update Plugins",
 })
-vim.keymap.set("n", "<leader>cp", "<cmd>CleanPlugins<CR>")
-vim.keymap.set("n", "<leader>lp", "<cmd>ListPlugins<CR>")
+vim.keymap.set("n", "<leader>xc", "<cmd>CleanPlugins<CR>", { desc = "Clean Plugins" })
+vim.keymap.set("n", "<leader>xl", "<cmd>ListPlugins<CR>", { desc = "List Plugins" })
 vim.keymap.set("n", "<leader>bd", "<cmd>CloseBuffer<CR>", {
 	desc = "Close Buffer",
 })
 vim.keymap.set("n", "<leader>bp", "<cmd>OpenPreviousBuffer<CR>", {
 	desc = "Open Previous Buffer",
 })
-vim.keymap.set("n", "<leader>bb", "<cmd>Bufferlist<CR>")
 vim.keymap.set("n", "<leader>cl", "<cmd>checkhealth vim.lsp<CR>", {
 	desc = "Check LSP Health",
 })
@@ -27,12 +26,12 @@ vim.keymap.set("n", "<leader>wq", "<cmd>close<CR>", {
 vim.keymap.set("n", "<leader>wt", "<cmd>tabclose<CR>", {
 	desc = "Close Tab",
 })
-vim.keymap.set("n", "<leader>ii", "<cmd>Inspect<CR>")
-vim.keymap.set("n", "<leader>tt", "<cmd>OpenTerminal<CR>")
-vim.keymap.set("n", "<leader>tn", "<cmd>terminal<CR>")
-vim.keymap.set("t", "<C-b>", "<C-\\><C-n><cmd>OpenPreviousBuffer<CR>")
-vim.keymap.set("t", "<C-x>", "<C-\\><C-n><cmd>CloseBuffer<CR>")
-vim.keymap.set("t", "<C-e><C-e>", "<C-\\><C-n>")
+vim.keymap.set("n", "<leader>ii", "<cmd>Inspect<CR>", { desc = "Inspect" })
+vim.keymap.set("n", "<M-t>", "<cmd>OpenTerminal<CR>", { desc = "Toggle Terminal" })
+vim.keymap.set("n", "<M-T>", "<cmd>terminal<CR>", { desc = "New Terminal" })
+vim.keymap.set("t", "<C-b>", "<C-\\><C-n><cmd>OpenPreviousBuffer<CR>", { desc = "Previous Buffer" })
+vim.keymap.set("t", "<C-x>", "<C-\\><C-n><cmd>CloseBuffer<CR>", { desc = "Close Terminal" })
+vim.keymap.set("t", "<C-e><C-e>", "<C-\\><C-n>", { desc = "To Normal Mode" })
 vim.keymap.set("v", "<", "<gv", {
 	desc = "Outdent",
 })

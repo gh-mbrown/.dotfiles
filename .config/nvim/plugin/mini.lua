@@ -1,0 +1,275 @@
+local mini_root = _G.git_root .. "nvim-mini/"
+
+vim.pack.add({
+	{ src = mini_root .. "mini.pairs" },
+	{ src = mini_root .. "mini.indentscope" },
+	{ src = mini_root .. "mini.notify" },
+	{ src = mini_root .. "mini.files" },
+	{ src = mini_root .. "mini.icons" },
+	{ src = mini_root .. "mini.completion" },
+	{ src = mini_root .. "mini.snippets" },
+	{ src = mini_root .. "mini.pick" },
+	{ src = mini_root .. "mini.extra" },
+	{ src = mini_root .. "mini.cmdline" },
+	{ src = mini_root .. "mini.clue" },
+	{ src = _G.git_root .. "rafamadriz/friendly-snippets" },
+}, {
+	confirm = false,
+	load = function() end,
+})
+
+-- Icons load
+vim.cmd.packadd("mini.icons")
+require("mini.icons").setup()
+
+-- Notify load
+vim.cmd.packadd("mini.notify")
+local notify = require("mini.notify")
+notify.setup()
+vim.keymap.set("n", "<leader>nh", notify.show_history, { desc = "Notify History" })
+
+-- Files load
+vim.cmd.packadd("mini.files")
+local files = require("mini.files")
+files.setup({
+	mappings = {
+		go_in = "<CR>",
+		go_in_plus = "<CR>",
+		go_out = "-",
+		go_out_plus = "-",
+		close = "<Esc>",
+	},
+	windows = {
+		preview = true,
+		width_preview = 100,
+	},
+})
+vim.keymap.set("n", "<leader>fo", function()
+	files.open(vim.api.nvim_buf_get_name(0))
+end, { desc = "Open File Explorer" })
+
+--Cmdline load
+vim.cmd.packadd("mini.cmdline")
+require("mini.cmdline").setup()
+
+-- Pairs load
+vim.api.nvim_create_autocmd("InsertEnter", {
+	once = true,
+	callback = function()
+		vim.cmd.packadd("mini.pairs")
+		require("mini.pairs").setup()
+	end,
+})
+
+-- Indent load
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+	once = true,
+	callback = function()
+		vim.cmd.packadd("mini.indentscope")
+		require("mini.indentscope").setup({
+			draw = {
+				delay = 0,
+			},
+		})
+	end,
+})
+
+-- Completion load
+vim.api.nvim_create_autocmd("BufEnter", {
+	once = true,
+	callback = function()
+		-- Snippets
+		vim.cmd.packadd("mini.snippets")
+		vim.cmd.packadd("friendly-snippets")
+
+		local snippets = require("mini.snippets")
+		local gen_loader = snippets.gen_loader
+
+		snippets.setup({
+			snippets = {
+				gen_loader.from_lang(),
+			},
+		})
+
+		-- Completion
+		vim.cmd.packadd("mini.completion")
+		require("mini.completion").setup({
+			delay = {
+				completion = 0,
+				info = 0,
+				signature = 0,
+			},
+		})
+	end,
+})
+
+-- Pick load
+local pick_loaded = false
+local function load_pick()
+	if pick_loaded then
+		return
+	end
+	pick_loaded = true
+
+	vim.cmd.packadd("mini.pick")
+	vim.cmd.packadd("mini.extra")
+
+	require("mini.pick").setup()
+	require("mini.extra").setup()
+end
+
+local default_pick = function()
+	local height = math.floor(0.618 * vim.o.lines)
+	local width = math.floor(0.618 * vim.o.columns)
+	return {
+		anchor = "NW",
+		height = height,
+		width = width,
+		row = math.floor(0.5 * (vim.o.lines - height)),
+		col = math.floor(0.5 * (vim.o.columns - width)),
+	}
+end
+
+local pick_opts = {
+	window = {
+		config = default_pick,
+	},
+}
+
+vim.keymap.set("n", "<leader>ff", function()
+	load_pick()
+	require("mini.pick").builtin.files({
+		tool = "rg",
+	}, pick_opts)
+end, {
+	desc = "Find Files",
+})
+vim.keymap.set("n", "<leader>/", function()
+	load_pick()
+	require("mini.pick").builtin.grep_live({
+		tool = "rg",
+	}, pick_opts)
+end, {
+	desc = "Live Grep",
+})
+vim.keymap.set("n", "<leader>ph", function()
+	load_pick()
+	require("mini.pick").builtin.help({}, pick_opts)
+end, {
+	desc = "Pick Help",
+})
+vim.keymap.set("n", "<leader>pb", function()
+	load_pick()
+	require("mini.pick").builtin.buffers({
+		include_current = false,
+	}, pick_opts)
+end, {
+	desc = "Pick Buffers",
+})
+vim.keymap.set("n", "<leader>pd", function()
+	load_pick()
+	require("mini.extra").pickers.diagnostic({}, pick_opts)
+end, {
+	desc = "Pick Diagnostics",
+})
+vim.keymap.set("n", "<leader>pg", function()
+	load_pick()
+	require("mini.extra").pickers.git_branches({}, pick_opts)
+end, {
+	desc = "Pick Git Branches",
+})
+vim.keymap.set("n", "<leader>pf", function()
+	load_pick()
+	require("mini.extra").pickers.git_files({}, pick_opts)
+end, {
+	desc = "Pick Project Files",
+})
+vim.keymap.set("n", "<leader>?", function()
+	load_pick()
+	require("mini.extra").pickers.keymaps({}, pick_opts)
+end, {
+	desc = "Pick Keymaps",
+})
+vim.keymap.set("n", "<leader>ps", function()
+	load_pick()
+	require("mini.extra").pickers.lsp({
+		scope = "document_symbol",
+	}, pick_opts)
+end, {
+	desc = "Pick Document Symobls",
+})
+vim.keymap.set("n", "<leader>pS", function()
+	load_pick()
+	require("mini.extra").pickers.lsp({
+		scope = "workspace_symbol_live",
+	}, pick_opts)
+end, {
+	desc = "Pick Workspace Symbolds Live",
+})
+vim.keymap.set("n", "gr", function()
+	load_pick()
+	require("mini.extra").pickers.lsp({
+		scope = "references",
+	}, pick_opts)
+end, {
+	desc = "Pick References",
+})
+vim.keymap.set("n", "<leader>pt", function()
+	load_pick()
+	require("mini.extra").pickers.treesitter({}, pick_opts)
+end, {
+	desc = "Pick Treesitter",
+})
+
+vim.api.nvim_create_autocmd("VimEnter", {
+	once = true,
+	callback = function()
+		vim.cmd.packadd("mini.clue")
+		local clue = require("mini.clue")
+
+		clue.setup({
+			triggers = {
+				{ mode = { "n", "x" }, keys = "<Leader>" },
+				{ mode = "n", keys = "[" },
+				{ mode = "n", keys = "]" },
+				{ mode = "i", keys = "<C-x>" },
+				{ mode = { "n", "x" }, keys = "g" },
+				{ mode = { "n", "x" }, keys = "'" },
+				{ mode = { "n", "x" }, keys = "`" },
+				{ mode = { "n", "x" }, keys = '"' },
+				{ mode = { "i", "c" }, keys = "<C-r>" },
+				{ mode = "n", keys = "<C-w>" },
+				{ mode = { "n", "x" }, keys = "z" },
+				{ mode = { "x", "o" }, keys = "a" },
+				{ mode = { "x", "o" }, keys = "i" },
+			},
+
+			clues = {
+				{ mode = "n", keys = "<leader>p", desc = "+Pick" },
+				{ mode = "n", keys = "<leader>b", desc = "+Buffer" },
+				{ mode = "n", keys = "<leader>c", desc = "+Code" },
+				{ mode = "n", keys = "<leader>e", desc = "+EasyMotion" },
+				{ mode = "n", keys = "<leader>f", desc = "+Files" },
+				{ mode = "n", keys = "<leader>g", desc = "+Git" },
+				{ mode = "n", keys = "<leader>h", desc = "+Harpoon" },
+				{ mode = "n", keys = "<leader>i", desc = "+Inspect" },
+				{ mode = "n", keys = "<leader>x", desc = "+Plugins" },
+				{ mode = "n", keys = "<leader>r", desc = "+Restart" },
+				{ mode = "n", keys = "<leader>t", desc = "+Treesitter" },
+				{ mode = "n", keys = "<leader>u", desc = "+Undotree" },
+				{ mode = "n", keys = "<leader>w", desc = "+Window" },
+				{ mode = "n", keys = "<leader>n", desc = "+Notify" },
+				clue.gen_clues.builtin_completion(),
+				clue.gen_clues.g(),
+				clue.gen_clues.registers(),
+				clue.gen_clues.windows(),
+				clue.gen_clues.square_brackets(),
+				clue.gen_clues.marks(),
+				clue.gen_clues.z(),
+			},
+			window = {
+				delay = 0,
+			},
+		})
+	end,
+})
