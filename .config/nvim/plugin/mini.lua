@@ -12,6 +12,7 @@ vim.pack.add({
 	{ src = mini_root .. "mini.extra" },
 	{ src = mini_root .. "mini.cmdline" },
 	{ src = mini_root .. "mini.clue" },
+	{ src = mini_root .. "mini.bufremove" },
 	{ src = _G.git_root .. "rafamadriz/friendly-snippets" },
 }, {
 	confirm = false,
@@ -39,6 +40,9 @@ files.setup({
 		go_out_plus = "-",
 		close = "<Esc>",
 	},
+	options = {
+		use_as_default_explorer = false,
+	},
 	windows = {
 		preview = true,
 		width_preview = 100,
@@ -47,10 +51,55 @@ files.setup({
 vim.keymap.set("n", "<leader>fo", function()
 	files.open(vim.api.nvim_buf_get_name(0))
 end, { desc = "Open File Explorer" })
+vim.keymap.set("n", "<leader>fc", files.open, { desc = "Open File Explorer CWD" })
 
---Cmdline load
+-- Cmdline load
 vim.cmd.packadd("mini.cmdline")
 require("mini.cmdline").setup()
+
+-- Bufremove load
+local buf_loaded = false
+local function load_buf()
+	if buf_loaded then
+		return
+	end
+	buf_loaded = true
+
+	vim.cmd.packadd("mini.bufremove")
+	require("mini.bufremove").setup()
+end
+
+local function delete_buf()
+	load_buf()
+	local bufnr = vim.fn.bufnr("%")
+	require("mini.bufremove").delete(bufnr, vim.bo[bufnr].filetype == "terminal")
+end
+
+local function hide_buf()
+	load_buf()
+	require("mini.bufremove").unshow_in_window(vim.api.nvim_get_current_win())
+end
+
+vim.keymap.set("n", "<leader>bd", delete_buf, { desc = "Delete Buffer" })
+vim.keymap.set("n", "<leader>bh", hide_buf, { desc = "Hide Buffer" })
+vim.keymap.set("t", "<C-x>", delete_buf, { desc = "Delete Buffer Terminal" })
+vim.keymap.set("t", "<C-b>", hide_buf, { desc = "Hide Buffer Terminal" })
+
+vim.api.nvim_create_autocmd("BufLeave", {
+	callback = function()
+		local buf = vim.api.nvim_get_current_buf()
+		local name = vim.api.nvim_buf_get_name(buf)
+
+		if name ~= "" and vim.fn.isdirectory(name) == 1 then
+			vim.schedule(function()
+				if vim.api.nvim_buf_is_valid(buf) then
+					load_buf()
+					require("mini.bufremove").delete(buf, true)
+				end
+			end)
+		end
+	end,
+})
 
 -- Pairs load
 vim.api.nvim_create_autocmd("InsertEnter", {
@@ -70,6 +119,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 			draw = {
 				delay = 0,
 			},
+			symbol = "|",
 		})
 	end,
 })
@@ -88,6 +138,10 @@ vim.api.nvim_create_autocmd("BufEnter", {
 		snippets.setup({
 			snippets = {
 				gen_loader.from_lang(),
+			},
+			mappings = {
+				jump_next = "<Tab>",
+				jump_prev = "<S-Tab>",
 			},
 		})
 
@@ -114,7 +168,13 @@ local function load_pick()
 	vim.cmd.packadd("mini.pick")
 	vim.cmd.packadd("mini.extra")
 
-	require("mini.pick").setup()
+	require("mini.pick").setup({
+		mappings = {
+			scroll_down = "<C-d>",
+			scroll_up = "<C-u>",
+			delete_left = "<C-z>",
+		},
+	})
 	require("mini.extra").setup()
 end
 
@@ -221,6 +281,36 @@ end, {
 	desc = "Pick Treesitter",
 })
 
+-- Terminal Keys
+vim.keymap.set("n", "<leader>yt", function()
+	load_pick()
+	local terms = vim.iter(vim.api.nvim_list_bufs())
+		:filter(function(b)
+			return vim.api.nvim_buf_is_valid(b) and vim.bo[b].buflisted and vim.bo[b].buftype == "terminal"
+		end)
+		:map(vim.fn.bufname)
+		:totable()
+
+	if #terms > 1 then
+		require("mini.pick").start({
+			source = {
+				items = terms,
+				name = "Terminals",
+				choose_marked = function(selection)
+					if selection then
+						vim.cmd.buffer(selection)
+					end
+				end,
+			},
+		})
+	elseif #terms == 1 then
+		vim.cmd.buffer(terms[1])
+	else
+		vim.cmd.terminal()
+	end
+end, { desc = "Toggle Terminal" })
+vim.keymap.set("n", "<leader>yn", "<cmd>terminal<CR>", { desc = "New Terminal" })
+
 vim.api.nvim_create_autocmd("VimEnter", {
 	once = true,
 	callback = function()
@@ -229,7 +319,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
 
 		clue.setup({
 			triggers = {
-				{ mode = { "n", "x" }, keys = "<Leader>" },
+				{ mode = { "n", "x" }, keys = "<leader>" },
 				{ mode = "n", keys = "[" },
 				{ mode = "n", keys = "]" },
 				{ mode = "i", keys = "<C-x>" },
@@ -259,6 +349,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
 				{ mode = "n", keys = "<leader>u", desc = "+Undotree" },
 				{ mode = "n", keys = "<leader>w", desc = "+Window" },
 				{ mode = "n", keys = "<leader>n", desc = "+Notify" },
+				{ mode = "n", keys = "<leader>y", desc = "+Terminal" },
 				clue.gen_clues.builtin_completion(),
 				clue.gen_clues.g(),
 				clue.gen_clues.registers(),

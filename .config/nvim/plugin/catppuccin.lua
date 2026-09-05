@@ -17,15 +17,8 @@ require("catppuccin").setup({
 	end,
 	auto_integrations = false,
 	integrations = {
-		notify = true,
 		hop = true,
-		blink_cmp = {
-			style = "bordered",
-		},
 		harpoon = true,
-		telescope = {
-			enabled = true,
-		},
 		mini = {
 			enabled = true,
 			indentscope_color = "text",
