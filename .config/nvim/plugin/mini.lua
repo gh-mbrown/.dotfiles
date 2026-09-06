@@ -71,8 +71,8 @@ end
 
 local function delete_buf()
 	load_buf()
-	local bufnr = vim.fn.bufnr("%")
-	require("mini.bufremove").delete(bufnr, vim.bo[bufnr].filetype == "terminal")
+	local buf = vim.api.nvim_get_current_buf()
+	require("mini.bufremove").delete(buf, vim.bo[buf].filetype == "terminal")
 end
 
 local function hide_buf()
