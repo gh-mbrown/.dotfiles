@@ -26,3 +26,4 @@ alias gcb="git branch --show-current"
 alias history='fc -il 1'
 alias fd="fdfind"
 alias vim="nvim"
+alias bat="batcat"

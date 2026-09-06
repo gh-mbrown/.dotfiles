@@ -1,5 +1,0 @@
-hl.workspace_rule({ workspace = "1", monitor = "", default = true, persistent = false })
-hl.workspace_rule({ workspace = "2", persistent = false })
-hl.workspace_rule({ workspace = "3", persistent = false })
-hl.workspace_rule({ workspace = "4", persistent = false })
-hl.workspace_rule({ workspace = "5", persistent = false })
