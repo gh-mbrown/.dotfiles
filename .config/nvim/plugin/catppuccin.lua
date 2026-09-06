@@ -23,6 +23,8 @@ require("catppuccin").setup({
 			enabled = true,
 			indentscope_color = "text",
 		},
+		diffview = true,
+		neogit = true,
 	},
 	compile_path = vim.fn.stdpath("cache") .. "/catppuccin",
 })

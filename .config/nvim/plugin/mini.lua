@@ -292,17 +292,17 @@ vim.keymap.set("n", "<leader>yt", function()
 		:totable()
 
 	if #terms > 1 then
-		require("mini.pick").start({
-			source = {
-				items = terms,
-				name = "Terminals",
-				choose_marked = function(selection)
-					if selection then
-						vim.cmd.buffer(selection)
-					end
-				end,
-			},
-		})
+		local conf = pick_opts
+		conf["source"] = {
+			items = terms,
+			name = "Terminals",
+			choose_marked = function(selection)
+				if selection then
+					vim.cmd.buffer(selection)
+				end
+			end,
+		}
+		require("mini.pick").start(conf)
 	elseif #terms == 1 then
 		vim.cmd.buffer(terms[1])
 	else
@@ -333,7 +333,6 @@ vim.api.nvim_create_autocmd("VimEnter", {
 				{ mode = { "x", "o" }, keys = "a" },
 				{ mode = { "x", "o" }, keys = "i" },
 			},
-
 			clues = {
 				{ mode = "n", keys = "<leader>p", desc = "+Pick" },
 				{ mode = "n", keys = "<leader>b", desc = "+Buffer" },

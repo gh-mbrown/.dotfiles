@@ -21,22 +21,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
-vim.api.nvim_create_autocmd("CmdlineChanged", {
-	callback = function()
-		if vim.fn.wildmenumode() == 0 then
-			vim.fn.wildtrigger()
-		end
-	end,
-})
-
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = ".fish_profile",
 	command = "setfiletype fish",
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = "qf",
-	callback = function()
-		vim.keymap.set("n", "<Esc>", "<cmd>cclose<CR>", { buffer = vim.api.nvim_get_current_buf() })
-	end,
 })
