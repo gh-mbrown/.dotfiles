@@ -27,3 +27,4 @@ alias history='fc -il 1'
 alias fd="fdfind"
 alias vim="nvim"
 alias bat="batcat"
+alias ff="fastfetch"

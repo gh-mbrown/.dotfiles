@@ -1,5 +1,5 @@
 require("mbrown.autocmds")
-require("mbrown.commands")
+require("mbrown.pack")
 require("mbrown.keymaps")
 require("mbrown.lsp")
 require("mbrown.netrw")

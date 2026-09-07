@@ -6,19 +6,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, desc = "Goto Definition" })
 		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { buffer = args.buf, desc = "Goto Implementation" })
 		vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = args.buf, desc = "LSP Hover" })
-		vim.keymap.set("n", "J", vim.diagnostic.open_float, {
-			desc = "Hover Diagnostic Info",
-			buffer = args.buf,
-		})
+		vim.keymap.set("n", "J", vim.diagnostic.open_float, { desc = "Hover Diagnostic Info", buffer = args.buf })
 		vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
 
 		local success, comp = pcall(require, "mini.completion")
 		if success then
 			local cap = vim.lsp.protocol.make_client_capabilities()
 			cap = vim.tbl_deep_extend("force", cap, comp.get_lsp_capabilities())
-			vim.lsp.config("*", {
-				capabilities = cap,
-			})
+			vim.lsp.config("*", { capabilities = cap })
 		end
 	end,
 })
