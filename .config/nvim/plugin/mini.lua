@@ -198,9 +198,18 @@ local pick_opts = {
 
 vim.keymap.set("n", "<leader>ff", function()
 	load_pick()
-	require("mini.pick").builtin.files({
-		tool = "rg",
-	}, pick_opts)
+	require("mini.pick").builtin.cli({
+		command = { "fd", "-HI", "-E", '"**/.git"', "-tf" },
+	}, {
+		window = {
+			config = default_pick,
+		},
+		source = {
+			show = function(buf_id, items, query)
+				return require("mini.pick").default_show(buf_id, items, query, { show_icons = true })
+			end,
+		},
+	})
 end, {
 	desc = "Find Files",
 })

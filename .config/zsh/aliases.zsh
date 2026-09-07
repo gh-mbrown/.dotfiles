@@ -24,7 +24,5 @@ alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
 alias gs="git status"
 alias gcb="git branch --show-current"
 alias history='fc -il 1'
-alias fd="fdfind"
 alias vim="nvim"
-alias bat="batcat"
 alias ff="fastfetch"
