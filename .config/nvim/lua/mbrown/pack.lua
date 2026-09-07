@@ -1,32 +1,27 @@
 local function update_plugins()
-	vim.iter(vim.pack.get())
-		:map(function(p)
-			if p.active then
-				return { p.spec.name }
-			end
-		end)
-		:each(vim.pack.update)
+	for _, v in ipairs(vim.pack.get()) do
+		if v.active then
+			vim.pack.update({ v.spec.name })
+		end
+	end
 end
 
 local function clean_plugins()
-	vim.iter(vim.pack.get())
-		:map(function(p)
-			if not p.active then
-				return { p.spec.name }
-			end
-		end)
-		:each(vim.pack.del)
+	for _, v in ipairs(vim.pack.get()) do
+		if not v.active then
+			vim.pack.del({ v.spec.name })
+		end
+	end
 end
 
 local function list_plugins()
-	local plugins = vim.iter(vim.pack.get())
-		:map(function(p)
-			if p.active then
-				local s = string.gsub(p.spec.src, git_root, "")
-				return s
-			end
-		end)
-		:totable()
+	local plugins = {}
+	for _, v in ipairs(vim.pack.get()) do
+		if v.active then
+			local str = string.gsub(v.spec.src, _G.git_root, "")
+			table.insert(plugins, str)
+		end
+	end
 	table.sort(plugins)
 	require("utils").buffer.list_to_buffer(plugins)
 end
