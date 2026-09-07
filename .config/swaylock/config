@@ -27,3 +27,6 @@ text-clear-color=f5e0dc
 text-caps-lock-color=fab387
 text-ver-color=89b4fa
 text-wrong-color=eba0ac
+indicator-radius=100
+indicator-thickness=10
+indicator-idle-visible

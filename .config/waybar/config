@@ -1,0 +1,36 @@
+{
+    "layer": "top",
+    "position": "top",
+    "modules-left": [
+        "sway/workspaces"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "cpu",
+        "temperature",
+        "memory",
+        "pulseaudio"
+    ],
+    "clock": {
+        "format": "{:%a %b %d %H:%M:%S}",
+        "interval": 1
+    },
+    "cpu" :{
+        "interval": 1,
+        "format": "CPU {usage}%"
+    },
+    "temperature": {
+        "format": "TEMP {temperatureC}°C",
+        "hwmon-path": "/sys/class/hwmon/hwmon4/temp1_input",
+        "interval": 1
+    },
+    "memory": {
+        "format": "RAM {percentage}%"
+    },
+    "pulseaudio": {
+        "format": "VOL {volume}%",
+        "format-muted": "MUTED"
+    }
+}

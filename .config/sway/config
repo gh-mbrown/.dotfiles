@@ -1,7 +1,6 @@
 include themes/catppuccin-mocha
 exec swaync
-exec swayidle -w \
-         timeout 300 '~/.config/sway/scripts/lock.sh' \
+exec swayidle -w timeout 300 '~/.config/sway/scripts/lock.sh' \
 
 
 # Super key
@@ -20,7 +19,7 @@ bindsym $mod+x kill
 bindsym $mod+d exec $menu -show drun
 floating_modifier $mod normal
 bindsym $mod+Shift+c reload
-bindsym $mod+Shift+e exec swaymsg exit # swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+bindsym $mod+Shift+e exec swaymsg exit
 bindsym $mod+n exec swaync-client -t
 bindsym $mod+Shift+n exec swaync-client -d
 bindsym $mod+Shift+x exec swaync-client -C
@@ -106,20 +105,7 @@ bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym Print exec grim
 
 bar {
-    position top
-
-    status_command while date +'%Y-%m-%d %X'; do sleep 1; done
-
-    colors {
-        background $base
-        statusline $text
-        focused_statusline $text
-        focused_separator $base
-        focused_workspace  $base  $mauve    $crust
-        active_workspace   $base  $surface2 $text
-        inactive_workspace $base  $base     $text
-        urgent_workspace   $base  $red      $crust
-    }
+    swaybar_command waybar
 }
 
 client.focused           $lavender $base $text  $rosewater $lavender
@@ -128,6 +114,8 @@ client.unfocused         $overlay0 $base $text  $rosewater $overlay0
 client.urgent            $peach    $base $peach $overlay0  $peach
 client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
 client.background        $base
+
+output * bg $base solid_color
 
 bindswitch lid:on exec ~/.config/sway/scripts/lid.sh
 bindswitch lid:off exec ~/.config/sway/scripts/lid.sh
