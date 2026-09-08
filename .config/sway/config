@@ -25,6 +25,7 @@ bindsym $mod+n exec swaync-client -t
 bindsym $mod+Shift+n exec swaync-client -d
 bindsym $mod+Shift+x exec swaync-client -C
 bindsym $mod+Alt+l exec ~/.config/sway/scripts/lock.sh
+bindsym $mod+Shift+s exec shutdown -h now
 
 bindsym $mod+$left focus left
 bindsym $mod+$down focus down
@@ -106,7 +107,19 @@ bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym Print exec grim
 
 bar {
-    swaybar_command waybar
+    position top
+    status_command while date +'%Y-%m-%d %X'; do sleep 1; done
+    colors {
+        background         $base
+        statusline         $text
+        focused_statusline $text
+        focused_separator  $base
+
+        focused_workspace  $base  $mauve    $crust
+        active_workspace   $base  $surface2 $text
+        inactive_workspace $base  $base     $text
+        urgent_workspace   $base  $red      $crust
+    }
 }
 
 client.focused           $lavender $base $text  $rosewater $lavender
