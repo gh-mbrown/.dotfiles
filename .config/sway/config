@@ -1,6 +1,7 @@
 include themes/catppuccin-mocha
 exec swaync
-exec swayidle -w timeout 300 '~/.config/sway/scripts/lock.sh' \
+for_window [app_id="firefox"] inhibit_idle 
+exec swayidle -w timeout 300 '~/.config/sway/scripts/lock.sh'
 
 
 # Super key
@@ -114,8 +115,6 @@ client.unfocused         $overlay0 $base $text  $rosewater $overlay0
 client.urgent            $peach    $base $peach $overlay0  $peach
 client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
 client.background        $base
-
-output * bg $base solid_color
 
 bindswitch lid:on exec ~/.config/sway/scripts/lid.sh
 bindswitch lid:off exec ~/.config/sway/scripts/lid.sh

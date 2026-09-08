@@ -27,7 +27,8 @@
         "interval": 1
     },
     "memory": {
-        "format": "RAM {percentage}%"
+        "format": "RAM {percentage}%",
+        "interval": 1
     },
     "pulseaudio": {
         "format": "VOL {volume}%",
