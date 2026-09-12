@@ -23,6 +23,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 			"ruff",
 			"bashls",
 			"rust_analyzer",
+			"fish_lsp",
 		})
 	end,
 })

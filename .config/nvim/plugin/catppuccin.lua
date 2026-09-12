@@ -6,9 +6,9 @@ vim.pack.add({
 
 require("catppuccin").setup({
 	flavour = "mocha",
-	transparent_background = false,
+	transparent_background = true,
 	float = {
-		transparent = false,
+		transparent = true,
 	},
 	custom_highlights = function(_)
 		return {

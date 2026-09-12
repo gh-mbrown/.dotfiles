@@ -81,7 +81,7 @@ local function hide_buf()
 end
 
 vim.keymap.set("n", "<leader>bd", delete_buf, { desc = "Delete Buffer" })
-vim.keymap.set("n", "<leader>bh", hide_buf, { desc = "Hide Buffer" })
+vim.keymap.set("n", "<leader>bp", hide_buf, { desc = "Hide Buffer" })
 vim.keymap.set("t", "<C-x>", delete_buf, { desc = "Delete Buffer Terminal" })
 vim.keymap.set("t", "<C-b>", hide_buf, { desc = "Hide Buffer Terminal" })
 
@@ -199,7 +199,7 @@ local pick_opts = {
 vim.keymap.set("n", "<leader>ff", function()
 	load_pick()
 	require("mini.pick").builtin.cli({
-		command = { "fd", "-HI", "-E", '"**/.git"', "-tf" },
+		command = { "fd", "-HI", "-E", "**/.git", "-tf" },
 	}, {
 		window = {
 			config = default_pick,
