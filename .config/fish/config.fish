@@ -29,8 +29,15 @@ if status is-interactive
     exec tmux new-session -A -s main
 end
 
-if command -q starship 
-    starship init fish | source
+# if command -q starship 
+#     starship init fish | source
+# end
+
+if command -q fzf
+    if not test -f "$HOME/.fzf.fish" 
+        fzf --fish >> "$HOME/.fzf.fish"
+    end
+    source "$HOME/.fzf.fish"
 end
 
 if test -f "$XDG_CONFIG_HOME/fish/aliases.fish"
@@ -48,5 +55,3 @@ end
 if command -q dotnet
     fish_add_path "$HOME/.dotnet/tools"
 end
-
-fish_config theme choose catppuccin-mocha --color-theme=dark

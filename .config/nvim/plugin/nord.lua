@@ -1,0 +1,11 @@
+vim.pack.add({
+	{ src = _G.git_root .. "nordtheme/vim" },
+}, {
+	confirm = false,
+})
+
+vim.cmd.colorscheme("nord")
+local cl = vim.api.nvim_get_hl(0, { name = "CursorLine" })
+vim.api.nvim_set_hl(0, "MiniPickPreviewLine", cl)
+vim.api.nvim_set_hl(0, "MiniPickMatchCurrent", cl)
+vim.api.nvim_set_hl(0, "CursorLine", { bg = "none" })
