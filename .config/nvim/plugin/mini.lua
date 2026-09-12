@@ -41,7 +41,7 @@ files.setup({
 		close = "<Esc>",
 	},
 	options = {
-		use_as_default_explorer = false,
+		use_as_default_explorer = true,
 	},
 	windows = {
 		preview = true,
@@ -178,6 +178,12 @@ local function load_pick()
 	require("mini.extra").setup()
 end
 
+local function close_file_ex()
+	if files.get_explorer_state() then
+		files.close()
+	end
+end
+
 local default_pick = function()
 	local height = math.floor(0.618 * vim.o.lines)
 	local width = math.floor(0.618 * vim.o.columns)
@@ -197,6 +203,7 @@ local pick_opts = {
 }
 
 vim.keymap.set("n", "<leader>ff", function()
+	close_file_ex()
 	load_pick()
 	require("mini.pick").builtin.cli({
 		command = { "fd", "-HI", "-E", "**/.git", "-tf" },
@@ -214,6 +221,7 @@ end, {
 	desc = "Find Files",
 })
 vim.keymap.set("n", "<leader>/", function()
+	close_file_ex()
 	load_pick()
 	require("mini.pick").builtin.grep_live({
 		tool = "rg",
@@ -222,12 +230,14 @@ end, {
 	desc = "Live Grep",
 })
 vim.keymap.set("n", "<leader>ph", function()
+	close_file_ex()
 	load_pick()
 	require("mini.pick").builtin.help({}, pick_opts)
 end, {
 	desc = "Pick Help",
 })
 vim.keymap.set("n", "<leader>pb", function()
+	close_file_ex()
 	load_pick()
 	require("mini.pick").builtin.buffers({
 		include_current = false,
@@ -236,30 +246,35 @@ end, {
 	desc = "Pick Buffers",
 })
 vim.keymap.set("n", "<leader>pd", function()
+	close_file_ex()
 	load_pick()
 	require("mini.extra").pickers.diagnostic({}, pick_opts)
 end, {
 	desc = "Pick Diagnostics",
 })
 vim.keymap.set("n", "<leader>pg", function()
+	close_file_ex()
 	load_pick()
 	require("mini.extra").pickers.git_branches({}, pick_opts)
 end, {
 	desc = "Pick Git Branches",
 })
 vim.keymap.set("n", "<leader>pf", function()
+	close_file_ex()
 	load_pick()
 	require("mini.extra").pickers.git_files({}, pick_opts)
 end, {
 	desc = "Pick Project Files",
 })
 vim.keymap.set("n", "<leader>?", function()
+	close_file_ex()
 	load_pick()
 	require("mini.extra").pickers.keymaps({}, pick_opts)
 end, {
 	desc = "Pick Keymaps",
 })
 vim.keymap.set("n", "<leader>ps", function()
+	close_file_ex()
 	load_pick()
 	require("mini.extra").pickers.lsp({
 		scope = "document_symbol",
@@ -268,6 +283,7 @@ end, {
 	desc = "Pick Document Symobls",
 })
 vim.keymap.set("n", "<leader>pS", function()
+	close_file_ex()
 	load_pick()
 	require("mini.extra").pickers.lsp({
 		scope = "workspace_symbol_live",
@@ -276,6 +292,7 @@ end, {
 	desc = "Pick Workspace Symbolds Live",
 })
 vim.keymap.set("n", "gr", function()
+	close_file_ex()
 	load_pick()
 	require("mini.extra").pickers.lsp({
 		scope = "references",
@@ -284,6 +301,7 @@ end, {
 	desc = "Pick References",
 })
 vim.keymap.set("n", "<leader>pt", function()
+	close_file_ex()
 	load_pick()
 	require("mini.extra").pickers.treesitter({}, pick_opts)
 end, {
@@ -292,6 +310,7 @@ end, {
 
 -- Terminal Keys
 vim.keymap.set("n", "<leader>yt", function()
+	close_file_ex()
 	load_pick()
 	local terms = vim.iter(vim.api.nvim_list_bufs())
 		:filter(function(b)

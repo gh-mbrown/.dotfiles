@@ -1,9 +1,8 @@
 local main_mod = "SUPER"
 local terminal = "ghostty"
-local menu = "hyprlauncher"
 
 hl.bind(main_mod .. " + RETURN", hl.dsp.exec_cmd(terminal))
-hl.bind(main_mod .. " + SPACE", hl.dsp.exec_cmd(menu))
+hl.bind(main_mod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(main_mod .. " + B", hl.dsp.exec_cmd("firefox"))
 hl.bind(main_mod .. " + SHIFT + B", hl.dsp.exec_cmd("firefox --private-window"))
 hl.bind(main_mod .. " + X", hl.dsp.window.close())
