@@ -13,6 +13,7 @@ vim.pack.add({
 	{ src = mini_root .. "mini.cmdline" },
 	{ src = mini_root .. "mini.clue" },
 	{ src = mini_root .. "mini.bufremove" },
+	{ src = mini_root .. "mini.visits" },
 	{ src = _G.git_root .. "rafamadriz/friendly-snippets" },
 }, {
 	confirm = false,
@@ -56,6 +57,15 @@ vim.keymap.set("n", "<leader>fc", files.open, { desc = "Open File Explorer CWD" 
 -- Cmdline load
 vim.cmd.packadd("mini.cmdline")
 require("mini.cmdline").setup()
+
+-- Vists load
+vim.cmd.packadd("mini.visits")
+local visits = require("mini.visits")
+visits.setup()
+
+vim.keymap.set("n", "<leader>va", visits.add_label, { desc = "Add File As Label" })
+vim.keymap.set("n", "<leader>vr", visits.remove_label, { desc = "Remove File As Label" })
+vim.keymap.set("n", "<leader>vR", visits.remove_path, { desc = "Remove File From Paths" })
 
 -- Bufremove load
 local buf_loaded = false
@@ -307,6 +317,16 @@ vim.keymap.set("n", "<leader>pt", function()
 end, {
 	desc = "Pick Treesitter",
 })
+vim.keymap.set("n", "<leader>pl", function()
+	close_file_ex()
+	load_pick()
+	require("mini.extra").pickers.visit_labels({}, pick_opts)
+end, { desc = "Pick Labels" })
+vim.keymap.set("n", "<leader>pv", function()
+	close_file_ex()
+	load_pick()
+	require("mini.extra").pickers.visit_paths({}, pick_opts)
+end, { desc = "Pick Visits" })
 
 -- Terminal Keys
 vim.keymap.set("n", "<leader>yt", function()
