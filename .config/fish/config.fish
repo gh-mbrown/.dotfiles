@@ -36,6 +36,10 @@ if command -q fzf
     source "$HOME/.fzf.fish"
 end
 
+if command -q starship
+    starship init fish | source
+end
+
 if test -f "$XDG_CONFIG_HOME/fish/aliases.fish"
     source "$XDG_CONFIG_HOME/fish/aliases.fish"
 end
