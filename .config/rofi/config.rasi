@@ -167,4 +167,4 @@ configuration {
   }
 }
 
-@theme "/home/mbrown/.config/rofi/themes/nord.rasi"
+@theme "/usr/share/rofi/themes/Arc-Dark.rasi"
