@@ -1,11 +1,10 @@
+theme = Ayu
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
-theme = Nord
 font-size = 13
-# background-opacity = 0.8
 shell-integration = fish
 shell-integration-features = no-cursor
 cursor-style = block
 scrollbar = never
-font-family = JetBrainsMono NFM Bold
+font-family = JetBrainsMono Nerd Font Mono

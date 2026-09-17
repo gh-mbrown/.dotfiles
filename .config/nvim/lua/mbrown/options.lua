@@ -17,7 +17,6 @@ vim.opt.cinoptions = {
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.cursorline = true
-vim.o.splitbelow = true
 vim.o.showmode = true
 vim.o.splitright = true
 vim.o.incsearch = true

@@ -21,10 +21,29 @@ vim.api.nvim_create_autocmd("BufLeave", {
 	end,
 })
 
-vim.keymap.set("n", "<leader>gg", "<cmd>Git<CR>", { desc = "Open Fugitive Interface" })
-vim.keymap.set("n", "<leader>gl", "<cmd>Git --paginate log<CR>", { desc = "Open Git Log" })
-vim.keymap.set("n", "<leader>gb", "<cmd>Git blame<CR>", { desc = "Open Git Blame" })
-vim.keymap.set("n", "<leader>gd", "<cmd>Git --paginate diff<CR>", { desc = "Open Git Diff" })
+local function close_file_ex()
+	local loaded, files = pcall(require, "mini.files")
+	if loaded and files.get_explorer_state() then
+		files.close()
+	end
+end
+
+vim.keymap.set("n", "<leader>gg", function()
+	close_file_ex()
+	vim.cmd.Git()
+end, { desc = "Open Fugitive Interface" })
+vim.keymap.set("n", "<leader>gl", function()
+	close_file_ex()
+	vim.cmd.Git("--paginate log")
+end, { desc = "Open Git Log" })
+vim.keymap.set("n", "<leader>gb", function()
+	close_file_ex()
+	vim.cmd.Git("blame")
+end, { desc = "Open Git Blame" })
+vim.keymap.set("n", "<leader>gd", function()
+	close_file_ex()
+	vim.cmd.Git("--paginate diff")
+end)
 vim.keymap.set("n", "<leader>gm", "<cmd>Git mergetool<CR>", { desc = "Open Git Mergetool" })
 vim.keymap.set("n", "<leader>gD", "<cmd>Git difftool<CR>", { desc = "Open Git Difftool" })
 vim.keymap.set("n", "<leader>gs", "<cmd>Gvdiffsplit<CR>", { desc = "Open Git Diff Split" })

@@ -29,10 +29,6 @@ if status is-interactive
     exec tmux new-session -A -s main
 end
 
-# if command -q starship 
-#     starship init fish | source
-# end
-
 if command -q fzf
     if not test -f "$HOME/.fzf.fish" 
         fzf --fish >> "$HOME/.fzf.fish"
@@ -55,3 +51,5 @@ end
 if command -q dotnet
     fish_add_path "$HOME/.dotnet/tools"
 end
+
+set --universal ayu_variant dark && ayu_load_theme

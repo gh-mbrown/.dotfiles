@@ -16,7 +16,6 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 			"zls",
 			"pyright",
 			"clangd",
-			"fsautocomplete",
 			"powershell_es",
 			"azure_pipelines_ls",
 			"gopls",
@@ -24,6 +23,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 			"bashls",
 			"rust_analyzer",
 			"fish_lsp",
+			"jsonls",
 		})
 	end,
 })

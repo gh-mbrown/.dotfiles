@@ -2,7 +2,6 @@ local mini_root = _G.git_root .. "nvim-mini/"
 
 vim.pack.add({
 	{ src = mini_root .. "mini.pairs" },
-	{ src = mini_root .. "mini.indentscope" },
 	{ src = mini_root .. "mini.notify" },
 	{ src = mini_root .. "mini.files" },
 	{ src = mini_root .. "mini.icons" },
@@ -13,7 +12,6 @@ vim.pack.add({
 	{ src = mini_root .. "mini.cmdline" },
 	{ src = mini_root .. "mini.clue" },
 	{ src = mini_root .. "mini.bufremove" },
-	{ src = mini_root .. "mini.visits" },
 	{ src = _G.git_root .. "rafamadriz/friendly-snippets" },
 }, {
 	confirm = false,
@@ -27,7 +25,11 @@ require("mini.icons").setup()
 -- Notify load
 vim.cmd.packadd("mini.notify")
 local notify = require("mini.notify")
-notify.setup()
+notify.setup({
+	lsp_progress = {
+		enable = false,
+	},
+})
 vim.keymap.set("n", "<leader>nh", notify.show_history, { desc = "Notify History" })
 
 -- Files load
@@ -50,22 +52,14 @@ files.setup({
 	},
 })
 vim.keymap.set("n", "<leader>fo", function()
-	files.open(vim.api.nvim_buf_get_name(0))
+	local buf_name = vim.api.nvim_buf_get_name(0)
+	files.open(buf_name)
 end, { desc = "Open File Explorer" })
 vim.keymap.set("n", "<leader>fc", files.open, { desc = "Open File Explorer CWD" })
 
 -- Cmdline load
 vim.cmd.packadd("mini.cmdline")
 require("mini.cmdline").setup()
-
--- Vists load
-vim.cmd.packadd("mini.visits")
-local visits = require("mini.visits")
-visits.setup()
-
-vim.keymap.set("n", "<leader>va", visits.add_label, { desc = "Add File As Label" })
-vim.keymap.set("n", "<leader>vr", visits.remove_label, { desc = "Remove File As Label" })
-vim.keymap.set("n", "<leader>vR", visits.remove_path, { desc = "Remove File From Paths" })
 
 -- Bufremove load
 local buf_loaded = false
@@ -117,20 +111,6 @@ vim.api.nvim_create_autocmd("InsertEnter", {
 	callback = function()
 		vim.cmd.packadd("mini.pairs")
 		require("mini.pairs").setup()
-	end,
-})
-
--- Indent load
-vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
-	once = true,
-	callback = function()
-		vim.cmd.packadd("mini.indentscope")
-		require("mini.indentscope").setup({
-			draw = {
-				delay = 0,
-			},
-			symbol = "|",
-		})
 	end,
 })
 
@@ -216,7 +196,7 @@ vim.keymap.set("n", "<leader>ff", function()
 	close_file_ex()
 	load_pick()
 	require("mini.pick").builtin.cli({
-		command = { "fd", "-HI", "-E", "**/.git", "-tf" },
+		command = { "fd", "-tf", "-H", "-E", "**/.git" },
 	}, {
 		window = {
 			config = default_pick,
@@ -317,16 +297,6 @@ vim.keymap.set("n", "<leader>pt", function()
 end, {
 	desc = "Pick Treesitter",
 })
-vim.keymap.set("n", "<leader>pl", function()
-	close_file_ex()
-	load_pick()
-	require("mini.extra").pickers.visit_labels({}, pick_opts)
-end, { desc = "Pick Labels" })
-vim.keymap.set("n", "<leader>pv", function()
-	close_file_ex()
-	load_pick()
-	require("mini.extra").pickers.visit_paths({}, pick_opts)
-end, { desc = "Pick Visits" })
 
 -- Terminal Keys
 vim.keymap.set("n", "<leader>yt", function()
