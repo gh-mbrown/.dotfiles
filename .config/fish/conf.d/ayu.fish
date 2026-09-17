@@ -7,7 +7,7 @@ function ayu_load_theme
             and colorize "Ayu %s light %s enabled!\n"
         case dark
             source $ayu_path/conf.d/ayu-dark.fish && enable_ayu_theme_dark
-            and colorize "Ayu %s dark %s enabled!\n"
+            # and colorize "Ayu %s dark %s enabled!\n"
         case mirage
             source $ayu_path/conf.d/ayu-mirage.fish && enable_ayu_theme_mirage
             and colorize "Ayu %s mirage %s enabled!\n"

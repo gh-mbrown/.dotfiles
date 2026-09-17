@@ -14,6 +14,7 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 			formatters_by_ft = {
 				lua = { "stylua", lsp_format = "fallback" },
 				zig = { "zig fmt", lsp_format = "fallback" },
+				rust = { "rustfmt", lsp_format = "fallback" },
 			},
 		})
 
