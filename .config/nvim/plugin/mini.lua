@@ -1,9 +1,13 @@
 local mini_root = _G.git_root .. "nvim-mini/"
 
 vim.pack.add({
-	{ src = mini_root .. "mini.pairs" },
 	{ src = mini_root .. "mini.notify" },
 	{ src = mini_root .. "mini.icons" },
+}, {
+	confirm = false,
+})
+vim.pack.add({
+	{ src = mini_root .. "mini.pairs" },
 	{ src = mini_root .. "mini.completion" },
 	{ src = mini_root .. "mini.snippets" },
 	{ src = mini_root .. "mini.pick" },
@@ -18,11 +22,9 @@ vim.pack.add({
 })
 
 -- Icons load
-vim.cmd.packadd("mini.icons")
 require("mini.icons").setup()
 
 -- Notify load
-vim.cmd.packadd("mini.notify")
 local notify = require("mini.notify")
 notify.setup({
 	lsp_progress = {
@@ -32,8 +34,19 @@ notify.setup({
 vim.keymap.set("n", "<leader>nh", notify.show_history, { desc = "Notify History" })
 
 -- Cmdline load
-vim.cmd.packadd("mini.cmdline")
-require("mini.cmdline").setup()
+local cmd_load = false
+local function load_cmdline()
+	if cmd_load then
+		return
+	end
+	cmd_load = true
+	vim.cmd.packadd("mini.cmdline")
+	require("mini.cmdline").setup()
+end
+vim.keymap.set({ "n", "x" }, ":", function()
+	load_cmdline()
+	vim.api.nvim_feedkeys(":", "n", false)
+end)
 
 -- Bufremove load
 local buf_loaded = false

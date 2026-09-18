@@ -55,5 +55,3 @@ end
 if command -q dotnet
     fish_add_path "$HOME/.dotnet/tools"
 end
-
-set --universal ayu_variant dark && ayu_load_theme
