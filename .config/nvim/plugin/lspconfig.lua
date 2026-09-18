@@ -4,26 +4,66 @@ vim.pack.add({
 	confirm = false,
 	load = function() end,
 })
-vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
+
+local servers = {
+	lua = { "lua_ls" },
+	ml = { "ocamllsp" },
+	cs = { "roslyn_ls" },
+	html = { "html" },
+	zig = { "zls" },
+	py = { "pyright", "ruff" },
+	c = { "clangd" },
+	cpp = { "clangd" },
+	ps1 = { "powershell_es" },
+	yml = { "azure_pipelines_ls" },
+	go = { "gopls" },
+	sh = { "bashls" },
+	bash = { "bashls" },
+	fish = { "fish_lsp" },
+	json = { "jsonls" },
+	jsonc = { "jsonls" },
+}
+
+local exc_ft = {
+	["oil"] = true,
+	["help"] = true,
+	["qf"] = true,
+	["mininotify"] = true,
+	["minipick"] = true,
+	["query"] = true,
+	["undotree"] = true,
+	["diff"] = true,
+	["fugitive"] = true,
+}
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "*",
 	once = true,
 	callback = function()
 		vim.cmd.packadd("nvim-lspconfig")
-		vim.lsp.enable({
-			"lua_ls",
-			"ocamllsp",
-			"roslyn_ls",
-			"html",
-			"zls",
-			"pyright",
-			"clangd",
-			"powershell_es",
-			"azure_pipelines_ls",
-			"gopls",
-			"ruff",
-			"bashls",
-			"rust_analyzer",
-			"fish_lsp",
-			"jsonls",
-		})
+	end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "*",
+	callback = function()
+		local ft = vim.bo.filetype
+
+		if exc_ft[ft] then
+			return
+		end
+
+		local server = servers[ft]
+		if not server then
+			return
+		end
+		for _, x in ipairs(server) do
+			if vim.lsp.is_enabled(x) then
+				goto continue
+			end
+			vim.lsp.enable(x)
+
+			::continue::
+		end
 	end,
 })
