@@ -9,7 +9,7 @@ vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter" }, {
 	callback = function()
 		vim.wo.number = true
 		vim.wo.relativenumber = true
-		vim.cmd.startinsert()
+		-- vim.cmd.startinsert()
 	end,
 })
 

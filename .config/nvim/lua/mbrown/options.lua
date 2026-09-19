@@ -18,7 +18,6 @@ vim.o.number = true
 vim.o.relativenumber = true
 vim.o.cursorline = true
 vim.o.showmode = true
-vim.o.splitright = true
 vim.o.incsearch = true
 vim.o.hlsearch = true
 vim.o.termguicolors = true

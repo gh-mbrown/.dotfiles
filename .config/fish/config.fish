@@ -1,4 +1,4 @@
-function fish_greeting
+function fish_greeting 
 end
 if test -f $HOME/.config/fish/vars.fish
     source $HOME/.config/fish/vars.fish
