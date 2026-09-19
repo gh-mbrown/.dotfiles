@@ -18,7 +18,6 @@ oil.setup({
 		["<C-m>"] = { "actions.select", opts = { horizontal = true } },
 		["<C-t>"] = { "actions.select", opts = { tab = true } },
 		["<C-p>"] = "actions.preview",
-		["<C-c>"] = { "actions.close", mode = "n" },
 		["<C-z>"] = "actions.refresh",
 		["-"] = { "actions.parent", mode = "n" },
 		["_"] = { "actions.open_cwd", mode = "n" },
@@ -34,3 +33,8 @@ oil.setup({
 
 vim.keymap.set("n", "<leader>ot", oil.toggle_float, { desc = "Oil Toggle" })
 vim.keymap.set("n", "<leader>oo", oil.open, { desc = "Oil Open" })
+vim.keymap.set("n", "<leader>od", function()
+	local buf = vim.api.nvim_get_current_buf()
+	oil.open()
+	vim.cmd.DeleteBuffer(buf)
+end, { desc = "Delete Buffer To Oil" })

@@ -35,16 +35,12 @@ vim.keymap.set("n", "<leader>nh", notify.show_history, { desc = "Notify History"
 
 -- Cmdline load
 local cmd_load = false
-local function load_cmdline()
-	if cmd_load then
-		return
-	end
-	cmd_load = true
-	vim.cmd.packadd("mini.cmdline")
-	require("mini.cmdline").setup()
-end
 vim.keymap.set({ "n", "x" }, ":", function()
-	load_cmdline()
+	if not cmd_load then
+		cmd_load = true
+		vim.cmd.packadd("mini.cmdline")
+		require("mini.cmdline").setup()
+	end
 	vim.api.nvim_feedkeys(":", "n", false)
 end)
 
@@ -60,37 +56,20 @@ local function load_buf()
 	require("mini.bufremove").setup()
 end
 
-local function delete_buf()
+vim.api.nvim_create_user_command("DeleteBuffer", function(args)
+	local buf = args.args and tonumber(args.args) or vim.api.nvim_get_current_buf()
 	load_buf()
-	local buf = vim.api.nvim_get_current_buf()
 	require("mini.bufremove").delete(buf, vim.bo[buf].filetype == "terminal")
-end
-
-local function hide_buf()
+end, { nargs = "?" })
+vim.api.nvim_create_user_command("HideBuffer", function()
 	load_buf()
 	require("mini.bufremove").unshow_in_window(vim.api.nvim_get_current_win())
-end
+end, {})
 
-vim.keymap.set("n", "<leader>bd", delete_buf, { desc = "Delete Buffer" })
-vim.keymap.set("n", "<leader>bp", hide_buf, { desc = "Hide Buffer" })
-vim.keymap.set("t", "<C-x>", delete_buf, { desc = "Delete Buffer Terminal" })
-vim.keymap.set("t", "<C-b>", hide_buf, { desc = "Hide Buffer Terminal" })
-
-vim.api.nvim_create_autocmd("BufLeave", {
-	callback = function()
-		local buf = vim.api.nvim_get_current_buf()
-		local name = vim.api.nvim_buf_get_name(buf)
-
-		if name ~= "" and vim.fn.isdirectory(name) == 1 then
-			vim.schedule(function()
-				if vim.api.nvim_buf_is_valid(buf) then
-					load_buf()
-					require("mini.bufremove").delete(buf, true)
-				end
-			end)
-		end
-	end,
-})
+vim.keymap.set("n", "<leader>bd", "<cmd>DeleteBuffer<CR>", { desc = "Delete Buffer" })
+vim.keymap.set("n", "<leader>bp", "<cmd>HideBuffer<CR>", { desc = "Hide Buffer" })
+vim.keymap.set("t", "<C-x>", "<cmd>DeleteBuffer<CR>", { desc = "Delete Buffer Terminal" })
+vim.keymap.set("t", "<C-b>", "<cmd>HideBuffer<CR>", { desc = "Hide Buffer Terminal" })
 
 -- Insert load
 vim.api.nvim_create_autocmd("InsertEnter", {
@@ -121,12 +100,7 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
 				jump_prev = "<S-Tab>",
 			},
 		})
-	end,
-})
 
-vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
-	once = true,
-	callback = function()
 		-- Completion
 		vim.cmd.packadd("mini.completion")
 		require("mini.completion").setup({
@@ -152,12 +126,6 @@ local default_pick = function()
 	}
 end
 
-local pick_opts = {
-	window = {
-		config = default_pick,
-	},
-}
-
 local pick_loaded = false
 local function load_pick()
 	if pick_loaded then
@@ -175,12 +143,11 @@ local function load_pick()
 			scroll_up = "<C-u>",
 			delete_left = "<C-z>",
 		},
+		window = {
+			config = default_pick,
+		},
 	})
 	require("mini.extra").setup()
-
-	vim.ui.select = function(items, opts, on_choice)
-		return pick.ui_select(items, opts, on_choice, pick_opts)
-	end
 end
 
 vim.keymap.set("n", "<leader>ff", function()
@@ -204,13 +171,13 @@ vim.keymap.set("n", "<leader>/", function()
 	load_pick()
 	require("mini.pick").builtin.grep_live({
 		tool = "rg",
-	}, pick_opts)
+	})
 end, {
 	desc = "Live Grep",
 })
 vim.keymap.set("n", "<leader>ph", function()
 	load_pick()
-	require("mini.pick").builtin.help({}, pick_opts)
+	require("mini.pick").builtin.help({})
 end, {
 	desc = "Pick Help",
 })
@@ -218,31 +185,31 @@ vim.keymap.set("n", "<leader>pb", function()
 	load_pick()
 	require("mini.pick").builtin.buffers({
 		include_current = false,
-	}, pick_opts)
+	})
 end, {
 	desc = "Pick Buffers",
 })
 vim.keymap.set("n", "<leader>pd", function()
 	load_pick()
-	require("mini.extra").pickers.diagnostic({}, pick_opts)
+	require("mini.extra").pickers.diagnostic({})
 end, {
 	desc = "Pick Diagnostics",
 })
 vim.keymap.set("n", "<leader>pg", function()
 	load_pick()
-	require("mini.extra").pickers.git_branches({}, pick_opts)
+	require("mini.extra").pickers.git_branches({})
 end, {
 	desc = "Pick Git Branches",
 })
 vim.keymap.set("n", "<leader>pf", function()
 	load_pick()
-	require("mini.extra").pickers.git_files({}, pick_opts)
+	require("mini.extra").pickers.git_files({})
 end, {
 	desc = "Pick Project Files",
 })
 vim.keymap.set("n", "<leader>?", function()
 	load_pick()
-	require("mini.extra").pickers.keymaps({}, pick_opts)
+	require("mini.extra").pickers.keymaps({})
 end, {
 	desc = "Pick Keymaps",
 })
@@ -250,7 +217,7 @@ vim.keymap.set("n", "<leader>ps", function()
 	load_pick()
 	require("mini.extra").pickers.lsp({
 		scope = "document_symbol",
-	}, pick_opts)
+	})
 end, {
 	desc = "Pick Document Symobls",
 })
@@ -258,7 +225,7 @@ vim.keymap.set("n", "<leader>pS", function()
 	load_pick()
 	require("mini.extra").pickers.lsp({
 		scope = "workspace_symbol_live",
-	}, pick_opts)
+	})
 end, {
 	desc = "Pick Workspace Symbolds Live",
 })
@@ -266,13 +233,13 @@ vim.keymap.set("n", "gr", function()
 	load_pick()
 	require("mini.extra").pickers.lsp({
 		scope = "references",
-	}, pick_opts)
+	})
 end, {
 	desc = "Pick References",
 })
 vim.keymap.set("n", "<leader>pt", function()
 	load_pick()
-	require("mini.extra").pickers.treesitter({}, pick_opts)
+	require("mini.extra").pickers.treesitter({})
 end, {
 	desc = "Pick Treesitter",
 })
@@ -288,17 +255,20 @@ vim.keymap.set("n", "<leader>yt", function()
 		:totable()
 
 	if #terms > 1 then
-		local conf = pick_opts
-		conf["source"] = {
-			items = terms,
-			name = "Terminals",
-			choose_marked = function(selection)
-				if selection then
-					vim.cmd.buffer(selection)
-				end
-			end,
-		}
-		require("mini.pick").start(conf)
+		require("mini.pick").start({
+			source = {
+				items = terms,
+				name = "Terminals",
+				choose_marked = function(selection)
+					if selection then
+						vim.cmd.buffer(selection)
+					end
+				end,
+			},
+			window = {
+				config = default_pick,
+			},
+		})
 	elseif #terms == 1 then
 		vim.cmd.buffer(terms[1])
 	else
