@@ -41,13 +41,12 @@ sl.setup({
 		active = function()
 			local mode, mode_hl = sl.section_mode({})
 			local diagnostics = sl.section_diagnostics({ signs = { ERROR = "!", WARN = "?", INFO = "@", HINT = "*" } })
-			local lsp = sl.section_lsp({})
 			local filename = sl.section_filename({})
 			local loc = sl.section_location({})
 			local search = sl.section_searchcount({})
 			return sl.combine_groups({
 				{ hl = mode_hl, strings = { mode } },
-				{ hl = "MiniStatuslineDevinfo", strings = { diagnostics, lsp } },
+				{ hl = "MiniStatuslineDevinfo", strings = { diagnostics } },
 				"%<",
 				{ hl = "MiniStatuslineFilename", strings = { filename } },
 				"%=",
@@ -266,39 +265,6 @@ vim.keymap.set("n", "<leader>pt", function()
 end, {
 	desc = "Pick Treesitter",
 })
-
--- Terminal Keys
--- vim.keymap.set("n", "<leader>yt", function()
--- 	load_pick()
--- 	local terms = vim.iter(vim.api.nvim_list_bufs())
--- 		:filter(function(b)
--- 			return vim.api.nvim_buf_is_valid(b) and vim.bo[b].buflisted and vim.bo[b].buftype == "terminal"
--- 		end)
--- 		:map(vim.fn.bufname)
--- 		:totable()
---
--- 	if #terms > 1 then
--- 		require("mini.pick").start({
--- 			source = {
--- 				items = terms,
--- 				name = "Terminals",
--- 				choose_marked = function(selection)
--- 					if selection then
--- 						vim.cmd.buffer(selection)
--- 					end
--- 				end,
--- 			},
--- 			window = {
--- 				config = default_pick,
--- 			},
--- 		})
--- 	elseif #terms == 1 then
--- 		vim.cmd.buffer(terms[1])
--- 	else
--- 		vim.cmd.terminal()
--- 	end
--- end, { desc = "Toggle Terminal" })
--- vim.keymap.set("n", "<leader>yn", "<cmd>terminal<CR>", { desc = "New Terminal" })
 
 vim.schedule(function()
 	vim.cmd.packadd("mini.clue")
