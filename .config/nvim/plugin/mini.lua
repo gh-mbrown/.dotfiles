@@ -66,29 +66,6 @@ local function load_icons()
 	require("mini.icons").setup()
 end
 
--- Starter load
-vim.api.nvim_create_autocmd("VimEnter", {
-	callback = function()
-		vim.cmd.packadd("mini.starter")
-		local starter = require("mini.starter")
-		starter.setup()
-
-		local buf = vim.api.nvim_get_current_buf()
-		local name = vim.api.nvim_buf_get_name(buf)
-
-		local delete = function()
-			if vim.api.nvim_buf_is_valid(buf) then
-				vim.cmd.DeleteBuffer(buf, true)
-			end
-		end
-
-		if name == "" or vim.fn.isdirectory(name) == 1 then
-			vim.schedule(delete)
-			starter.open()
-		end
-	end,
-})
-
 -- Files load
 local files_loaded = false
 local function load_files()
@@ -282,7 +259,7 @@ local function load_pick()
 	require("mini.extra").setup()
 end
 
-vim.keymap.set("n", "<leader>ff", function()
+vim.api.nvim_create_user_command("PickFiles", function()
 	load_pick()
 	require("mini.pick").builtin.cli({
 		command = { "fd", "-tf", "-H", "-E", "**/.git" },
@@ -296,25 +273,31 @@ vim.keymap.set("n", "<leader>ff", function()
 			end,
 		},
 	})
-end, {
-	desc = "Find Files",
-})
-vim.keymap.set("n", "<leader>/", function()
+end, {})
+
+vim.api.nvim_create_user_command("PickProject", function()
+	load_pick()
+	vim.cmd.CloseFileExplorer()
+	require("mini.extra").pickers.git_files({})
+end, {})
+
+vim.api.nvim_create_user_command("LiveGrep", function()
 	load_pick()
 	vim.cmd.CloseFileExplorer()
 	require("mini.pick").builtin.grep_live({
 		tool = "rg",
 	})
-end, {
-	desc = "Live Grep",
-})
-vim.keymap.set("n", "<leader>ph", function()
+end, {})
+
+vim.api.nvim_create_user_command("PickHelp", function()
 	load_pick()
 	vim.cmd.CloseFileExplorer()
 	require("mini.pick").builtin.help({})
-end, {
-	desc = "Pick Help",
-})
+end, {})
+
+vim.keymap.set("n", "<leader>ff", "<cmd>PickFiles<CR>", { desc = "Find Files" })
+vim.keymap.set("n", "<leader>/", "<cmd>LiveGrep<CR>", { desc = "Live Grep" })
+vim.keymap.set("n", "<leader>ph", "<cmd>PickHelp<CR>", { desc = "Pick Help" })
 vim.keymap.set("n", "<leader>pb", function()
 	load_pick()
 	vim.cmd.CloseFileExplorer()
@@ -338,13 +321,7 @@ vim.keymap.set("n", "<leader>pg", function()
 end, {
 	desc = "Pick Git Branches",
 })
-vim.keymap.set("n", "<leader>pf", function()
-	load_pick()
-	vim.cmd.CloseFileExplorer()
-	require("mini.extra").pickers.git_files({})
-end, {
-	desc = "Pick Project Files",
-})
+vim.keymap.set("n", "<leader>pf", "<cmd>PickProject<CR>", { desc = "Pick Project Files" })
 vim.keymap.set("n", "<leader>?", function()
 	load_pick()
 	require("mini.extra").pickers.keymaps({})
@@ -437,3 +414,97 @@ vim.schedule(function()
 		},
 	})
 end)
+
+-- Starter load
+vim.api.nvim_create_autocmd("VimEnter", {
+	callback = function()
+		local buf = vim.api.nvim_get_current_buf()
+		local name = vim.api.nvim_buf_get_name(buf)
+
+		local delete = function()
+			if vim.api.nvim_buf_is_valid(buf) then
+				vim.cmd.DeleteBuffer(buf, true)
+			end
+		end
+
+		local get_harpoon = function()
+			vim.cmd.LoadHarpoon()
+			local harpoon = require("harpoon")
+			local items = {}
+			for _, x in ipairs(harpoon:list().items) do
+				table.insert(items, {
+					action = function()
+						vim.cmd.edit(x.value)
+						vim.api.nvim_win_set_cursor(0, { x.context.row, x.context.col })
+					end,
+					name = vim.fs.basename(x.value) .. " (" .. x.value .. ")",
+					section = "Harpoon",
+				})
+			end
+
+			return items
+		end
+
+		local get_pick = function()
+			return {
+				{
+					action = function()
+						vim.cmd.PickProject()
+					end,
+					name = "Git Files",
+					section = "Pick",
+				},
+				{
+					action = function()
+						vim.cmd.PickFiles()
+					end,
+					name = "Find Files",
+					section = "Pick",
+				},
+				{
+					action = function()
+						vim.cmd.LiveGrep()
+					end,
+					name = "Live Grep",
+					section = "Pick",
+				},
+				{
+					action = function()
+						vim.cmd.PickHelp()
+					end,
+					name = "Help Tags",
+					section = "Pick",
+				},
+			}
+		end
+
+		if name == "" or vim.fn.isdirectory(name) == 1 then
+			vim.cmd.packadd("mini.starter")
+			local starter = require("mini.starter")
+
+			local harpoon_files = get_harpoon()
+			local recent_files = starter.sections.recent_files(#harpoon_files + 3, name ~= "", true)()
+			for _, x in ipairs(harpoon_files) do
+				recent_files = vim.tbl_filter(function(y)
+					return y.name ~= x.name
+				end, recent_files)
+			end
+
+			starter.setup({
+				evaluate_single = true,
+				items = {
+					harpoon_files,
+					recent_files,
+					get_pick(),
+					starter.sections.builtin_actions(),
+				},
+				content_hooks = {
+					starter.gen_hook.indexing("all", { "Builtin actions", "Pick" }),
+					starter.gen_hook.aligning("center", "center"),
+				},
+			})
+			vim.schedule(delete)
+			starter.open()
+		end
+	end,
+})

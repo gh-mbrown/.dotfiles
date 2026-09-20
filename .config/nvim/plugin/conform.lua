@@ -20,7 +20,6 @@ local function load_conform()
 			lua = { "stylua", lsp_format = "fallback" },
 			zig = { "zigfmt", lsp_format = "fallback" },
 			rust = { "rustfmt", lsp_format = "fallback" },
-			-- c = { "clang-format", lsp_format = "fallback" },
 		},
 	})
 	format_fun = conform.format
