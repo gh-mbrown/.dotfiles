@@ -10,7 +10,7 @@ require("jellybeans").setup({
 		all = false,
 		auto = false,
 	},
-	on_highlights = function(hl, c)
+	on_highlights = function(hl, _)
 		local cl = hl.CursorLine
 		hl.MiniPickPreviewLine = cl
 		hl.MiniPickMatchCurrent = cl

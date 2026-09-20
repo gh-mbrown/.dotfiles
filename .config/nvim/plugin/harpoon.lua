@@ -31,17 +31,20 @@ end
 
 vim.keymap.set("n", "<leader>hh", function()
 	load_harpoon()
+	vim.cmd.CloseFileExplorer()
 	local harpoon = require("harpoon")
 	harpoon.ui:toggle_quick_menu(harpoon:list())
 end, { desc = "Harpoon Toggle" })
 vim.keymap.set("n", "<leader>ha", function()
 	load_harpoon()
+	vim.cmd.CloseFileExplorer()
 	require("harpoon"):list():add()
 end, { desc = "Harpoon Add" })
 
 for i = 1, 9 do
 	vim.keymap.set("n", "<leader>h" .. i, function()
 		load_harpoon()
+		vim.cmd.CloseFileExplorer()
 		require("harpoon"):list():select(i)
 	end, { desc = "Harpoon " .. i })
 end

@@ -17,5 +17,6 @@ vim.keymap.set("n", "<leader>uu", function()
 		loaded = true
 		vim.cmd.packadd("undotree")
 	end
+	vim.cmd.CloseFileExplorer()
 	vim.cmd.UndotreeToggle()
 end, { desc = "Undotree Toggle" })

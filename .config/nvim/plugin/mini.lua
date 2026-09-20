@@ -2,7 +2,6 @@ local mini_root = _G.git_root .. "nvim-mini/"
 
 vim.pack.add({
 	{ src = mini_root .. "mini.notify" },
-	{ src = mini_root .. "mini.icons" },
 	{ src = mini_root .. "mini.statusline" },
 }, {
 	confirm = false,
@@ -16,14 +15,14 @@ vim.pack.add({
 	{ src = mini_root .. "mini.cmdline" },
 	{ src = mini_root .. "mini.clue" },
 	{ src = mini_root .. "mini.bufremove" },
+	{ src = mini_root .. "mini.files" },
+	{ src = mini_root .. "mini.starter" },
+	{ src = mini_root .. "mini.icons" },
 	{ src = _G.git_root .. "rafamadriz/friendly-snippets" },
 }, {
 	confirm = false,
 	load = function() end,
 })
-
--- Icons load
-require("mini.icons").setup()
 
 -- Notify load
 local notify = require("mini.notify")
@@ -56,6 +55,96 @@ sl.setup({
 	},
 })
 
+-- Icons load
+local icons_loaded = false
+local function load_icons()
+	if icons_loaded then
+		return
+	end
+	icons_loaded = true
+	vim.cmd.packadd("mini.icons")
+	require("mini.icons").setup()
+end
+
+-- Starter load
+vim.api.nvim_create_autocmd("VimEnter", {
+	callback = function()
+		vim.cmd.packadd("mini.starter")
+		local starter = require("mini.starter")
+		starter.setup()
+
+		local buf = vim.api.nvim_get_current_buf()
+		local name = vim.api.nvim_buf_get_name(buf)
+
+		local delete = function()
+			if vim.api.nvim_buf_is_valid(buf) then
+				vim.cmd.DeleteBuffer(buf, true)
+			end
+		end
+
+		if name == "" or vim.fn.isdirectory(name) == 1 then
+			vim.schedule(delete)
+			starter.open()
+		end
+	end,
+})
+
+-- Files load
+local files_loaded = false
+local function load_files()
+	if files_loaded then
+		return
+	end
+	files_loaded = true
+
+	load_icons()
+	vim.cmd.packadd("mini.files")
+	require("mini.files").setup({
+		mappings = {
+			go_out = "-",
+			go_out_plus = "-",
+			go_in = "<CR>",
+			go_in_plus = "<CR>",
+			close = "<esc>",
+		},
+		options = {
+			use_as_default_explorer = false,
+			permanent_delete = false,
+		},
+		windows = {
+			preview = true,
+			width_preview = 100,
+		},
+	})
+end
+vim.keymap.set("n", "<leader>fo", function()
+	load_files()
+	local files = require("mini.files")
+	if files.close() == nil then
+		local buf = vim.api.nvim_get_current_buf()
+		if vim.bo[buf].filetype == "ministarter" then
+			files.open(nil, false)
+		else
+			files.open(vim.api.nvim_buf_get_name(0))
+		end
+	end
+end, { desc = "Open File Explorer Current File" })
+vim.keymap.set("n", "<leader>fp", function()
+	load_files()
+	local files = require("mini.files")
+	if files.close() == nil then
+		files.open(nil, false)
+	end
+end, { desc = "Open File Explorer PWD" })
+
+vim.api.nvim_create_user_command("CloseFileExplorer", function()
+	load_files()
+	local files = require("mini.files")
+	if files.get_explorer_state() then
+		files.close()
+	end
+end, {})
+
 -- Cmdline load
 local cmd_load = false
 vim.keymap.set({ "n", "x" }, ":", function()
@@ -79,11 +168,31 @@ local function load_buf()
 	require("mini.bufremove").setup()
 end
 
-vim.api.nvim_create_user_command("DeleteBuffer", function(args)
-	local buf = args.args and tonumber(args.args) or vim.api.nvim_get_current_buf()
+vim.api.nvim_create_user_command("DeleteBuffer", function(opts)
+	local args = vim.tbl_filter(function(x)
+		return x ~= ""
+	end, vim.split(opts.args, "%s+"))
+	local buf
+	local force
+
+	if #args == 0 then
+		buf = vim.api.nvim_get_current_buf()
+		force = vim.bo[buf].filetype == "terminal"
+	elseif #args == 1 then
+		buf = tonumber(args[1])
+		force = vim.bo[buf].filetype == "terminal"
+	elseif #args == 2 then
+		buf = tonumber(args[1])
+		force = args[2] == "true"
+	else
+		vim.notify("Too many args", vim.log.levels.ERROR)
+		return
+	end
+
 	load_buf()
-	require("mini.bufremove").delete(buf, vim.bo[buf].filetype == "terminal")
-end, { nargs = "?" })
+	require("mini.bufremove").delete(buf, force)
+end, { nargs = "*" })
+
 vim.api.nvim_create_user_command("HideBuffer", function()
 	load_buf()
 	require("mini.bufremove").unshow_in_window(vim.api.nvim_get_current_win())
@@ -155,6 +264,7 @@ local function load_pick()
 	end
 	pick_loaded = true
 
+	load_icons()
 	vim.cmd.packadd("mini.pick")
 	vim.cmd.packadd("mini.extra")
 
@@ -191,6 +301,7 @@ end, {
 })
 vim.keymap.set("n", "<leader>/", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.pick").builtin.grep_live({
 		tool = "rg",
 	})
@@ -199,12 +310,14 @@ end, {
 })
 vim.keymap.set("n", "<leader>ph", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.pick").builtin.help({})
 end, {
 	desc = "Pick Help",
 })
 vim.keymap.set("n", "<leader>pb", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.pick").builtin.buffers({
 		include_current = false,
 	})
@@ -213,18 +326,21 @@ end, {
 })
 vim.keymap.set("n", "<leader>pd", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.extra").pickers.diagnostic({})
 end, {
 	desc = "Pick Diagnostics",
 })
 vim.keymap.set("n", "<leader>pg", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.extra").pickers.git_branches({})
 end, {
 	desc = "Pick Git Branches",
 })
 vim.keymap.set("n", "<leader>pf", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.extra").pickers.git_files({})
 end, {
 	desc = "Pick Project Files",
@@ -232,11 +348,13 @@ end, {
 vim.keymap.set("n", "<leader>?", function()
 	load_pick()
 	require("mini.extra").pickers.keymaps({})
+	vim.cmd.CloseFileExplorer()
 end, {
 	desc = "Pick Keymaps",
 })
 vim.keymap.set("n", "<leader>ps", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.extra").pickers.lsp({
 		scope = "document_symbol",
 	})
@@ -245,6 +363,7 @@ end, {
 })
 vim.keymap.set("n", "<leader>pS", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.extra").pickers.lsp({
 		scope = "workspace_symbol_live",
 	})
@@ -253,6 +372,7 @@ end, {
 })
 vim.keymap.set("n", "gr", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.extra").pickers.lsp({
 		scope = "references",
 	})
@@ -261,6 +381,7 @@ end, {
 })
 vim.keymap.set("n", "<leader>pt", function()
 	load_pick()
+	vim.cmd.CloseFileExplorer()
 	require("mini.extra").pickers.treesitter({})
 end, {
 	desc = "Pick Treesitter",
