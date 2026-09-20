@@ -17,13 +17,9 @@
       "rev": "6e83486f351066e38c3ae9daad2a4f01dfb262ad",
       "src": "https://github.com/smoka7/hop.nvim"
     },
-    "jellybeans.vim": {
-      "rev": "ef83bf4dc8b3eacffc97bf5c96ab2581b415c9fa",
-      "src": "https://github.com/nanotech/jellybeans.vim"
-    },
-    "lualine.nvim": {
-      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
-      "src": "https://github.com/nvim-lualine/lualine.nvim"
+    "jellybeans.nvim": {
+      "rev": "e732023eed419be0efb0bf47569cc12e7cdda6a1",
+      "src": "https://github.com/WTFox/jellybeans.nvim"
     },
     "mini.bufremove": {
       "rev": "281bb1a2c60c3618c854bef2c0933276eb2362c2",
