@@ -4,8 +4,7 @@ vim.pack.add({
 	confirm = false,
 })
 
-vim.g.everforest_background = "medium"
-vim.g.everforest_dim_inactive_windows = 1
+vim.g.everforest_background = "hard"
 vim.g.everforest_diagnostic_virtual_text = "colored"
 vim.g.everforest_float_style = "blend"
 vim.g.everforest_better_performance = 1
