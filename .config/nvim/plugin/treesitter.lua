@@ -48,9 +48,9 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
 			end,
 		})
 
-		vim.keymap.set("n", "<leader>tu", vim.cmd.TSUpdate, { desc = "Update Treesitter" })
+		vim.keymap.set("n", "<leader>tu", "<cmd>TSUpdate<CR>", { desc = "Update Treesitter" })
 		vim.keymap.set("n", "<leader>tt", function()
-			require("utils").buffer.list_to_buffer(require("nvim-treesitter").get_installed())
+			List_to_buffer(require("nvim-treesitter").get_installed())
 		end, { desc = "List Installed Treesitter Parser" })
 		vim.keymap.set("n", "<leader>ti", "<cmd>InspectTree<CR>", { desc = "Inspect Treesitter Tree" })
 		vim.keymap.set("n", "<leader>te", "<cmd>EditQuery<CR>", { desc = "Edit Treesitter Query" })

@@ -23,9 +23,13 @@ local function list_plugins()
 		end
 	end
 	table.sort(plugins)
-	require("utils").buffer.list_to_buffer(plugins)
+	List_to_buffer(plugins)
 end
 
 vim.api.nvim_create_user_command("UpdatePlugins", update_plugins, {})
 vim.api.nvim_create_user_command("CleanPlugins", clean_plugins, {})
 vim.api.nvim_create_user_command("ListPlugins", list_plugins, {})
+
+vim.keymap.set("n", "<leader>xu", "<cmd>UpdatePlugins", { desc = "Update Plugins" })
+vim.keymap.set("n", "<leader>xc", "<cmd>CleanPlugins", { desc = "CleanPlugins" })
+vim.keymap.set("n", "<leader>xl", "<cmd>ListPlugins", { desc = "ListPlugins" })
