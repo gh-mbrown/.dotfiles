@@ -28,7 +28,18 @@ vim.pack.add({
 local notify = require("mini.notify")
 notify.setup({
 	lsp_progress = {
-		enable = false,
+		enable = true,
+	},
+	window = {
+		config = function()
+			local has_statusline = vim.o.laststatus > 0
+			local pad = vim.o.cmdheight + (has_statusline and 1 or 0)
+			return {
+				anchor = "SE",
+				col = vim.o.columns,
+				row = vim.o.lines - pad,
+			}
+		end,
 	},
 })
 vim.keymap.set("n", "<leader>nh", notify.show_history, { desc = "Notify History" })
@@ -179,11 +190,10 @@ vim.keymap.set("n", "<leader>bd", "<cmd>DeleteBuffer<CR>", { desc = "Delete Buff
 vim.keymap.set("n", "<leader>bp", "<cmd>HideBuffer<CR>", { desc = "Hide Buffer" })
 vim.keymap.set("t", "<C-x>", "<cmd>DeleteBuffer<CR>", { desc = "Delete Buffer" })
 
--- Insert load
+-- Pairs Load
 vim.api.nvim_create_autocmd("InsertEnter", {
 	once = true,
 	callback = function()
-		-- Pairs
 		vim.cmd.packadd("mini.pairs")
 		require("mini.pairs").setup()
 	end,
@@ -192,7 +202,7 @@ vim.api.nvim_create_autocmd("InsertEnter", {
 vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
 	once = true,
 	callback = function()
-		-- Snippets
+		-- Snippets load
 		vim.cmd.packadd("mini.snippets")
 		vim.cmd.packadd("friendly-snippets")
 
@@ -209,7 +219,7 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "BufNewFile" }, {
 			},
 		})
 
-		-- Completion
+		-- Completion load
 		vim.cmd.packadd("mini.completion")
 		require("mini.completion").setup({
 			delay = {
@@ -364,6 +374,7 @@ end, {
 	desc = "Pick Treesitter",
 })
 
+-- Clue load
 vim.schedule(function()
 	vim.cmd.packadd("mini.clue")
 	local clue = require("mini.clue")
@@ -445,38 +456,28 @@ vim.api.nvim_create_autocmd("VimEnter", {
 			return items
 		end
 
-		local get_pick = function()
-			return {
-				{
-					action = function()
-						vim.cmd.PickProject()
-					end,
-					name = "Git Files",
-					section = "Pick",
-				},
-				{
-					action = function()
-						vim.cmd.PickFiles()
-					end,
-					name = "Find Files",
-					section = "Pick",
-				},
-				{
-					action = function()
-						vim.cmd.LiveGrep()
-					end,
-					name = "Live Grep",
-					section = "Pick",
-				},
-				{
-					action = function()
-						vim.cmd.PickHelp()
-					end,
-					name = "Help Tags",
-					section = "Pick",
-				},
-			}
-		end
+		local pickers = {
+			{
+				action = vim.cmd.PickProject,
+				name = "Git Files",
+				section = "Pick",
+			},
+			{
+				action = vim.cmd.PickFiles,
+				name = "Find Files",
+				section = "Pick",
+			},
+			{
+				action = vim.cmd.LiveGrep,
+				name = "Live Grep",
+				section = "Pick",
+			},
+			{
+				action = vim.cmd.PickHelp,
+				name = "Help Tags",
+				section = "Pick",
+			},
+		}
 
 		if name == "" or vim.fn.isdirectory(name) == 1 then
 			vim.cmd.packadd("mini.starter")
@@ -495,7 +496,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
 				items = {
 					harpoon_files,
 					recent_files,
-					get_pick(),
+					pickers,
 					starter.sections.builtin_actions(),
 				},
 				content_hooks = {

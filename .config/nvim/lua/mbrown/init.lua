@@ -114,9 +114,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		local success, comp = pcall(require, "mini.completion")
 		if success then
-			local cap = vim.lsp.protocol.make_client_capabilities()
-			cap = vim.tbl_deep_extend("force", cap, comp.get_lsp_capabilities())
-			vim.lsp.config("*", { capabilities = cap })
+			local cap = comp.get_lsp_capabilities()
+			vim.lsp.config(vim.lsp.get_client_by_id(args.data.client_id).name, { capabilities = cap })
 		end
 	end,
 })
