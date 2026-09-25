@@ -5,3 +5,4 @@ set -U __done_notification_urgency_level low
 set -x XDG_CONFIG_HOME "$HOME/.config"
 set -x FZF_DEFAULT_OPTS " \
     --layout=reverse --height=40% --border --info=inline "
+set -x EDITOR "nvim"

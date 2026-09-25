@@ -14,9 +14,12 @@ local function load_term()
 	loaded = true
 
 	vim.cmd.packadd("toggleterm.nvim")
-	require("toggleterm").setup({
+	local success, nord = pcall(require, "nord.plugins.toggleterm")
+	local term_opts = {
 		direction = "tab",
-	})
+	}
+	local opts = success and nord.make_opts(term_opts) or term_opts
+	require("toggleterm").setup(opts)
 end
 
 vim.keymap.set({ "n", "t" }, "<C-\\>", function()
