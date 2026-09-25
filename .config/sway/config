@@ -22,6 +22,7 @@ bindsym $mod+Shift+n exec swaync-client -d
 bindsym $mod+c exec swaync-client -C
 bindsym $mod+Alt+l exec ~/.config/sway/scripts/lock.sh
 bindsym $mod+b exec firefox
+bindsym $mod+Shift+b exec firefox --private-window
 
 bindsym $mod+$left focus left
 bindsym $mod+$down focus down
@@ -32,16 +33,16 @@ bindsym $mod+Shift+$down move down
 bindsym $mod+Shift+$up move up
 bindsym $mod+Shift+$right move right
 
-bindsym $mod+Alt+1 exec ~/.config/sway/py-scripts/focus-tab.py 1
-bindsym $mod+Alt+2 exec ~/.config/sway/py-scripts/focus-tab.py 2
-bindsym $mod+Alt+3 exec ~/.config/sway/py-scripts/focus-tab.py 3
-bindsym $mod+Alt+4 exec ~/.config/sway/py-scripts/focus-tab.py 4
-bindsym $mod+Alt+5 exec ~/.config/sway/py-scripts/focus-tab.py 5
-bindsym $mod+Alt+6 exec ~/.config/sway/py-scripts/focus-tab.py 6
-bindsym $mod+Alt+7 exec ~/.config/sway/py-scripts/focus-tab.py 7
-bindsym $mod+Alt+8 exec ~/.config/sway/py-scripts/focus-tab.py 8
-bindsym $mod+Alt+9 exec ~/.config/sway/py-scripts/focus-tab.py 9
-bindsym $mod+Alt+0 exec ~/.config/sway/py-scripts/focus-tab.py 10
+bindsym Ctrl+1 exec ~/.config/sway/py-scripts/focus-tab.py 1
+bindsym Ctrl+2 exec ~/.config/sway/py-scripts/focus-tab.py 2
+bindsym Ctrl+3 exec ~/.config/sway/py-scripts/focus-tab.py 3
+bindsym Ctrl+4 exec ~/.config/sway/py-scripts/focus-tab.py 4
+bindsym Ctrl+5 exec ~/.config/sway/py-scripts/focus-tab.py 5
+bindsym Ctrl+6 exec ~/.config/sway/py-scripts/focus-tab.py 6
+bindsym Ctrl+7 exec ~/.config/sway/py-scripts/focus-tab.py 7
+bindsym Ctrl+8 exec ~/.config/sway/py-scripts/focus-tab.py 8
+bindsym Ctrl+9 exec ~/.config/sway/py-scripts/focus-tab.py 9
+bindsym Ctrl+0 exec ~/.config/sway/py-scripts/focus-tab.py 10
 
 bindsym $mod+1 workspace number 1
 bindsym $mod+2 workspace number 2
@@ -114,7 +115,7 @@ bar {
 
     colors {
         background #323232
-            statusline #ffffff
+        statusline #ffffff
         inactive_workspace #32323200 #32323200 #5c5c5c
     }
 }
