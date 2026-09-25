@@ -2,13 +2,13 @@
 
 case "$1" in
     up)
-        pamixer -i 5
+        wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
         ;;
     down)
-        pamixer -d 5
+        wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%-
         ;;
     mute)
-        pamixer -t
+        wpctl set-mute -l 1 @DEFAULT_AUDIO_SINK@ toggle
         ;;
 esac
 

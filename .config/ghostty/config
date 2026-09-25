@@ -8,3 +8,4 @@ shell-integration-features = no-cursor
 cursor-style = block
 scrollbar = never
 font-family = JetBrainsMono Nerd Font
+confirm-close-surface = false

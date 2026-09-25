@@ -13,13 +13,13 @@ set $menu fuzzel
 
 bindsym $mod+Return exec $term
 bindsym $mod+x kill
-bindsym $mod+d exec $menu
+bindsym $mod+space exec $menu
 floating_modifier $mod normal
 bindsym $mod+Shift+r reload
 bindsym $mod+Shift+p exec ~/.config/sway/scripts/power.sh
 bindsym $mod+n exec swaync-client -t
 bindsym $mod+Shift+n exec swaync-client -d
-bindsym $mod+Shift+x exec swaync-client -C
+bindsym $mod+c exec swaync-client -C
 bindsym $mod+Alt+l exec ~/.config/sway/scripts/lock.sh
 bindsym $mod+b exec firefox
 
@@ -27,19 +27,21 @@ bindsym $mod+$left focus left
 bindsym $mod+$down focus down
 bindsym $mod+$up focus up
 bindsym $mod+$right focus right
-bindsym $mod+Left focus left
-bindsym $mod+Down focus down
-bindsym $mod+Up focus up
-bindsym $mod+Right focus right
-
 bindsym $mod+Shift+$left move left
 bindsym $mod+Shift+$down move down
 bindsym $mod+Shift+$up move up
 bindsym $mod+Shift+$right move right
-bindsym $mod+Shift+Left move left
-bindsym $mod+Shift+Down move down
-bindsym $mod+Shift+Up move up
-bindsym $mod+Shift+Right move right
+
+bindsym $mod+Alt+1 exec ~/.config/sway/py-scripts/focus-tab.py 1
+bindsym $mod+Alt+2 exec ~/.config/sway/py-scripts/focus-tab.py 2
+bindsym $mod+Alt+3 exec ~/.config/sway/py-scripts/focus-tab.py 3
+bindsym $mod+Alt+4 exec ~/.config/sway/py-scripts/focus-tab.py 4
+bindsym $mod+Alt+5 exec ~/.config/sway/py-scripts/focus-tab.py 5
+bindsym $mod+Alt+6 exec ~/.config/sway/py-scripts/focus-tab.py 6
+bindsym $mod+Alt+7 exec ~/.config/sway/py-scripts/focus-tab.py 7
+bindsym $mod+Alt+8 exec ~/.config/sway/py-scripts/focus-tab.py 8
+bindsym $mod+Alt+9 exec ~/.config/sway/py-scripts/focus-tab.py 9
+bindsym $mod+Alt+0 exec ~/.config/sway/py-scripts/focus-tab.py 10
 
 bindsym $mod+1 workspace number 1
 bindsym $mod+2 workspace number 2
@@ -51,16 +53,16 @@ bindsym $mod+7 workspace number 7
 bindsym $mod+8 workspace number 8
 bindsym $mod+9 workspace number 9
 bindsym $mod+0 workspace number 10
-bindsym $mod+Shift+1 move container to workspace number 1
-bindsym $mod+Shift+2 move container to workspace number 2
-bindsym $mod+Shift+3 move container to workspace number 3
-bindsym $mod+Shift+4 move container to workspace number 4
-bindsym $mod+Shift+5 move container to workspace number 5
-bindsym $mod+Shift+6 move container to workspace number 6
-bindsym $mod+Shift+7 move container to workspace number 7
-bindsym $mod+Shift+8 move container to workspace number 8
-bindsym $mod+Shift+9 move container to workspace number 9
-bindsym $mod+Shift+0 move container to workspace number 10
+bindsym $mod+Shift+1 move container to workspace number 1; workspace 1
+bindsym $mod+Shift+2 move container to workspace number 2; workspace 2
+bindsym $mod+Shift+3 move container to workspace number 3; workspace 3
+bindsym $mod+Shift+4 move container to workspace number 4; workspace 4
+bindsym $mod+Shift+5 move container to workspace number 5; workspace 5
+bindsym $mod+Shift+6 move container to workspace number 6; workspace 6
+bindsym $mod+Shift+7 move container to workspace number 7; workspace 7
+bindsym $mod+Shift+8 move container to workspace number 8; workspace 8
+bindsym $mod+Shift+9 move container to workspace number 9; workspace 9
+bindsym $mod+Shift+0 move container to workspace number 10; workspace 10
 
 bindsym $mod+Shift+v splith
 bindsym $mod+v splitv
@@ -71,8 +73,8 @@ bindsym $mod+e layout toggle split
 
 bindsym $mod+f fullscreen
 
-bindsym $mod+Shift+space floating toggle
-bindsym $mod+space focus mode_toggle
+bindsym $mod+Shift+d floating toggle
+bindsym $mod+d focus mode_toggle
 bindsym $mod+a focus parent
 
 bindsym $mod+Shift+minus move scratchpad
@@ -96,19 +98,23 @@ bindsym --locked XF86AudioMute exec ~/.config/sway/scripts/volume.sh mute
 bindsym --locked XF86AudioLowerVolume exec ~/.config/sway/scripts/volume.sh down
 bindsym --locked XF86AudioRaiseVolume exec ~/.config/sway/scripts/volume.sh up
 bindsym --locked XF86AudioMicMute exec pactl set-souce-mute \@DEFAULT_SOURCE@ toggle
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioPlay exec playerctl play-pause
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym Print exec grim
 input * xkb_options "caps:escape"
 
 bar {
-    position bottom
+    position top
 
     status_command while date +'%Y-%m-%d %X'; do sleep 1; done
 
     colors {
-        statusline #ffffff
         background #323232
+            statusline #ffffff
         inactive_workspace #32323200 #32323200 #5c5c5c
     }
 }
