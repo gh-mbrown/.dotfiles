@@ -1,6 +1,7 @@
 exec swaync
 for_window [app_id="firefox"] inhibit_idle 
 exec swayidle -w timeout 300 '~/.config/sway/scripts/lock.sh'
+exec blueman-applet
 
 # Super key
 set $mod Mod4
@@ -16,7 +17,7 @@ bindsym $mod+x kill
 bindsym $mod+space exec $menu
 floating_modifier $mod normal
 bindsym $mod+Shift+r reload
-bindsym $mod+Shift+p exec ~/.config/sway/scripts/power.sh
+bindsym Ctrl+Alt+Delete exec ~/.config/sway/scripts/power.sh
 bindsym $mod+n exec swaync-client -t
 bindsym $mod+Shift+n exec swaync-client -d
 bindsym $mod+c exec swaync-client -C

@@ -12,11 +12,16 @@ vim.o.undofile = true
 vim.o.undodir = vim.fn.stdpath("data") .. "/undo"
 
 local loaded = false
-vim.keymap.set("n", "<leader>uu", function()
-	if not loaded then
-		loaded = true
-		vim.cmd.packadd("undotree")
+vim.api.nvim_create_user_command("UndoLoad", function()
+	if loaded then
+		return
 	end
-	vim.cmd.CloseFileExplorer()
+	loaded = true
+	vim.cmd.packadd("undotree")
+end, {})
+
+vim.api.nvim_create_user_command("UndoToggle", function()
+	vim.cmd.UndoLoad()
+	vim.cmd.FilesClose()
 	vim.cmd.UndotreeToggle()
-end, { desc = "Undotree Toggle" })
+end, {})

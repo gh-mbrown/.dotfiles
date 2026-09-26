@@ -6,8 +6,7 @@ vim.pack.add({
 })
 
 local loaded = false
-local format_fun = nil
-local function load_conform()
+vim.api.nvim_create_user_command("ConformLoad", function()
 	if loaded then
 		return
 	end
@@ -22,16 +21,11 @@ local function load_conform()
 			rust = { "rustfmt", lsp_format = "fallback" },
 		},
 	})
-	format_fun = conform.format
-end
+end, {})
 vim.api.nvim_create_autocmd("BufWritePre", {
 	pattern = "*",
 	callback = function(args)
-		load_conform()
-		if format_fun then
-			format_fun({ bufnr = args.buf })
-		else
-			vim.notify("Something went wrong in conform setup", vim.log.levels.ERROR)
-		end
+		vim.cmd.ConformLoad()
+		require("conform").format({ bufnr = args.buf })
 	end,
 })

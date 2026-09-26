@@ -1,15 +1,8 @@
 vim.pack.add({
-	{ src = _G.git_root .. "gbprod/nord.nvim" },
+	{ src = _G.git_root .. "nordtheme/vim" },
 }, {
 	confirm = false,
 })
 
-require("nord").setup({
-	on_highlights = function(hl, _)
-		hl.MiniPickPreviewLine = hl.CursorLine
-		hl.MiniPickMatchCurrent = hl.CursorLine
-		hl.CursorLine = { bg = "none" }
-	end,
-})
-
+vim.g.nord_uniform_diff_background = 1
 vim.cmd.colorscheme("nord")

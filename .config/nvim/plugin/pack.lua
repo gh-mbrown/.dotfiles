@@ -5,6 +5,7 @@ vim.api.nvim_create_user_command("UpdatePlugins", function()
 		end
 	end
 end, {})
+
 vim.api.nvim_create_user_command("CleanPlugins", function()
 	for _, v in ipairs(vim.pack.get()) do
 		if not v.active then
@@ -12,6 +13,7 @@ vim.api.nvim_create_user_command("CleanPlugins", function()
 		end
 	end
 end, {})
+
 vim.api.nvim_create_user_command("ListPlugins", function()
 	local plugins = {}
 	for _, v in ipairs(vim.pack.get()) do
@@ -23,7 +25,3 @@ vim.api.nvim_create_user_command("ListPlugins", function()
 	table.sort(plugins)
 	List_to_buffer(plugins)
 end, {})
-
-vim.keymap.set("n", "<leader>xu", "<cmd>UpdatePlugins<CR>", { desc = "Update Plugins" })
-vim.keymap.set("n", "<leader>xc", "<cmd>CleanPlugins<CR>", { desc = "CleanPlugins" })
-vim.keymap.set("n", "<leader>xl", "<cmd>ListPlugins<CR>", { desc = "ListPlugins" })

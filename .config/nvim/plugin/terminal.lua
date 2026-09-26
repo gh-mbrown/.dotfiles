@@ -6,35 +6,36 @@ vim.pack.add({
 })
 
 local loaded = false
-
-local function load_term()
+vim.api.nvim_create_user_command("TermLoad", function()
 	if loaded then
 		return
 	end
 	loaded = true
 
 	vim.cmd.packadd("toggleterm.nvim")
-	local success, nord = pcall(require, "nord.plugins.toggleterm")
-	local term_opts = {
+	require("toggleterm").setup({
 		direction = "tab",
-	}
-	local opts = success and nord.make_opts(term_opts) or term_opts
-	require("toggleterm").setup(opts)
-end
+	})
+end, {})
 
-vim.keymap.set({ "n", "t" }, "<C-\\>", function()
-	load_term()
+vim.api.nvim_create_user_command("TermToggle", function()
+	vim.cmd.TermLoad()
 	vim.cmd.ToggleTerm()
-end, { desc = "Toggle Terminal" })
-vim.keymap.set("n", "<leader>yn", function()
-	load_term()
+end, {})
+
+vim.api.nvim_create_user_command("TermCreate", function()
+	vim.cmd.TermLoad()
 	vim.cmd.TermNew()
-end, { desc = "New Terminal" })
-vim.keymap.set("n", "<leader>ys", function()
-	load_term()
+end, {})
+
+vim.api.nvim_create_user_command("TermChoose", function()
+	vim.cmd.TermLoad()
+	vim.cmd.PickLoad()
 	vim.cmd.TermSelect()
-end, { desc = "Select Terminal" })
-vim.keymap.set("n", "<leader>yr", function()
-	load_term()
+end, {})
+
+vim.api.nvim_create_user_command("TermRename", function()
+	vim.cmd.TermLoad()
+	vim.cmd.PickLoad()
 	vim.cmd.ToggleTermSetName()
-end, { desc = "Rename Terminal" })
+end, {})

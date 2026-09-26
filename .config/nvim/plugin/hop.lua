@@ -6,28 +6,31 @@ vim.pack.add({
 })
 
 local loaded = false
-local function hop_load()
+vim.api.nvim_create_user_command("HopLoad", function()
 	if loaded then
 		return
 	end
 	loaded = true
 	vim.cmd.packadd("hop.nvim")
 	require("hop").setup()
-end
+end, {})
 
-vim.keymap.set("n", "<leader>ew", function()
-	hop_load()
+vim.api.nvim_create_user_command("HopBegWord", function()
+	vim.cmd.HopLoad()
 	require("hop").hint_words()
-end, { desc = "Hop Word" })
-vim.keymap.set("n", "<leader>ep", function()
-	hop_load()
+end, {})
+
+vim.api.nvim_create_user_command("HopPatternM", function()
+	vim.cmd.HopLoad()
 	require("hop").hint_patterns()
-end, { desc = "Hop Pattern" })
-vim.keymap.set("n", "<leader>ee", function()
-	hop_load()
+end, {})
+
+vim.api.nvim_create_user_command("HopEndWord", function()
+	vim.cmd.HopLoad()
 	require("hop").hint_words({ hint_position = require("hop.hint").HintPosition.END })
-end, { desc = "Hop Word End" })
-vim.keymap.set("n", "<leader>em", function()
-	hop_load()
+end, {})
+
+vim.api.nvim_create_user_command("HopMidWord", function()
+	vim.cmd.HopLoad()
 	require("hop").hint_words({ hint_position = require("hop.hint").HintPosition.MIDDLE })
-end, { desc = "Hop Word Middle" })
+end, {})
