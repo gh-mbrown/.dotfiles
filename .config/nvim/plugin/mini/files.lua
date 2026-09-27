@@ -55,3 +55,13 @@ vim.api.nvim_create_user_command("FilesClose", function()
 		files.close()
 	end
 end, {})
+
+vim.api.nvim_create_autocmd("VimEnter", {
+	callback = function()
+		local name = vim.api.nvim_buf_get_name(0)
+
+		if name ~= "" and vim.fn.isdirectory(name) == 1 then
+			vim.cmd.FilesOpenPWD()
+		end
+	end,
+})

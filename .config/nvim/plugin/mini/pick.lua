@@ -119,18 +119,3 @@ vim.api.nvim_create_user_command("PickTreesitter", function()
 	vim.cmd.FilesClose()
 	require("mini.extra").pickers.treesitter({})
 end, {})
-
-vim.api.nvim_create_autocmd("VimEnter", {
-	callback = function()
-		if vim.env.MY_NVIM_RESTART == "1" then
-			return
-		end
-		local name = vim.api.nvim_buf_get_name(0)
-		if name ~= "" and vim.fn.isdirectory(name) == 1 then
-			vim.cmd.PickFiles()
-			vim.schedule(function()
-				vim.cmd("filetype detect")
-			end)
-		end
-	end,
-})
