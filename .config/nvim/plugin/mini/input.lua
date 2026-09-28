@@ -18,15 +18,15 @@ vim.api.nvim_create_user_command("InputLoad", function()
 	})
 end, {})
 
-lazy_input = function(opts, on_confirm)
+Lazy_input = function(opts, on_confirm)
 	vim.cmd.InputLoad()
 	local real_input = vim.ui.input
 
-	if real_input == lazy_input then
+	if real_input == Lazy_input then
 		error("mini.input failed to install vim.ui.input")
 	end
 
 	return real_input(opts, on_confirm)
 end
 
-vim.ui.input = lazy_input
+vim.ui.input = Lazy_input

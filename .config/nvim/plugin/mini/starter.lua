@@ -18,6 +18,7 @@ vim.api.nvim_create_user_command("StarterLoad", function()
 				{ name = "Live Grep", action = vim.cmd.PickLiveGrep, section = "Pick" },
 				{ name = "Diagnostics", action = vim.cmd.PickDiagnostics, section = "Pick" },
 			},
+			{ name = "Fugitive", action = vim.cmd.FugitiveOpen, section = "Fugitive" },
 			{ name = "Open", action = vim.cmd.FilesOpenPWD, section = "Explorer" },
 			starter.sections.recent_files(5, true, function(path)
 				return " (" .. vim.fn.fnamemodify(path, ":.") .. ")"
@@ -25,7 +26,7 @@ vim.api.nvim_create_user_command("StarterLoad", function()
 		},
 		content_hooks = {
 			starter.gen_hook.adding_bullet(),
-			starter.gen_hook.indexing("all", { "Explorer", "Pick" }),
+			starter.gen_hook.indexing("all", { "Explorer", "Pick", "Fugitive" }),
 			starter.gen_hook.aligning("center", "center"),
 		},
 	})
