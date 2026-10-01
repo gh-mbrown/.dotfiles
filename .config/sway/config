@@ -18,10 +18,7 @@ bindsym $mod+space exec $menu
 floating_modifier $mod normal
 bindsym $mod+Shift+r reload
 bindsym Ctrl+Alt+Delete exec ~/.config/sway/scripts/power.sh
-bindsym $mod+n exec swaync-client -t
 bindsym $mod+Shift+n exec swaync-client -d
-bindsym $mod+c exec swaync-client -C
-bindsym $mod+Alt+l exec ~/.config/sway/scripts/lock.sh
 bindsym $mod+b exec firefox
 bindsym $mod+Shift+b exec firefox --private-window
 

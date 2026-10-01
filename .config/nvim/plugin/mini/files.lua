@@ -12,9 +12,13 @@ vim.api.nvim_create_user_command("FilesLoad", function()
 	end
 	loaded = true
 
-	vim.cmd.IconsLoad()
 	vim.cmd.packadd("mini.files")
 	require("mini.files").setup({
+		content = {
+			prefix = function()
+				return ""
+			end,
+		},
 		mappings = {
 			go_out = "-",
 			go_out_plus = "-",

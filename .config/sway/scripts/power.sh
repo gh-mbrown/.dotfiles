@@ -4,7 +4,11 @@ choice=$(printf "Lock\nSuspend\nLogout\nReboot\nShutdown" | fuzzel --dmenu --pro
 
 case "$choice" in
     Lock)
-        swaylock
+        swaylock \
+            --config "$HOME/.config/swaylock/config" \
+            --daemonize \
+            --ignore-empty-password \
+            --show-failed-attempts
         ;;
     Suspend)
         systemctl suspend

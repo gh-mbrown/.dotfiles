@@ -13,7 +13,6 @@ vim.api.nvim_create_user_command("PickLoad", function()
 	end
 	loaded = true
 
-	vim.cmd.IconsLoad()
 	vim.cmd.packadd("mini.pick")
 	vim.cmd.packadd("mini.extra")
 
@@ -23,9 +22,15 @@ vim.api.nvim_create_user_command("PickLoad", function()
 			scroll_down = "<C-d>",
 			scroll_up = "<C-u>",
 			delete_left = "<C-z>",
+			mark = "<M-m>",
 		},
 		options = {
 			content_from_bottom = false,
+		},
+		source = {
+			show = function(buf_id, items, query)
+				pick.default_show(buf_id, items, query, { show_icons = false })
+			end,
 		},
 		window = {
 			config = function()
@@ -52,9 +57,6 @@ vim.api.nvim_create_user_command("PickFiles", function()
 		command = { "fd", "-tf", "-H", "-E", "**/.git" },
 	}, {
 		source = {
-			show = function(buf_id, items, query)
-				return pick.default_show(buf_id, items, query, { show_icons = true })
-			end,
 			name = "Files",
 		},
 	})
@@ -81,7 +83,8 @@ end, {})
 vim.api.nvim_create_user_command("PickBuffers", function()
 	vim.cmd.PickLoad()
 	vim.cmd.FilesClose()
-	require("mini.pick").builtin.buffers({ include_current = false })
+	local pick = require("mini.pick")
+	pick.builtin.buffers({ include_current = false })
 end, {})
 
 vim.api.nvim_create_user_command("PickDiagnostics", function()

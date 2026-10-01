@@ -22,6 +22,7 @@ local servers = {
 	fish = { "fish_lsp" },
 	json = { "jsonls" },
 	jsonc = { "jsonls" },
+	rust = { "rust_analyzer" },
 }
 
 local exc_ft = {
