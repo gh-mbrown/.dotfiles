@@ -1,0 +1,333 @@
+#+TITLE: Emacs Configuration
+#+AUTHOR: Malcolm Brown
+#+PROPERTY: header-args:emacs-lsp :tangle yes :results silent :lexical t
+#+DESCRIPTION: Malcolm's personal Emacs config
+#+STARTUP: overview
+
+* Early init
+#+begin_src emacs-lisp :tangle early-init.el
+;;;early-init.el --- -*- lexical-binding: t; -*-
+(setq gc-cons-threshold most-positive-fixnum
+    frame-inhibit-implied-resize t
+    inhibit-startup-screen t)
+(push '(menu-bar-lines . 0) default-frame-alist)
+(push '(tool-bar-lines . 0) default-frame-alist)
+(push '(vertical-scroll-bars) default-frame-alist)
+#+end_src
+* Packages
+#+begin_src emacs-lisp
+;;; config.el --- -*- lexical-binding: t; -*-
+(require 'package)
+(setq package-archives
+    '(("gnu" . "https://elpa.gnu.org/packages/")
+		("nongnu" . "https://elpa.nongnu.org/nongnu/")
+		("melpa" . "https://melpa.org/packages/")))
+(package-initialize)
+(require 'use-package)
+(setq use-package-always-ensure t)
+#+end_src
+* Core options
+#+begin_src emacs-lisp
+(setq ring-bell-function 'ignore
+	make-backup-files nil
+	auto-save-default nil
+	create-lockfiles nil
+	use-short-answers t
+	custom-file (expand-file-name "custom.el" user-emacs-directory)
+	display-line-numbers-type 'relative)
+(load custom-file 'noerror)
+(menu-bar-mode -1)
+(when (display-graphic-p)
+(tool-bar-mode -1)
+(scroll-bar-mode -1))
+(global-display-line-numbers-mode 1)
+(column-number-mode 1)
+(electric-pair-mode 1)
+(show-paren-mode 1)
+(save-place-mode 1)
+(recentf-mode 1)
+(global-auto-revert-mode 1)
+(global-hl-line-mode 1)
+#+end_src
+* Evil (modal editing)
+#+begin_src emacs-lisp
+  (use-package evil
+    :init
+    (setq evil-want-integration t
+  	evil-want-keybinding nil
+  	evil-want-C-u-scroll t
+  	evil-want-C-d-scroll t
+  	evil-want-C-i-jump nil
+  	evil-want-Y-yank-to-eol t
+  	evil-undo-system 'undo-redo
+  	evil-search-module 'evil-search
+  	evil-ex-search-case 'smart
+  	evil-ex-search-highlight-all t
+  	evil-kill-on-visual-paste nil
+  	evil-split-window-below nil
+  	evil-split-window-right nil
+  	evil-normal-state-cursor 'box
+  	evil-insert-state-cursor 'box
+  	evil-visual-state-cursor 'box)
+    :config
+    (evil-mode 1)
+    (evil-set-initial-state 'log-edit-mode 'insert)
+    (modify-syntax-entry ?_ "w" (standard-syntax-table))
+    ;; TextYankPost -> vim.hl.on_yank()
+    (require 'pulse)
+    (define-advice evil-yank (:after (beg end &rest _) my/highlight-yank)
+      (when (and (integerp beg) (integerp end) (< beg end))
+        (pulse-momentary-highlight-region beg end 'highlight))))
+  (use-package evil-collection
+    :after evil
+    :config
+    (evil-collection-init))
+  (use-package evil-surround
+    :after evil
+    :config (global-evil-surround-mode 1))
+  (use-package evil-commentary
+    :after evil)
+  (use-package general
+    :config (evil-commentary-mode 1)
+    :after evil
+    :config
+    (general-evil-setup t)
+    (general-create-definer my/leader
+      :states '(normal visual motion emacs)
+      :keymaps 'override
+      :prefix "SPC"
+      :global-prefix "M-SPC")
+    (my/leader
+      "SPC" '(consult-project-find-file-or-fd :which-key "fuzzy find file")
+      "/" '(consult-ripgrep :which-key "grep directory")
+      "," '(consult-buffer :which-key "switch buffer")
+      ":" '(execute-extended-command :which-key "M-x")
+
+      "f" '(:ignore t :which-key "file")
+      "ff" '(find-file :which-key "find file")
+      "fd" '(consult-fd :which-key "fd in directory")
+      "fr" '(consult-recent-file :which-key "recent files")
+      "fs" '(save-buffer :which-key "save")
+
+      "b" '(:ignore t :which-key "buffer")
+      "bb" '(consult-buffer :which-key "switch")
+      "bk" '(kill-current-buffer :which-key "kill")
+      "bn" '(next-buffer :which-key "next")
+      "bp" '(previous-buffer :which-key "prev")
+
+      "s" '(:ignore t :which-key "search")
+      "ss" '(consult-line :which-key "search buffer")
+      "si" '(consult-imenu :which-key "symbols")
+      "sg" '(consult-ripgrep :which-key "ripgrep")
+
+      "c" '(:ignore t :which-key "code (LSP)")
+      "ca" '(eglot-code-actions :which-key "code action")
+      "cr" '(eglot-rename :which-key "rename")
+      "cf" '(eglot-format :which-key "format")
+      "cd" '(consult-flymake :which-key "diagnostics")
+      "cl" '(eglot :which-key "start LSP")
+
+      "w" '(:ignore t :which-key "window")
+      "wv" '(evil-window-vsplit :which-key "vsplit")
+      "ws" '(evil-window-split :which-key "split")
+      "wq" '(evil-window-delete :which-key "close")))
+  (with-eval-after-load 'evil
+    (general-define-key
+     :states '(normal motion)
+     :keymaps 'override
+     "C-j" #'evil-window-down
+     "C-h" #'evil-window-left
+     "C-k" #'evil-window-up
+     "C-l" #'evil-window-right))
+  (with-eval-after-load 'eglot
+    (with-eval-after-load 'evil
+      (evil-define-key 'normal eglot-mode-map
+        (kbd "gd") #'xref-find-definitions
+        (kbd "gr") #'xref-find-references
+        (kbd "gi") #'eglot-find-implementation
+        (kbd "K") #'eldoc-box-help-at-point
+        (kbd "[d") #'flymake-goto-prev-error
+        (kbd "]d") #'flymake-goto-next-error)))
+  (define-key minibuffer-local-map [escape] #'minibuffer-keyboard-quit)
+#+end_src
+* Move text
+#+begin_src emacs-lisp
+;; '<' / '>' indent the current line immediately (nnoremap < << / > >>)
+(evil-define-key 'normal 'global
+  (kbd "<") #'evil-shift-left-line
+  (kbd ">") #'evil-shift-right-line
+  (kbd "C-n") #'evil-ex-nohighlight)
+
+;; Visual '<' / '>' keep the selection (<gv / >gv)
+(defun my/visual-outdent ()
+  (interactive) (call-interactively #'evil-shift-left) (evil-visual-restore))
+(defun my/visual-indent ()
+  (interactive) (call-interactively #'evil-shift-right) (evil-visual-restore))
+
+;; Visual J / K: move selected lines and re-indent (:m '>+1 / '<-2 then gv=gv)
+(defun my/move-lines (n)
+  "Move the selected lines by N lines, re-indent, and keep the selection."
+  (let* ((beg (save-excursion (goto-char (region-beginning)) (line-beginning-position)))
+		 (end (save-excursion (goto-char (region-end))
+							  (if (and (bolp) (> (point) (region-beginning)))
+								  (point)
+								(line-beginning-position 2)))))
+	(unless (or (and (> n 0) (>= end (point-max)))
+				(and (< n 0) (<= beg (point-min))))
+	  (let ((text (buffer-substring beg end)))
+		(delete-region beg end)
+		(goto-char beg)
+		(forward-line n)
+		(unless (bolp) (insert "\n"))
+		(unless (string-suffix-p "\n" text) (setq text (concat text "\n")))
+		(let ((start (point)))
+		  (insert text)
+		  (indent-region start (point))
+		  (evil-visual-select start (1- (point)) 'line))))))
+(defun my/move-lines-down () (interactive) (my/move-lines 1))
+(defun my/move-lines-up () (interactive) (my/move-lines -1))
+
+(evil-define-key 'visual 'global
+  (kbd "<") #'my/visual-outdent
+  (kbd ">") #'my/visual-indent
+  (kbd "J") #'my/move-lines-down
+  (kbd "K") #'my/move-lines-up)
+ #+end_src
+* Fuzzy finding
+** Vertico
+#+begin_src emacs-lisp
+(use-package vertico
+  :init (vertico-mode)
+  :custom (vertico-cycle t))
+#+end_src
+** Orderless
+#+begin_src emacs-lisp
+(use-package orderless
+  :custom
+  (completion-styles '(orderless basic))
+  (orderless-matching-styles '(orderless-literal orderless-regexp orderless-flex))
+  (completion-category-defaults nil)
+  (completion-category-overrides '((file (styles basic partial-completion)))))
+#+end_src
+** Consult
+#+begin_src emacs-lisp
+(use-package consult
+  :bind (
+		 ("C-c f" . consult-fd)
+		 ("C-c p" . consult-project-find-file-or-fd)
+		 ("C-c s" . consult-ripgrep)
+		 ("C-c g" . consult-git-grep)
+		 ("C-s" . consult-line)
+		 ("C-x b" . consult-buffer)
+		 ("C-c r" . consult-recent-file)
+		 ("M-g i" . consult-imenu)
+		 ("M-g g" . consult-goto-line)
+		 ("M-y" . consult-yank-pop))
+  :config
+  (setq consult-narrow-key "<")
+  (consult-customize consult-ripgrep consult-git-grep consult-fd
+					 :preview-key '(:debounce 0.3 any)))
+(defun consult-project-find-file-or-fd ()
+  (interactive)
+  (if (project-current)
+	  (project-find-file)
+	(consult-fd default-directory)))
+#+end_src
+** Marginalia
+#+begin_src emacs-lisp
+(use-package marginalia
+  :init (marginalia-mode))
+#+end_src
+** Embark
+#+begin_src emacs-lisp
+(use-package embark
+  :bind (("C-." . embark-act)))
+(use-package embark-consult
+  :after (embark consult)
+  :hook (embark-collect-mode . consult-preview-at-point-mode))
+#+end_src
+** Minibuffer behaviour
+#+begin_src emacs-lisp
+(savehist-mode)
+(recentf-mode)
+(setq
+ completion-ignore-case t
+ history-length 1000
+ completion-auto-help 'always)
+(setq savehist-additional-variables
+	  '(kill-ring
+		search-ring
+		regexp-search-ring))
+(savehist-mode 1)
+#+end_src
+* Completion
+#+begin_src emacs-lisp
+  (use-package corfu
+    :init (global-corfu-mode)
+    :custom
+    (corfu-auto t)
+    (corfu-auto-delay 0)
+    (corfu-auto-prefix 2)
+    (corfu-cycle t)
+    (corfu-preselect 'prompt)
+    (corfu-popupinfo-delay '(0.0 . 0.0))
+    :bind (:map corfu-map
+  	      ("C-y" . corfu-insert)
+  	      ("C-n" . corfu-next)
+  	      ("C-p" . corfu-previous))
+    :config
+    (corfu-popupinfo-mode 1))
+  (use-package cape
+    :init
+    (add-hook 'completion-at-point-functions #'cape-file)
+    (add-hook 'completion-at-point-functions #'cape-dabbrev))
+  (setq tab-always-indent 'complete)
+#+end_src
+* LSP
+#+begin_src emacs-lisp
+  (use-package eglot
+    :ensure nil
+    :hook ((python-mode python-ts-mode csharp-ts-mode csharp-mode) . eglot-ensure)
+    :bind (:map eglot-mode-map
+  			  ("C-c l r" . eglot-rename)
+  			  ("C-c l a" . eglot-code-actions)
+  			  ("C-c l f" . eglot-format)
+  			  ("C-c l d" . eglot-doc-buffer)
+  			  ("C-c l o" . eglot-code-action-organize-imports)
+  			  ("M-?" . xref-find-references))
+    :custom
+    (eglot-autoshutdown t)
+    (eglot-send-changes-idle-time 0.3)
+    :config
+    (setq eglot-events-buffer-config '(:size 0))
+    (add-to-list 'eglot-server-programs '(python-mode . ("pyright-langserver" "--stdio"))))
+  (use-package eldoc-box
+    :after eglot
+    :custom
+    (eldoc-box-max-pixel-width 700)
+    (eldoc-box-max-pixel-height 400)
+    (eldoc-box-only-multi-line nil)
+    (eldoc-box-cleanup-interval 0.5))
+  (use-package flymake
+    :ensure nil
+    :bind (:map flymake-mode-map
+  			  ("M-n" . flymake-goto-next-error)
+  			  ("M-p" . flymake-goto-prev-error)))
+  (setq major-mode-remap-alist
+  	  '((python-mode . python-ts-mode)
+  		(csharp-mode . csharp-ts-mode)))
+#+end_src
+* Optionals
+#+begin_src emacs-lisp
+(use-package which-key
+  :init (which-key-mode))
+(use-package doom-themes
+  :config (load-theme 'doom-dark+))
+#+end_src
+* Fonts
+#+begin_src emacs-lisp
+  (set-face-attribute 'default nil
+  :font "JetBrainsMono Nerd Font"
+  :height 110
+  :weight 'normal)
+#+end_src

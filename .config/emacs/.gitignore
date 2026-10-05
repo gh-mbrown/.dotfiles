@@ -1,0 +1,9 @@
+auto-save-list/
+config.el
+custom.el
+early-init.el
+eln-cache/
+elpa/
+history
+places.eld
+recentf.eld
