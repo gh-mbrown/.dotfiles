@@ -72,12 +72,16 @@
     :config
     (evil-mode 1)
     (evil-set-initial-state 'log-edit-mode 'insert)
-    (modify-syntax-entry ?_ "w" (standard-syntax-table))
-    ;; TextYankPost -> vim.hl.on_yank()
-    (require 'pulse)
-    (define-advice evil-yank (:after (beg end &rest _) my/highlight-yank)
-      (when (and (integerp beg) (integerp end) (< beg end))
-        (pulse-momentary-highlight-region beg end 'highlight))))
+    (modify-syntax-entry ?_ "w" (standard-syntax-table)))
+
+  ;; Add highlights to yank
+  (require 'pulse)
+  (defun my/evil-yank-pulse (orig-fun beg end &rest args)
+    (let ((results (apply orig-fun beg end args)))
+      (pulse-momentary-highlight-region beg end)
+      results))
+  (advice-add 'evil-yank :around #'my/evil-yank-pulse)
+
   (use-package evil-collection
     :after evil
     :config
@@ -111,7 +115,7 @@
 
       "b" '(:ignore t :which-key "buffer")
       "bb" '(consult-buffer :which-key "switch")
-      "bk" '(kill-current-buffer :which-key "kill")
+      "bd" '(kill-current-buffer :which-key "kill")
       "bn" '(next-buffer :which-key "next")
       "bp" '(previous-buffer :which-key "prev")
 
@@ -271,7 +275,9 @@
     :bind (:map corfu-map
   	      ("C-y" . corfu-insert)
   	      ("C-n" . corfu-next)
-  	      ("C-p" . corfu-previous))
+  	      ("C-p" . corfu-previous)
+  	      ("RET" . nil)
+  	      ("<return>" . nil))
     :config
     (corfu-popupinfo-mode 1))
   (use-package cape
@@ -282,9 +288,11 @@
 #+end_src
 * LSP
 #+begin_src emacs-lisp
+  (use-package elisp-ls
+    :ensure t)
   (use-package eglot
     :ensure nil
-    :hook ((python-mode python-ts-mode csharp-ts-mode csharp-mode) . eglot-ensure)
+    :hook ((python-mode python-ts-mode csharp-ts-mode csharp-mode emacs-lisp-mode emacs-lisp-ts-mode) . eglot-ensure)
     :bind (:map eglot-mode-map
   			  ("C-c l r" . eglot-rename)
   			  ("C-c l a" . eglot-code-actions)
@@ -297,7 +305,9 @@
     (eglot-send-changes-idle-time 0.3)
     :config
     (setq eglot-events-buffer-config '(:size 0))
-    (add-to-list 'eglot-server-programs '(python-mode . ("pyright-langserver" "--stdio"))))
+    (add-to-list 'eglot-server-programs
+  	       '(python-mode . ("pyright-langserver" "--stdio"))
+  	       '(emacs-lisp-mode  . ("emacs-lisp-language-server" "--stdio"))))
   (use-package eldoc-box
     :after eglot
     :custom
@@ -318,13 +328,16 @@
 #+begin_src emacs-lisp
   (use-package which-key
     :init (which-key-mode))
-  (use-package doom-themes
-    :config (load-theme 'doom-dark+))
+  (use-package base16-theme
+    :ensure t
+    :config
+  (load-theme 'base16-everforest-dark-hard))
 #+end_src
 * Fonts
 #+begin_src emacs-lisp
   (set-face-attribute 'default nil
-  :font "JetBrainsMono Nerd Font"
-  :height 110
+  :font "JetBrains Mono"
+  :height 120
   :weight 'bold)
 #+end_src
+

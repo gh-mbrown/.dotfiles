@@ -1,4 +1,4 @@
-theme = Dark+
+theme = Everforest Dark Hard
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
@@ -7,5 +7,5 @@ shell-integration = fish
 shell-integration-features = no-cursor
 cursor-style = block
 scrollbar = never
-font-family = JetBrainsMono Nerd Font
+font-family = JetBrains Mono
 confirm-close-surface = false

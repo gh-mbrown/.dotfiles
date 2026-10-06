@@ -22,6 +22,5 @@ end, {})
 
 vim.api.nvim_create_user_command("UndoToggle", function()
 	vim.cmd.UndoLoad()
-	vim.cmd.FilesClose()
 	vim.cmd.UndotreeToggle()
 end, {})

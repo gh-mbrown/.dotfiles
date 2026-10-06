@@ -18,6 +18,6 @@ local function lazy_nav(lhs)
 	end
 end
 
-for _, lhs in ipairs({ "<C-h>", "<C-j>", "<C-k>", "<C-l>" }) do
+for _, lhs in ipairs({ "<C-h>", "<C-j>", "<C-k>", "<C-l>", "<C-\\>" }) do
 	vim.keymap.set({ "n", "t" }, lhs, lazy_nav(lhs))
 end

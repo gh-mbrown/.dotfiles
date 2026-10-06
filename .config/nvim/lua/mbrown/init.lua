@@ -33,8 +33,6 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.pumborder = "rounded"
 vim.o.pumheight = 10
-vim.g.loaded_netrwPlugin = 1
-vim.g.loaded_netrw = 1
 vim.g.loaded_2html_plugin = 1
 vim.g.did_install_default_menus = 1
 vim.g.loaded_gzip = 1
@@ -77,8 +75,6 @@ vim.keymap.set("v", "p", "P", { desc = "Paste" })
 vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear Search" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
-vim.keymap.set("n", "<leader>fp", "<cmd>FilesOpenPWD<CR>", { desc = "Open File Explorer PWD" })
-vim.keymap.set("n", "<leader>fo", "<cmd>FilesOpenCurrent<CR>", { desc = "Open File Explorer Current File" })
 vim.keymap.set({ "n", "x" }, ":", "<cmd>CmdlineOpen<CR>", { desc = "Open Cmdline" })
 vim.keymap.set("n", "<leader>bd", "<cmd>BufremoveDelete<CR>", { desc = "Delete Buffer" })
 vim.keymap.set("n", "<leader>bp", "<cmd>BufremoveHide<CR>", { desc = "Hide Buffer" })
@@ -110,10 +106,6 @@ vim.keymap.set("n", "<leader>em", "<cmd>HopMidWord<CR>", { desc = "Hop Middle Wo
 vim.keymap.set("n", "<leader>xu", "<cmd>UpdatePlugins<CR>", { desc = "Update Plugins" })
 vim.keymap.set("n", "<leader>xc", "<cmd>CleanPlugins<CR>", { desc = "CleanPlugins" })
 vim.keymap.set("n", "<leader>xl", "<cmd>ListPlugins<CR>", { desc = "ListPlugins" })
-vim.keymap.set({ "n", "t" }, "<C-\\>", "<cmd>TermToggle<CR>", { desc = "Toggle Terminal" })
-vim.keymap.set("n", "<leader>yn", "<cmd>TermCreate<CR>", { desc = "New Terminal" })
-vim.keymap.set("n", "<leader>ys", "<cmd>TermChoose<CR>", { desc = "Select Terminal" })
-vim.keymap.set("n", "<leader>yr", "<cmd>TermRename<CR>", { desc = "Rename Terminal" })
 vim.keymap.set("n", "<leader>uu", "<cmd>UndoToggle<CR>", { desc = "Undotree Toggle" })
 
 -- Autocmds
@@ -216,20 +208,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
 				prefix = "",
 			},
 		})
-	end,
-})
-
-vim.api.nvim_create_autocmd("BufLeave", {
-	callback = function()
-		local buf = vim.api.nvim_get_current_buf()
-		local name = vim.api.nvim_buf_get_name(buf)
-
-		if vim.fn.isdirectory(name) == 1 then
-			vim.schedule(function()
-				if vim.api.nvim_buf_is_valid(buf) then
-					vim.cmd.BufremoveDelete(buf, true)
-				end
-			end)
-		end
 	end,
 })

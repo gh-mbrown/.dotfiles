@@ -7,3 +7,6 @@ elpa/
 history
 places.eld
 recentf.eld
+places
+recentf
+transient/
