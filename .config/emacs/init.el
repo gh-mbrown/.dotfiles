@@ -1,4 +1,5 @@
-;;; -*- lexical-binding: t; -*-
+;;;; init.el --- Bootstrap: tangle and load config.org -*- lexical-binding: t; -*-
+
 (let ((org-file (expand-file-name "config.org" user-emacs-directory)))
   (require 'org)
   (org-babel-load-file org-file))
