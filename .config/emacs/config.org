@@ -203,6 +203,18 @@
 * Fuzzy finding
 ** Vertico
 #+begin_src emacs-lisp
+  (defun my/vertico-backspace ()
+    "Delete a whole path component in file prompts, one character elsewhere."
+    (interactive)
+    (if minibuffer-completing-file-name
+        (call-interactively #'vertico-directory-delete-word)
+      (call-interactively #'delete-backward-char)))
+  (defun my/vertico-meta-backspace ()
+    "Delete a path component in file prompts, a word elsewhere."
+    (interactive)
+    (if minibuffer-compelting-file-name
+        (call-interactively #'vertico-directory-delete-word)
+      (call-interactively #'backward-kill-word)))
   (use-package vertico
     :init (vertico-mode)
     :custom (vertico-cycle t))
@@ -210,10 +222,10 @@
     :ensure nil
     :after vertico
     :bind (:map vertico-map
-  	      ("DEL" . vertico-directory-delete-word)
-  	      ("M-DEL" . vertico-directory-delete-word)
-  	      ("RET" . vertico-directory-enter)
-  	      ("C-<backspace>" . vertico-directory-delete-char))
+                ("DEL" . my/vertico-backspace)
+                ("M-DEL" . my/vertico-meta-backspace)
+                ("RET" . vertico-directory-enter)
+                ("C-<backspace>" . vertico-directory-delete-char))
     :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
 #+end_src
 ** Orderless
@@ -340,17 +352,16 @@
     :bind (:map flymake-mode-map
                 ("M-n" . flymake-goto-next-error)
                 ("M-p" . flymake-goto-prev-error)))
-  (setq major-mode-remap-alist
-        '((csharp-mode . csharp-ts-mode)))
 #+end_src
-* Org
+* Treesitter
 #+begin_src emacs-lisp
-(with-eval-after-load 'org
-  (setq org-edit-src-content-indentation 0)
-  (setq org-src-preserve-indentation t)
-  (setq org-src-tab-acts-natively t))
-(add-hook 'org-mode-hook
-  	  (lambda () (electric-indent-local-mode -1)))
+  (use-package treesit-auto
+    :custom
+    (treesit-auto-install t)
+    :config
+    (treesit-auto-add-to-auto-mode-alist 'all)
+    (global-treesit-auto-mode))
+  (setq treesit-font-lock-level 4)
 #+end_src
 * Optionals
 #+begin_src emacs-lisp
