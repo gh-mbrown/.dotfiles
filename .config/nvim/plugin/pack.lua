@@ -23,5 +23,5 @@ vim.api.nvim_create_user_command("ListPlugins", function()
 		end
 	end
 	table.sort(plugins)
-	List_to_buffer(plugins)
+    require("utils").buffers.list_to_buffer(plugins)
 end, {})

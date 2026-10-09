@@ -39,10 +39,6 @@ if command -q starship
     starship init fish | source
 end
 
-if command -q mise
-    mise activate fish | source
-end
-
 if command -q go
     fish_add_path "$HOME/go/bin"
 end
