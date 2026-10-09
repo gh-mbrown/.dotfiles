@@ -5,6 +5,23 @@ vim.pack.add({
 	load = function() end,
 })
 
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "gitcommit",
+	callback = function()
+		vim.cmd.startinsert()
+		local buf = vim.api.nvim_get_current_buf()
+		vim.keymap.set("i", "<C-c><C-c>", "<cmd>wq<CR>", { desc = "Saves And Exits Gitcommit", buf = buf })
+	end,
+})
+
+vim.api.nvim_create_autocmd("BufLeave", {
+	pattern = "gitcommit",
+	callback = function()
+		local buf = vim.api.nvim_get_current_buf()
+		vim.keymap.del("i", "<C-c><C-c>", { buf = buf })
+	end,
+})
+
 local loaded = false
 vim.api.nvim_create_user_command("FugitiveLoad", function()
 	if loaded then

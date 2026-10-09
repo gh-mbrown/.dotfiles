@@ -61,11 +61,6 @@ vim.api.nvim_create_user_command("PickFiles", function()
 	})
 end, {})
 
-vim.api.nvim_create_user_command("PickGitFiles", function()
-	vim.cmd.PickLoad()
-	require("mini.extra").pickers.git_files({})
-end, {})
-
 vim.api.nvim_create_user_command("PickLiveGrep", function()
 	vim.cmd.PickLoad()
 	require("mini.pick").builtin.grep_live({ tool = "rg" })

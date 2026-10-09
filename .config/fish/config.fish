@@ -1,17 +1,16 @@
 function fish_greeting 
 end
+
 if test -f $HOME/.config/fish/vars.fish
     source $HOME/.config/fish/vars.fish
 end
-if test -d ~/.local/bin
-    if not contains -- ~/.local/bin $PATH
-        set -p PATH ~/.local/bin
-    end
+
+if test -f "$XDG_CONFIG_HOME/fish/aliases.fish"
+    source "$XDG_CONFIG_HOME/fish/aliases.fish"
 end
-if test -d ~/Applications/depot_tools
-    if not contains -- ~/Applications/depot_tools $PATH
-        set -p PATH ~/Applications/depot_tools
-    end
+
+if test -f "$XDG_CONFIG_HOME/fish/functions.fish"
+    source "$XDG_CONFIG_HOME/fish/functions.fish"
 end
 
 if [ "$fish_key_bindings" = fish_vi_key_bindings ];
@@ -40,12 +39,8 @@ if command -q starship
     starship init fish | source
 end
 
-if test -f "$XDG_CONFIG_HOME/fish/aliases.fish"
-    source "$XDG_CONFIG_HOME/fish/aliases.fish"
-end
-
-if test -f "$XDG_CONFIG_HOME/fish/functions.fish"
-    source "$XDG_CONFIG_HOME/fish/functions.fish"
+if command -q mise
+    mise activate fish | source
 end
 
 if command -q go
@@ -54,4 +49,8 @@ end
 
 if command -q dotnet
     fish_add_path "$HOME/.dotnet/tools"
+end
+
+if test -d ~/.local/bin
+    fish_add_path "$HOME/.local/bin"
 end

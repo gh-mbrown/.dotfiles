@@ -9,10 +9,10 @@ vim.o.expandtab = true
 vim.o.autoindent = true
 vim.o.cindent = true
 vim.opt.cinoptions = {
-	"g0",
-	"N-s",
-	"t0",
-	"(0",
+    "g0",
+    "N-s",
+    "t0",
+    "(0",
 }
 vim.o.number = true
 vim.o.relativenumber = true
@@ -33,6 +33,8 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.pumborder = "rounded"
 vim.o.pumheight = 10
+vim.g.netrw_banner = 0
+vim.g.netrw_liststyle = 1
 vim.g.loaded_2html_plugin = 1
 vim.g.did_install_default_menus = 1
 vim.g.loaded_gzip = 1
@@ -53,8 +55,8 @@ vim.g.loaded_zip = 1
 vim.g.loaded_zipPlugin = 1
 
 vim.api.nvim_create_user_command("Restart", function()
-	vim.env.MY_NVIM_RESTART = 1
-	vim.cmd.restart()
+    vim.env.MY_NVIM_RESTART = 1
+    vim.cmd.restart()
 end, {})
 
 -- Keymaps
@@ -75,13 +77,12 @@ vim.keymap.set("v", "p", "P", { desc = "Paste" })
 vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear Search" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
-vim.keymap.set("n", "<leader>fo", "<cmd>Ex<CR>", {desc = "Open Netrw"})
+vim.keymap.set("n", "<leader>ff", "<cmd>Ex<CR>", { desc = "Open Netrw" })
 vim.keymap.set({ "n", "x" }, ":", "<cmd>CmdlineOpen<CR>", { desc = "Open Cmdline" })
 vim.keymap.set("n", "<leader>bd", "<cmd>BufremoveDelete<CR>", { desc = "Delete Buffer" })
 vim.keymap.set("n", "<leader>bp", "<cmd>BufremoveHide<CR>", { desc = "Hide Buffer" })
 vim.keymap.set("t", "<C-x>", "<cmd>BufremoveDelete<CR>", { desc = "Delete Buffer" })
-vim.keymap.set("n", "<leader>ff", "<cmd>PickFiles<CR>", { desc = "Pick Files" })
-vim.keymap.set("n", "<leader>pf", "<cmd>PickGitFiles<CR>", { desc = "Pick Git Files" })
+vim.keymap.set("n", "<leader>pf", "<cmd>PickFiles<CR>", { desc = "Pick Git Files" })
 vim.keymap.set("n", "<leader>/", "<cmd>PickLiveGrep<CR>", { desc = "Pick Live Grep" })
 vim.keymap.set("n", "<leader>ph", "<cmd>PickHelp<CR>", { desc = "Pick Help" })
 vim.keymap.set("n", "<leader>pb", "<cmd>PickBuffers<CR>", { desc = "Pick Buffers" })
@@ -111,103 +112,91 @@ vim.keymap.set("n", "<leader>uu", "<cmd>UndoToggle<CR>", { desc = "Undotree Togg
 
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
-	callback = function()
-		vim.hl.on_yank()
-	end,
+    callback = function()
+        vim.hl.on_yank()
+    end,
 })
+
+local function set_rel_numbers()
+    vim.wo.number = true
+    vim.wo.relativenumber = true
+end
 
 vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter" }, {
-	pattern = "term://*",
-	callback = function()
-		vim.wo.number = true
-		vim.wo.relativenumber = true
-	end,
+    pattern = "term://*",
+    callback = function()
+        set_rel_numbers()
+    end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = "help",
-	callback = function()
-		vim.wo.number = true
-		vim.wo.relativenumber = true
-	end,
-})
-
-vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
-	pattern = ".fish_profile",
-	command = "setfiletype fish",
+    pattern = "help",
+    callback = function()
+        set_rel_numbers()
+    end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = "gitcommit",
-	callback = function()
-		vim.cmd.startinsert()
-		local buf = vim.api.nvim_get_current_buf()
-		vim.keymap.set("i", "<C-c><C-c>", "<cmd>wq<CR>", { desc = "Saves And Exits Gitcommit", buf = buf })
-	end,
-})
-
-vim.api.nvim_create_autocmd("BufLeave", {
-	pattern = "gitcommit",
-	callback = function()
-		local buf = vim.api.nvim_get_current_buf()
-		vim.keymap.del("i", "<C-c><C-c>", { buf = buf })
-	end,
+    pattern = "netrw",
+    callback = function()
+        set_rel_numbers()
+    end,
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
-	callback = function(args)
-		vim.keymap.set(
-			{ "n", "x" },
-			"<leader>ca",
-			vim.lsp.buf.code_action,
-			{ buffer = args.buf, desc = "Code Actions" }
-		)
-		vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { buffer = args.buf, desc = "Code Rename" })
-		vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { buffer = args.buf, desc = "Code Format" })
-		vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = args.buf, desc = "LSP Hover" })
-		vim.keymap.set("n", "J", vim.diagnostic.open_float, { desc = "Hover Diagnostic Info", buffer = args.buf })
-		vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "Display All References", buffer = args.buf })
-		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Goto Definiton", buffer = args.buf })
-		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Goto Implementations", buffer = args.buf })
-		vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { desc = "Goto Type Definition", buffer = args.buf })
-		vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
+    callback = function(args)
+        vim.keymap.set(
+            { "n", "x" },
+            "<leader>ca",
+            vim.lsp.buf.code_action,
+            { buffer = args.buf, desc = "Code Actions" }
+        )
+        vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { buffer = args.buf, desc = "Code Rename" })
+        vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { buffer = args.buf, desc = "Code Format" })
+        vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = args.buf, desc = "LSP Hover" })
+        vim.keymap.set("n", "J", vim.diagnostic.open_float, { desc = "Hover Diagnostic Info", buffer = args.buf })
+        vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "Display All References", buffer = args.buf })
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Goto Definiton", buffer = args.buf })
+        vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Goto Implementations", buffer = args.buf })
+        vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { desc = "Goto Type Definition", buffer = args.buf })
+        vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
 
-		local success, comp = pcall(require, "mini.completion")
-		if success then
-			local cap = comp.get_lsp_capabilities()
-			vim.lsp.config(vim.lsp.get_client_by_id(args.data.client_id).name, { capabilities = cap })
-		end
-	end,
+        local success, comp = pcall(require, "mini.completion")
+        if success then
+            local cap = comp.get_lsp_capabilities()
+            vim.lsp.config(vim.lsp.get_client_by_id(args.data.client_id).name, { capabilities = cap })
+        end
+    end,
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
-	once = true,
-	callback = function()
-		vim.diagnostic.config({
-			virtual_text = {
-				spacing = 4,
-				source = "if_many",
-				prefix = "●",
-			},
-			signs = {
-				text = {
-					[vim.diagnostic.severity.ERROR] = "✘",
-					[vim.diagnostic.severity.WARN] = "▲",
-					[vim.diagnostic.severity.INFO] = "⚠",
-					[vim.diagnostic.severity.HINT] = "⚡",
-				},
-			},
-			underline = true,
-			update_in_insert = false,
-			severity_sort = true,
-			float = {
-				focusable = false,
-				style = "minimal",
-				border = "rounded",
-				source = "always",
-				header = "",
-				prefix = "",
-			},
-		})
-	end,
+    once = true,
+    callback = function()
+        vim.diagnostic.config({
+            virtual_text = {
+                spacing = 4,
+                source = "if_many",
+                prefix = "●",
+            },
+            signs = {
+                text = {
+                    [vim.diagnostic.severity.ERROR] = "✘",
+                    [vim.diagnostic.severity.WARN] = "▲",
+                    [vim.diagnostic.severity.INFO] = "⚠",
+                    [vim.diagnostic.severity.HINT] = "⚡",
+                },
+            },
+            underline = true,
+            update_in_insert = false,
+            severity_sort = true,
+            float = {
+                focusable = false,
+                style = "minimal",
+                border = "rounded",
+                source = "always",
+                header = "",
+                prefix = "",
+            },
+        })
+    end,
 })
