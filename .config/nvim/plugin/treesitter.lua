@@ -13,7 +13,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 vim.pack.add({
     { src = _G.git_root .. "nvim-treesitter/nvim-treesitter" },
-    { src = _G.git_root .. "nvim-treesitter/nvim-treesitter-textobjects" },
 }, {
     confirm = false,
     load = function() end,

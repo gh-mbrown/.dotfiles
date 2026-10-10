@@ -23,6 +23,7 @@ local servers = {
 	json = { "jsonls" },
 	jsonc = { "jsonls" },
 	rust = { "rust_analyzer" },
+    fsharp = { "fsautocomplete" }
 }
 
 local exc_ft = {
