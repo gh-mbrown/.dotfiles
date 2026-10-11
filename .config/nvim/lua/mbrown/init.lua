@@ -33,8 +33,11 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.pumborder = "rounded"
 vim.o.pumheight = 10
+vim.o.splitright = true
+vim.o.splitbelow = true
 vim.g.netrw_banner = 0
 vim.g.netrw_liststyle = 1
+vim.g.netrw_fastbrowse = 0
 vim.g.loaded_2html_plugin = 1
 vim.g.did_install_default_menus = 1
 vim.g.loaded_gzip = 1
@@ -77,11 +80,12 @@ vim.keymap.set("v", "p", "P", { desc = "Paste" })
 vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear Search" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
-vim.keymap.set("n", "<leader>ff", "<cmd>Ex<CR>", { desc = "Open Netrw" })
+vim.keymap.set("n", "<leader>fo", "<cmd>Ex<CR>", { desc = "Open Netrw" })
+vim.keymap.set("n", "<leader>fd", "<cmd>DeleteBufferToNetrw<CR>", { desc = "Delete Buffer To Netrw" })
 vim.keymap.set({ "n", "x" }, ":", "<cmd>CmdlineOpen<CR>", { desc = "Open Cmdline" })
-vim.keymap.set("n", "<leader>bd", "<cmd>BufremoveDelete<CR>", { desc = "Delete Buffer" })
-vim.keymap.set("n", "<leader>bp", "<cmd>BufremoveHide<CR>", { desc = "Hide Buffer" })
-vim.keymap.set("t", "<C-x>", "<cmd>BufremoveDelete<CR>", { desc = "Delete Buffer" })
+vim.keymap.set("n", "<leader>bd", "<cmd>BufferDelete<CR>", { desc = "Delete Buffer" })
+vim.keymap.set("n", "<leader>bp", "<cmd>BufferPrevious<CR>", { desc = "Previous Buffer" })
+vim.keymap.set("t", "<C-x>", "<cmd>BufferDelete<CR>", { desc = "Delete Buffer" })
 vim.keymap.set("n", "<leader>pf", "<cmd>PickFiles<CR>", { desc = "Pick Git Files" })
 vim.keymap.set("n", "<leader>/", "<cmd>PickLiveGrep<CR>", { desc = "Pick Live Grep" })
 vim.keymap.set("n", "<leader>ph", "<cmd>PickHelp<CR>", { desc = "Pick Help" })
@@ -142,8 +146,9 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = "netrw",
-    callback = function()
+    callback = function(args)
         set_rel_numbers()
+        vim.bo[args.buf].bufhidden = "wipe"
     end,
 })
 

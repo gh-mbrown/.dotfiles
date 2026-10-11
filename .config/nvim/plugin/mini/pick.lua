@@ -49,11 +49,16 @@ vim.api.nvim_create_user_command("PickLoad", function()
 	require("mini.extra").setup()
 end, {})
 
+vim.ui.select = function (items, opts, on_choice)
+    vim.cmd.PickLoad()
+    require("mini.pick").ui_select(items, opts, on_choice, {})
+end
+
 vim.api.nvim_create_user_command("PickFiles", function()
 	vim.cmd.PickLoad()
 	local pick = require("mini.pick")
 	pick.builtin.cli({
-		command = { "fd", "-tf", "-H", "-E", "**/.git" },
+		command = { "fd", "-tf", "-H", "-E", "**/.git", "-E", "**/target" },
 	}, {
 		source = {
 			name = "Files",
@@ -73,8 +78,7 @@ end, {})
 
 vim.api.nvim_create_user_command("PickBuffers", function()
 	vim.cmd.PickLoad()
-	local pick = require("mini.pick")
-	pick.builtin.buffers({ include_current = false })
+	require("mini.pick").builtin.buffers({ include_current = false })
 end, {})
 
 vim.api.nvim_create_user_command("PickDiagnostics", function()
