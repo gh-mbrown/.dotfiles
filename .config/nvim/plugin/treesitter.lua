@@ -34,25 +34,30 @@ local function new_treesitter()
     pcall(vim.treesitter.start)
 end
 
+local loaded = false
+local function load_treesitter()
+    if loaded then return end
+    loaded = true
+
+    vim.cmd.packadd("nvim-treesitter")
+
+    vim.api.nvim_create_autocmd("FileType", {
+        pattern = "*",
+        callback = function()
+            new_treesitter()
+        end,
+    })
+end
+
 vim.api.nvim_create_user_command("TreesitterList", function()
+    load_treesitter()
     require("utils").buffers.list_to_buffer(require("nvim-treesitter").get_installed())
 end, {})
 
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
     once = true,
     callback = function()
-        vim.cmd.packadd("nvim-treesitter")
-        vim.api.nvim_create_autocmd("FileType", {
-            pattern = "*",
-            callback = function()
-                new_treesitter()
-            end,
-        })
-
-        vim.keymap.set("n", "<leader>tt", "<cmd>TreesitterList<CR>", { desc = "List Installed Treesitter" })
-        vim.keymap.set("n", "<leader>tu", "<cmd>TSUpdate<CR>", { desc = "Update Treesitter" })
-        vim.keymap.set("n", "<leader>ti", "<cmd>InspectTree<CR>", { desc = "Inspect Treesitter Tree" })
-        vim.keymap.set("n", "<leader>te", "<cmd>EditQuery<CR>", { desc = "Edit Treesitter Query" })
+        load_treesitter()
         new_treesitter()
     end,
 })

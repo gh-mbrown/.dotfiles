@@ -27,7 +27,6 @@ local servers = {
 }
 
 local exc_ft = {
-	["oil"] = true,
 	["help"] = true,
 	["qf"] = true,
 	["mininotify"] = true,

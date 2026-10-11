@@ -109,6 +109,10 @@ vim.keymap.set("n", "<leader>xu", "<cmd>UpdatePlugins<CR>", { desc = "Update Plu
 vim.keymap.set("n", "<leader>xc", "<cmd>CleanPlugins<CR>", { desc = "CleanPlugins" })
 vim.keymap.set("n", "<leader>xl", "<cmd>ListPlugins<CR>", { desc = "ListPlugins" })
 vim.keymap.set("n", "<leader>uu", "<cmd>UndoToggle<CR>", { desc = "Undotree Toggle" })
+vim.keymap.set("n", "<leader>tl", "<cmd>TreesitterList<CR>", { desc = "List Installed Treesitter" })
+vim.keymap.set("n", "<leader>tu", "<cmd>TSUpdate<CR>", { desc = "Update Treesitter" })
+vim.keymap.set("n", "<leader>tt", "<cmd>InspectTree<CR>", { desc = "Inspect Treesitter Tree" })
+vim.keymap.set("n", "<leader>te", "<cmd>EditQuery<CR>", { desc = "Edit Treesitter Query" })
 
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
