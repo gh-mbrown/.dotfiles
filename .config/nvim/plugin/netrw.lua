@@ -1,5 +1,0 @@
-vim.api.nvim_create_user_command("DeleteBufferToNetrw", function ()
-    local current = vim.api.nvim_get_current_buf()
-    vim.cmd.Ex()
-    vim.api.nvim_buf_delete(current, {})
-end, {})

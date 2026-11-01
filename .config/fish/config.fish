@@ -1,6 +1,3 @@
-function fish_greeting 
-end
-
 if test -f $HOME/.config/fish/vars.fish
     source $HOME/.config/fish/vars.fish
 end
@@ -33,10 +30,6 @@ if command -q fzf
         fzf --fish >> "$HOME/.fzf.fish"
     end
     source "$HOME/.fzf.fish"
-end
-
-if command -q starship
-    starship init fish | source
 end
 
 if command -q go

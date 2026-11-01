@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "catppuccin": {
+      "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
+      "src": "https://github.com/catppuccin/nvim"
+    },
     "friendly-snippets": {
       "rev": "b4d01b0fdf3c9a549961c2f9ffe8dc09be166219",
       "src": "https://github.com/rafamadriz/friendly-snippets"
@@ -8,9 +12,9 @@
       "rev": "6e83486f351066e38c3ae9daad2a4f01dfb262ad",
       "src": "https://github.com/smoka7/hop.nvim"
     },
-    "iceberg.vim": {
-      "rev": "23835d5ed696436f716cbfdb56a93a7850fe3b18",
-      "src": "https://github.com/cocopon/iceberg.vim"
+    "mini.bufremove": {
+      "rev": "6e9c563cb71a8e4d57c4fb4089eb90a3bf3e8851",
+      "src": "https://github.com/nvim-mini/mini.bufremove"
     },
     "mini.cmdline": {
       "rev": "e1c4d2043730b8c29d18b305d52c1bf2e0e215d6",
@@ -23,6 +27,14 @@
     "mini.extra": {
       "rev": "2d30f3830510c1cb1618b4e8efbb07356ecfda4d",
       "src": "https://github.com/nvim-mini/mini.extra"
+    },
+    "mini.icons": {
+      "rev": "eab3e692d796d78ea6ffc978d8a380ff26fcf4e3",
+      "src": "https://github.com/nvim-mini/mini.icons"
+    },
+    "mini.input": {
+      "rev": "7bca39b69f08ce1620cca77b2b79ea45868ea50c",
+      "src": "https://github.com/nvim-mini/mini.input"
     },
     "mini.notify": {
       "rev": "bbb5fce69bd06dae63696833d4b0de3b226f8105",
@@ -43,6 +55,10 @@
     "nvim-treesitter": {
       "rev": "1a4f47b03dfe92d28de7d5654c67327ef008c9e6",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "oil.nvim": {
+      "rev": "d3733d933833a0e59b813ecec99341527adf0c28",
+      "src": "https://github.com/stevearc/oil.nvim"
     },
     "undotree": {
       "rev": "6fa6b57cda8459e1e4b2ca34df702f55242f4e4d",

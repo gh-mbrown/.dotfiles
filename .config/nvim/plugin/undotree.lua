@@ -24,3 +24,5 @@ vim.api.nvim_create_user_command("UndoToggle", function()
 	vim.cmd.UndoLoad()
 	vim.cmd.UndotreeToggle()
 end, {})
+
+vim.keymap.set("n", "<leader>uu", "<cmd>UndoToggle<CR>", { desc = "Undotree Toggle" })
