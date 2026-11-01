@@ -32,10 +32,10 @@ vim.o.scrolloff = 8
 vim.o.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 vim.o.updatetime = 50
-vim.o.winborder = "rounded"
+vim.o.winborder = "bold"
 vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
-vim.o.pumborder = "rounded"
+vim.o.pumborder = "bold"
 vim.o.pumheight = 10
 vim.o.splitright = true
 vim.o.splitbelow = true

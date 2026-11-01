@@ -66,6 +66,16 @@ vim.api.nvim_create_user_command("OilOpenCWD", function ()
     require("oil").open(vim.fn.getcwd())
 end, {})
 
+vim.api.nvim_create_user_command("OilOpenHor", function ()
+    vim.cmd.split()
+    vim.cmd.OilOpen()
+end, {})
+
+vim.api.nvim_create_user_command("OilOpenVer", function ()
+    vim.cmd.vsplit()
+    vim.cmd.OilOpen()
+end, {})
+
 vim.api.nvim_create_autocmd("VimEnter", {
     callback = function()
         vim.schedule(function()
@@ -82,3 +92,5 @@ vim.api.nvim_create_autocmd("VimEnter", {
 vim.keymap.set("n", "<leader>oo", "<cmd>OilOpen<CR>", { desc = "Open Oil at current file" })
 vim.keymap.set("n", "<leader>oO", "<cmd>OilOpenCWD<CR>", { desc = "Open Oil at CWD" })
 vim.keymap.set("n", "<leader>od", "<cmd>OilOpenDelete<CR>", { desc = "Open Oil and delete previous buffer" })
+vim.keymap.set("n", "<leader>os", "<cmd>OilOpenHor<CR>", { desc = "Open Oil in horizontal split" })
+vim.keymap.set("n", "<leader>oS", "<cmd>OilOpenVer<CR>", { desc = "Open Oil in vertical split" })

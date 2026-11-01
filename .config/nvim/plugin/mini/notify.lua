@@ -6,7 +6,7 @@ vim.pack.add({
 })
 
 local loaded = false
-local notify = function (_, _, _)
+local notify = function(_, _, _)
     vim.print("Not Implemented")
 end
 vim.api.nvim_create_user_command("NotifyLoad", function()
