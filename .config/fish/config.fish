@@ -10,15 +10,16 @@ if test -f "$XDG_CONFIG_HOME/fish/functions.fish"
     source "$XDG_CONFIG_HOME/fish/functions.fish"
 end
 
-if [ "$fish_key_bindings" = fish_vi_key_bindings ];
-  bind -Minsert ! __history_previous_command
-  bind -Minsert '$' __history_previous_command_arguments
+if [ "$fish_key_bindings" = fish_vi_key_bindings ]
+
+    bind -Minsert ! __history_previous_command
+    bind -Minsert '$' __history_previous_command_arguments
 else
-  bind ! __history_previous_command
-  bind '$' __history_previous_command_arguments
+    bind ! __history_previous_command
+    bind '$' __history_previous_command_arguments
 end
 
-if status is-interactive 
+if status is-interactive
     and not set -q TMUX
     and not set -q SSH_CONNECTION
     and not set -q VSCODE_INJECTION
@@ -26,8 +27,8 @@ if status is-interactive
 end
 
 if command -q fzf
-    if not test -f "$HOME/.fzf.fish" 
-        fzf --fish >> "$HOME/.fzf.fish"
+    if not test -f "$HOME/.fzf.fish"
+        fzf --fish >>"$HOME/.fzf.fish"
     end
     source "$HOME/.fzf.fish"
 end

@@ -1,19 +1,20 @@
 function __history_previous_command
-  switch (commandline -t)
-  case "!"
-    commandline -t $history[1]; commandline -f repaint
-  case "*"
-    commandline -i !
-  end
+    switch (commandline -t)
+        case "!"
+            commandline -t $history[1]
+            commandline -f repaint
+        case "*"
+            commandline -i !
+    end
 end
 function __history_previous_command_arguments
-  switch (commandline -t)
-  case "!"
-    commandline -t ""
-    commandline -f history-token-search-backward
-  case "*"
-    commandline -i '$'
-  end
+    switch (commandline -t)
+        case "!"
+            commandline -t ""
+            commandline -f history-token-search-backward
+        case "*"
+            commandline -i '$'
+    end
 end
 function history
     builtin history --show-time='%F %T '
@@ -32,8 +33,8 @@ function copy
         command cp $argv
     end
 end
-function mc 
+function mc
     mkdir -p $argv[1] && cd $argv[1]
 end
-function fish_greeting 
+function fish_greeting
 end

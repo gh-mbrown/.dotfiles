@@ -7,7 +7,7 @@ vim.pack.add({
 
 local servers = {
 	lua = { "lua_ls" },
-	ml = { "ocamllsp" },
+	ocaml = { "ocamllsp" },
 	cs = { "roslyn_ls" },
 	html = { "html" },
 	zig = { "zls" },
@@ -23,7 +23,8 @@ local servers = {
 	json = { "jsonls" },
 	jsonc = { "jsonls" },
 	rust = { "rust_analyzer" },
-    fsharp = { "fsautocomplete" }
+	fsharp = { "fsautocomplete" },
+	kdl = { "kdl_lsp" },
 }
 
 local exc_ft = {

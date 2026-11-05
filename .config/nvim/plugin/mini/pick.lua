@@ -7,8 +7,8 @@ vim.pack.add({
 })
 
 local loaded = false
-local select = function (_, _, _, _)
-    vim.print("Not Implemented")
+local select = function(_, _, _, _)
+	vim.print("Not Implemented")
 end
 vim.api.nvim_create_user_command("PickLoad", function()
 	if loaded then
@@ -44,19 +44,19 @@ vim.api.nvim_create_user_command("PickLoad", function()
 			end,
 		},
 	})
-    select = pick.ui_select
+	select = pick.ui_select
 	require("mini.extra").setup()
 end, {})
 
-vim.ui.select = function (items, opts, on_choice)
-    vim.cmd.PickLoad()
-    vim.cmd.IconsLoad()
-    select(items, opts, on_choice, {})
+vim.ui.select = function(items, opts, on_choice)
+	vim.cmd.PickLoad()
+	vim.cmd.IconsLoad()
+	select(items, opts, on_choice, {})
 end
 
 vim.api.nvim_create_user_command("PickFiles", function()
 	vim.cmd.PickLoad()
-    vim.cmd.IconsLoad()
+	vim.cmd.IconsLoad()
 	local pick = require("mini.pick")
 	pick.builtin.cli({
 		command = { "fd", "-tf", "-H", "-E", "**/.git", "-E", "**/target" },
@@ -72,7 +72,7 @@ end, {})
 
 vim.api.nvim_create_user_command("PickLiveGrep", function()
 	vim.cmd.PickLoad()
-    vim.cmd.IconsLoad()
+	vim.cmd.IconsLoad()
 	require("mini.pick").builtin.grep_live({ tool = "rg" })
 end, {})
 
@@ -83,7 +83,7 @@ end, {})
 
 vim.api.nvim_create_user_command("PickBuffers", function()
 	vim.cmd.PickLoad()
-    vim.cmd.IconsLoad()
+	vim.cmd.IconsLoad()
 	require("mini.pick").builtin.buffers({ include_current = false })
 end, {})
 
@@ -104,13 +104,13 @@ end, {})
 
 vim.api.nvim_create_user_command("PickDocumentSymbols", function()
 	vim.cmd.PickLoad()
-    vim.cmd.IconsLoad()
+	vim.cmd.IconsLoad()
 	require("mini.extra").pickers.lsp({ scope = "document_symbol" })
 end, {})
 
 vim.api.nvim_create_user_command("PickSymbolsLive", function()
 	vim.cmd.PickLoad()
-    vim.cmd.IconsLoad()
+	vim.cmd.IconsLoad()
 	require("mini.extra").pickers.lsp({ scope = "workspace_symbol_live" })
 end, {})
 
