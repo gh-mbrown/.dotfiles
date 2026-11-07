@@ -6,24 +6,16 @@ vim.pack.add({
 	load = function() end,
 })
 
-local disabled_filetyes = {
-	"oil",
-	"undotree",
-}
-
-local loaded = false
 vim.api.nvim_create_user_command("CompletionLoad", function()
-	if loaded then
-		return
-	end
-	loaded = true
-
 	vim.cmd.packadd("blink.cmp")
 	vim.cmd.packadd("friendly-snippets")
-
 	require("blink.cmp").setup({
 		enabled = function()
-			return not vim.tbl_contains(disabled_filetyes, vim.bo.filetype)
+			return not vim.tbl_contains({
+				"oil",
+				"undotree",
+				"git",
+			}, vim.bo[vim.api.nvim_get_current_buf()].filetype)
 		end,
 		keymap = {
 			preset = "default",
@@ -50,13 +42,7 @@ vim.api.nvim_create_user_command("CompletionLoad", function()
 	})
 end, {})
 
-vim.api.nvim_create_autocmd("FileType", {
-	callback = function(args)
-		local buf = args.buf
-		if vim.tbl_contains(disabled_filetyes, vim.bo[buf].filetype) then
-			vim.b[buf].completion = false
-			return
-		end
-		vim.cmd.CompletionLoad()
-	end,
+vim.api.nvim_create_autocmd("InsertEnter", {
+	once = true,
+	command = "CompletionLoad",
 })

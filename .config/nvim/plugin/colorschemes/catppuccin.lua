@@ -34,9 +34,9 @@ vim.api.nvim_create_autocmd("ColorSchemePre", {
 						style = "borderd",
 					},
 					blink_indent = true,
+					blink_pairs = true,
 					mini = {
 						enabled = true,
-						indentscope_color = "rosewater",
 					},
 				},
 			})

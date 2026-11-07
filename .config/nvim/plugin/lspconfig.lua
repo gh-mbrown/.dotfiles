@@ -36,6 +36,7 @@ local exc_ft = {
 	["undotree"] = true,
 	["diff"] = true,
 	["fugitive"] = true,
+	["oil"] = true,
 }
 
 vim.api.nvim_create_autocmd("FileType", {
