@@ -27,18 +27,6 @@ local servers = {
 	kdl = { "kdl_lsp" },
 }
 
-local exc_ft = {
-	["help"] = true,
-	["qf"] = true,
-	["mininotify"] = true,
-	["minipick"] = true,
-	["query"] = true,
-	["undotree"] = true,
-	["diff"] = true,
-	["fugitive"] = true,
-	["oil"] = true,
-}
-
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
 	once = true,
@@ -52,7 +40,7 @@ vim.api.nvim_create_autocmd("FileType", {
 	callback = function()
 		local ft = vim.bo.filetype
 
-		if exc_ft[ft] then
+		if vim.tbl_contains(_G.ignore_files, ft, {}) then
 			return
 		end
 

@@ -1,4 +1,16 @@
 _G.git_root = "https://github.com/"
+_G.ignore_files = {
+	"oil",
+	"undotree",
+	"git",
+	"help",
+	"qf",
+	"mininotify",
+	"minipick",
+	"query",
+	"diff",
+	"fugitive",
+}
 vim.loader.enable()
 vim.g.mapleader = " "
 
@@ -37,6 +49,8 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.pumborder = "bold"
 vim.o.pumheight = 10
+vim.o.completeopt = "menuone,noselect,fuzzy"
+vim.o.complete = ".,w,b,kspell"
 vim.o.splitright = true
 vim.o.splitbelow = true
 vim.o.cursorline = true
@@ -80,6 +94,11 @@ vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear Search" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
 
+vim.api.nvim_create_user_command("SetRelNumbers", function()
+	vim.wo.number = true
+	vim.wo.relativenumber = true
+end, {})
+
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
@@ -87,19 +106,14 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	end,
 })
 
-local function set_rel_numbers()
-	vim.wo.number = true
-	vim.wo.relativenumber = true
-end
-
 vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter" }, {
 	pattern = "term://*",
-	callback = set_rel_numbers,
+	command = "SetRelNumbers",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "help",
-	callback = set_rel_numbers,
+	command = "SetRelNumbers",
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {

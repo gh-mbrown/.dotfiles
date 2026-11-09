@@ -30,11 +30,7 @@ vim.api.nvim_create_autocmd("ColorSchemePre", {
 				end,
 				integrations = {
 					hop = true,
-					blink_cmp = {
-						style = "borderd",
-					},
 					blink_indent = true,
-					blink_pairs = true,
 					mini = {
 						enabled = true,
 					},
