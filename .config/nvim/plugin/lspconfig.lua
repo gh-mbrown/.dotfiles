@@ -37,12 +37,8 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
-	callback = function()
-		local ft = vim.bo.filetype
-
-		if vim.tbl_contains(_G.ignore_files, ft, {}) then
-			return
-		end
+	callback = function(args)
+		local ft = vim.bo[args.buf].filetype
 
 		local server = servers[ft]
 		if not server then

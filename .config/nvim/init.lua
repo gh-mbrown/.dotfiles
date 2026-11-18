@@ -10,6 +10,7 @@ _G.ignore_files = {
 	"query",
 	"diff",
 	"fugitive",
+	"telescope",
 }
 vim.loader.enable()
 vim.g.mapleader = " "
@@ -47,13 +48,14 @@ vim.o.updatetime = 50
 vim.o.winborder = "bold"
 vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
-vim.o.pumborder = "bold"
-vim.o.pumheight = 10
-vim.o.completeopt = "menuone,noselect,fuzzy"
-vim.o.complete = ".,w,b,kspell"
 vim.o.splitright = true
 vim.o.splitbelow = true
 vim.o.cursorline = true
+vim.o.pumborder = "bold"
+vim.o.pumheight = 10
+-- vim.o.wildmenu = false
+-- vim.o.wildoptions = ""
+-- vim.o.wildmode = ""
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_2html_plugfalsein = 1
@@ -74,6 +76,9 @@ vim.g.loaded_vimball = 1
 vim.g.loaded_vimballPlugin = 1
 vim.g.loaded_zip = 1
 vim.g.loaded_zipPlugin = 1
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
 
 -- Keymaps
 vim.keymap.set("v", "<leader>y", '"+y', { desc = "Yank to register" })
@@ -82,6 +87,7 @@ vim.keymap.set("n", "<leader>cl", "<cmd>checkhealth vim.lsp<CR>", { desc = "Chec
 vim.keymap.set("n", "<leader>ws", "<cmd>split<CR>", { desc = "Split Screen" })
 vim.keymap.set("n", "<leader>wv", "<cmd>vsplit<CR>", { desc = "Split Screen Vertical" })
 vim.keymap.set("n", "<leader>wq", "<cmd>close<CR>", { desc = "Close Window" })
+vim.keymap.set("n", "<leader>w1", "<cmd>only<CR>", { desc = "Close Not Current Windows" })
 vim.keymap.set("n", "<leader>wt", "<cmd>tabclose<CR>", { desc = "Close Tab" })
 vim.keymap.set("n", "<leader>ii", "<cmd>Inspect<CR>", { desc = "Inspect" })
 vim.keymap.set("t", "<esc>", "<C-\\><C-n>", { desc = "To Normal Mode" })
@@ -94,11 +100,6 @@ vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear Search" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
 
-vim.api.nvim_create_user_command("SetRelNumbers", function()
-	vim.wo.number = true
-	vim.wo.relativenumber = true
-end, {})
-
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
@@ -106,14 +107,12 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	end,
 })
 
-vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter" }, {
-	pattern = "term://*",
-	command = "SetRelNumbers",
-})
-
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "help",
-	command = "SetRelNumbers",
+	callback = function()
+		vim.wo.number = true
+		vim.wo.relativenumber = true
+	end,
 })
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -130,7 +129,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { buffer = args.buf, desc = "Code Format" })
 		vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = args.buf, desc = "LSP Hover" })
 		vim.keymap.set("n", "J", vim.diagnostic.open_float, { desc = "Hover Diagnostic Info", buffer = args.buf })
-		vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "Display All References", buffer = args.buf })
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Goto Definiton", buffer = args.buf })
 		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Goto Implementations", buffer = args.buf })
 		vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { desc = "Goto Type Definition", buffer = args.buf })

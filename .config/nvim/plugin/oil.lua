@@ -72,6 +72,17 @@ vim.api.nvim_create_user_command("OilOpenVer", function()
 	vim.cmd.OilOpen()
 end, {})
 
+vim.api.nvim_create_user_command("OilFloat", function(cmd)
+	local path = cmd.args ~= "" and cmd.args or nil
+	vim.cmd.OilLoad()
+	vim.cmd.IconsLoad()
+	require("oil").toggle_float(path)
+end, { nargs = "?" })
+
+vim.api.nvim_create_user_command("OilFloatCWD", function()
+	vim.cmd.OilFloat(vim.fn.getcwd())
+end, {})
+
 vim.api.nvim_create_autocmd("VimEnter", {
 	callback = function()
 		vim.schedule(function()
@@ -90,3 +101,5 @@ vim.keymap.set("n", "<leader>oO", "<cmd>OilOpenCWD<CR>", { desc = "Open Oil at C
 vim.keymap.set("n", "<leader>od", "<cmd>OilOpenDelete<CR>", { desc = "Open Oil and delete previous buffer" })
 vim.keymap.set("n", "<leader>os", "<cmd>OilOpenHor<CR>", { desc = "Open Oil in horizontal split" })
 vim.keymap.set("n", "<leader>oS", "<cmd>OilOpenVer<CR>", { desc = "Open Oil in vertical split" })
+vim.keymap.set("n", "<M-d>", "<cmd>OilFloat<CR>", { desc = "Toggle Oil float" })
+vim.keymap.set("n", "<M-p>", "<cmd>OilFloatCWD<CR>", { desc = "Toggle Oil float CWD" })

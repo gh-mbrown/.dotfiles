@@ -23,7 +23,7 @@ vim.api.nvim_create_user_command("ListPlugins", function()
 		end
 	end
 	table.sort(plugins)
-    require("utils").buffers.list_to_buffer(plugins)
+	require("utils").buffers.list_to_buffer(plugins)
 end, {})
 
 vim.keymap.set("n", "<leader>xu", "<cmd>UpdatePlugins<CR>", { desc = "Update Plugins" })

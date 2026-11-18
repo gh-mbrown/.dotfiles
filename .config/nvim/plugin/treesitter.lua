@@ -18,6 +18,13 @@ vim.pack.add({
 	load = function() end,
 })
 
+local remaps = {
+	cs = "c_sharp",
+	jsonc = "json",
+	sh = "bash",
+	help = "vimdoc",
+}
+
 local loaded = false
 vim.api.nvim_create_user_command("LoadTreesitter", function()
 	if loaded then
@@ -26,24 +33,11 @@ vim.api.nvim_create_user_command("LoadTreesitter", function()
 	loaded = true
 
 	vim.cmd.packadd("nvim-treesitter")
-
-	vim.api.nvim_create_autocmd("FileType", {
-		pattern = "*",
-		callback = function()
-			vim.cmd.NewTreesitter()
-		end,
-	})
 end, {})
 
 vim.api.nvim_create_user_command("NewTreesitter", function()
 	vim.cmd.LoadTreesitter()
 	local ts = require("nvim-treesitter")
-	local remaps = {
-		cs = "c_sharp",
-		jsonc = "json",
-		sh = "bash",
-		help = "vimdoc",
-	}
 	local ft = vim.bo.filetype
 	local rft = remaps[ft] or ft
 	if not vim.tbl_contains(ts.get_installed(), rft) and vim.tbl_contains(ts.get_available(), rft) then
@@ -57,8 +51,11 @@ vim.api.nvim_create_user_command("TreesitterList", function()
 	require("utils").buffers.list_to_buffer(require("nvim-treesitter").get_installed())
 end, {})
 
-vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
-	command = "NewTreesitter",
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "*",
+	callback = function()
+		vim.cmd.NewTreesitter()
+	end,
 })
 
 vim.keymap.set("n", "<leader>tl", "<cmd>TreesitterList<CR>", { desc = "List Installed Treesitter" })
