@@ -1,4 +1,4 @@
-theme = Everforest Dark Hard
+theme = Catppuccin Mocha
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false

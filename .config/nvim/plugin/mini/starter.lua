@@ -42,14 +42,13 @@ vim.api.nvim_create_user_command("StarterLoad", function()
 		autoopen = false,
 		evaluate_single = true,
 		items = {
+			{ name = "Quit", action = vim.cmd.q, section = "Quit" },
 			pick_section(),
 			files_section(),
 			git_section(),
-			starter.sections.recent_files(5, true),
 		},
 		content_hooks = {
 			starter.gen_hook.adding_bullet(),
-			starter.gen_hook.indexing("all", { "Pick", "Files", "Git" }),
 			starter.gen_hook.aligning("center", "center"),
 		},
 	})

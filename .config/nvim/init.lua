@@ -1,5 +1,18 @@
 _G.git_root = "https://github.com/"
 _G.mini_root = _G.git_root .. "nvim-mini/"
+_G.ignore_files = {
+	"undotree",
+	"git",
+	"gitcommit",
+	"help",
+	"qf",
+	"mininotify",
+	"minipick",
+	"minifiles",
+	"query",
+	"diff",
+	"fugitive",
+}
 vim.loader.enable()
 vim.g.mapleader = " "
 
