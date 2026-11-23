@@ -1,0 +1,56 @@
+vim.pack.add({
+	{ src = _G.mini_root .. "mini.files" },
+}, {
+	confirm = false,
+	load = function() end,
+})
+
+local loaded = false
+vim.api.nvim_create_user_command("FilesLoad", function()
+	if loaded then
+		return
+	end
+	loaded = true
+
+	vim.cmd.packadd("mini.files")
+
+	require("mini.files").setup({
+		mappings = {
+			close = "<esc>",
+			go_in = "<CR>",
+			go_in_plus = "<CR>",
+			go_out = "-",
+			go_out_plus = "-",
+		},
+		options = {
+			use_as_default_explorer = false,
+		},
+		windows = {
+			preview = true,
+			width_preview = 80,
+		},
+	})
+	vim.cmd.IconsLoad()
+end, {})
+
+vim.api.nvim_create_user_command("FilesOpen", function(cmd)
+	local path = cmd.args ~= "" and cmd.args or vim.api.nvim_buf_get_name(0)
+	vim.cmd.FilesLoad()
+	require("mini.files").open(path)
+end, { nargs = "?" })
+
+vim.api.nvim_create_user_command("FilesOpenCWD", function()
+	vim.cmd.FilesOpen(vim.fn.getcwd())
+end, {})
+
+vim.api.nvim_create_user_command("FilesClose", function()
+	local b, files = pcall(require, "mini.files")
+	if not b then
+		return
+	end
+
+	files.close()
+end, {})
+
+vim.keymap.set("n", "<leader>ff", "<cmd>FilesOpen<CR>", { desc = "Open Mini Files" })
+vim.keymap.set("n", "<leader>fc", "<cmd>FilesOpenCWD<CR>", { desc = "Open Mini Files PWD" })

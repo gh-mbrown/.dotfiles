@@ -1,17 +1,5 @@
 _G.git_root = "https://github.com/"
-_G.ignore_files = {
-	"oil",
-	"undotree",
-	"git",
-	"help",
-	"qf",
-	"mininotify",
-	"minipick",
-	"query",
-	"diff",
-	"fugitive",
-	"telescope",
-}
+_G.mini_root = _G.git_root .. "nvim-mini/"
 vim.loader.enable()
 vim.g.mapleader = " "
 
@@ -53,9 +41,6 @@ vim.o.splitbelow = true
 vim.o.cursorline = true
 vim.o.pumborder = "bold"
 vim.o.pumheight = 10
--- vim.o.wildmenu = false
--- vim.o.wildoptions = ""
--- vim.o.wildmode = ""
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_2html_plugfalsein = 1
@@ -87,7 +72,7 @@ vim.keymap.set("n", "<leader>cl", "<cmd>checkhealth vim.lsp<CR>", { desc = "Chec
 vim.keymap.set("n", "<leader>ws", "<cmd>split<CR>", { desc = "Split Screen" })
 vim.keymap.set("n", "<leader>wv", "<cmd>vsplit<CR>", { desc = "Split Screen Vertical" })
 vim.keymap.set("n", "<leader>wq", "<cmd>close<CR>", { desc = "Close Window" })
-vim.keymap.set("n", "<leader>w1", "<cmd>only<CR>", { desc = "Close Not Current Windows" })
+vim.keymap.set("n", "<leader>wc", "<cmd>only<CR>", { desc = "Close Not Current Windows" })
 vim.keymap.set("n", "<leader>wt", "<cmd>tabclose<CR>", { desc = "Close Tab" })
 vim.keymap.set("n", "<leader>ii", "<cmd>Inspect<CR>", { desc = "Inspect" })
 vim.keymap.set("t", "<esc>", "<C-\\><C-n>", { desc = "To Normal Mode" })
@@ -96,9 +81,45 @@ vim.keymap.set("v", ">", ">gv", { desc = "Indent" })
 vim.keymap.set("n", "<", "<<", { desc = "Outdent" })
 vim.keymap.set("n", ">", ">>", { desc = "Indent" })
 vim.keymap.set("v", "p", "P", { desc = "Paste" })
-vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear Search" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
+vim.keymap.set("n", "<C-n>", function()
+	if vim.fn.getqflist({ winid = 0 }).winid == 0 then
+		return "<cmd>nohlsearch<CR>"
+	end
+
+	vim.schedule(function()
+		local ok = pcall(vim.cmd, "cnext")
+		if ok then
+			return
+		end
+
+		vim.cmd("cfirst")
+		vim.cmd("normal! zz")
+	end)
+	return ""
+end, { expr = true, desc = "Next Quickfix Item Or Clear Search" })
+
+vim.keymap.set("n", "<C-p>", function()
+	if vim.fn.getqflist({ winid = 0 }).winid == 0 then
+		return "<C-p>"
+	end
+
+	vim.schedule(function()
+		local ok = pcall(vim.cmd, "cprev")
+		if ok then
+			return
+		end
+
+		vim.cmd("clast")
+		vim.cmd("normal! zz")
+	end)
+	return ""
+end, { expr = true, desc = "Prev Quickfix Item" })
+
+vim.keymap.set("n", "<C-x>", function()
+	return vim.fn.getqflist({ winid = 0 }).winid ~= 0 and "<cmd>cclose<CR>" or "<C-x>"
+end, { expr = true, desc = "Close Quickfix" })
 
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -117,8 +138,6 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
-		local client = vim.lsp.get_client_by_id(args.data.client_id)
-
 		vim.keymap.set(
 			{ "n", "x" },
 			"<leader>ca",
@@ -132,10 +151,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Goto Definiton", buffer = args.buf })
 		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Goto Implementations", buffer = args.buf })
 		vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { desc = "Goto Type Definition", buffer = args.buf })
+		vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "Goto References", buffer = args.buf })
 		vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
 
-		local success, cmp = pcall(require, "blink.cmp")
-		if success then
+		local ok, cmp = pcall(require, "blink.cmp")
+		if ok then
+			local client = vim.lsp.get_client_by_id(args.data.client_id)
 			local capabilities = vim.lsp.protocol.make_client_capabilities()
 			capabilities = vim.tbl_deep_extend("force", capabilities, cmp.get_lsp_capabilities({}, false))
 			capabilities = vim.tbl_deep_extend("force", capabilities, {

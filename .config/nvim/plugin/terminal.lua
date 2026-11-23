@@ -20,10 +20,12 @@ vim.api.nvim_create_user_command("TerminalLoad", function()
 	loaded = true
 
 	vim.cmd.packadd("toggleterm.nvim")
+	local t, hi = pcall(require, "rose-pine.plugins.toggleterm")
 	require("toggleterm").setup({
 		direction = "tab",
 		hide_numbers = false,
 		open_mapping = nil,
+		highlights = t and hi or nil,
 	})
 end, {})
 
