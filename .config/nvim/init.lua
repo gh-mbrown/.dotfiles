@@ -12,13 +12,14 @@ _G.ignore_files = {
 	"query",
 	"diff",
 	"fugitive",
+	"ministarter",
 }
 vim.loader.enable()
 vim.g.mapleader = " "
 
 vim.o.undofile = true
 vim.o.autoread = true
-vim.o.laststatus = 3
+vim.o.laststatus = 2
 vim.o.mouse = "a"
 vim.o.tabstop = 4
 vim.o.softtabstop = 4

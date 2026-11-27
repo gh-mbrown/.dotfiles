@@ -57,12 +57,24 @@ vim.ui.select = function(items, opts, on_choice)
 	select(items, opts, on_choice, {})
 end
 
+vim.api.nvim_create_user_command("PickGitFilesTracked", function()
+	vim.cmd.PickLoad()
+	vim.cmd.FilesClose()
+	require("mini.extra").pickers.git_files()
+end, {})
+
+vim.api.nvim_create_user_command("PickGitFilesUntracked", function()
+	vim.cmd.PickLoad()
+	vim.cmd.FilesClose()
+	require("mini.extra").pickers.git_files({ scope = "untracked" })
+end, {})
+
 vim.api.nvim_create_user_command("PickFiles", function()
 	vim.cmd.PickLoad()
 	vim.cmd.FilesClose()
 	local pick = require("mini.pick")
 	pick.builtin.cli({
-		command = { "fd", "-tf", "-H", "-E", "**/.git", "-E", "**/target" },
+		command = { "fd", "-tf", "-H", "-E", "**/.git" },
 	}, {
 		source = {
 			name = "Files",
@@ -94,7 +106,13 @@ end, {})
 vim.api.nvim_create_user_command("PickDiagnostics", function()
 	vim.cmd.PickLoad()
 	vim.cmd.FilesClose()
-	require("mini.extra").pickers.diagnostic({})
+	require("mini.extra").pickers.diagnostic({ sort_by = "severity" })
+end, {})
+
+vim.api.nvim_create_user_command("PickDiagnosticsCurrent", function()
+	vim.cmd.PickLoad()
+	vim.cmd.FilesClose()
+	require("mini.extra").pickers.diagnostic({ scope = "current", sort_by = "severity" })
 end, {})
 
 vim.api.nvim_create_user_command("PickGitBranches", function()
@@ -133,11 +151,14 @@ vim.api.nvim_create_user_command("PickCommands", function()
 	require("mini.extra").pickers.commands()
 end, {})
 
-vim.keymap.set("n", "<leader>pf", "<cmd>PickFiles<CR>", { desc = "Pick Git Files" })
+vim.keymap.set("n", "<leader>pf", "<cmd>PickGitFilesTracked<CR>", { desc = "Pick Tracked Git Files" })
+vim.keymap.set("n", "<leader>pu", "<cmd>PickGitFilesUntracked<CR>", { desc = "Pick Untracked Git Files" })
+vim.keymap.set("n", "<leader>pa", "<cmd>PickFiles<CR>", { desc = "Pick Files" })
 vim.keymap.set("n", "<leader>p/", "<cmd>PickLiveGrep<CR>", { desc = "Pick Live Grep" })
 vim.keymap.set("n", "<leader>ph", "<cmd>PickHelp<CR>", { desc = "Pick Help" })
 vim.keymap.set("n", "<leader>pb", "<cmd>PickBuffers<CR>", { desc = "Pick Buffers" })
 vim.keymap.set("n", "<leader>pd", "<cmd>PickDiagnostics<CR>", { desc = "Pick Diagnostics" })
+vim.keymap.set("n", "<leader>pD", "<cmd>PickDiagnosticsCurrent<CR>", { desc = "Pick Diagnostics Current File" })
 vim.keymap.set("n", "<leader>pg", "<cmd>PickGitBranches<CR>", { desc = "Pick Git Branches" })
 vim.keymap.set("n", "<leader>pk", "<cmd>PickKeymaps<CR>", { desc = "Pick Keymaps" })
 vim.keymap.set("n", "<leader>ps", "<cmd>PickDocumentSymbols<CR>", { desc = "Pick Symbols" })

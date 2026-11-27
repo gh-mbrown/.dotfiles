@@ -44,8 +44,8 @@ vim.api.nvim_create_user_command("FilesOpenCWD", function()
 end, {})
 
 vim.api.nvim_create_user_command("FilesClose", function()
-	local b, files = pcall(require, "mini.files")
-	if not b then
+	local ok, files = pcall(require, "mini.files")
+	if not ok then
 		return
 	end
 

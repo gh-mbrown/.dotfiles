@@ -5,8 +5,20 @@ vim.pack.add({
 	load = function() end,
 })
 
+local init_id = vim.api.nvim_create_autocmd("VimEnter", {
+	callback = function()
+		vim.schedule(function()
+			local path = vim.api.nvim_buf_get_name(0)
+			if path == "" or vim.fn.isdirectory(path) == 1 then
+				vim.cmd.StarterOpen()
+			end
+		end)
+	end,
+})
+
 local pick_section = function()
 	return {
+		{ name = "Project Files", action = vim.cmd.PickGitFilesTracked, section = "Pick" },
 		{ name = "Files", action = vim.cmd.PickFiles, section = "Pick" },
 		{ name = "Grep", action = vim.cmd.PickLiveGrep, section = "Pick" },
 		{ name = "Help", action = vim.cmd.PickHelp, section = "Pick" },
@@ -52,20 +64,13 @@ vim.api.nvim_create_user_command("StarterLoad", function()
 			starter.gen_hook.aligning("center", "center"),
 		},
 	})
+
+	if init_id then
+		vim.api.nvim_del_autocmd(init_id)
+	end
 end, {})
 
 vim.api.nvim_create_user_command("StarterOpen", function()
 	vim.cmd.StarterLoad()
 	require("mini.starter").open()
 end, {})
-
-vim.api.nvim_create_autocmd("VimEnter", {
-	callback = function()
-		vim.schedule(function()
-			local path = vim.api.nvim_buf_get_name(0)
-			if path == "" or vim.fn.isdirectory(path) == 1 then
-				vim.cmd.StarterOpen()
-			end
-		end)
-	end,
-})

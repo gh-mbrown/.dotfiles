@@ -46,17 +46,20 @@ vim.api.nvim_create_user_command("NewTreesitter", function()
 	pcall(vim.treesitter.start)
 end, {})
 
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "*",
+	callback = function(args)
+		if vim.tbl_contains(_G.ignore_files, args.match, {}) then
+			return
+		end
+		vim.cmd.NewTreesitter()
+	end,
+})
+
 vim.api.nvim_create_user_command("TreesitterList", function()
 	vim.cmd.LoadTreesitter()
 	require("utils").buffers.list_to_buffer(require("nvim-treesitter").get_installed())
 end, {})
-
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = "*",
-	callback = function()
-		vim.cmd.NewTreesitter()
-	end,
-})
 
 vim.keymap.set("n", "<leader>tl", "<cmd>TreesitterList<CR>", { desc = "List Installed Treesitter" })
 vim.keymap.set("n", "<leader>tu", "<cmd>TSUpdate<CR>", { desc = "Update Treesitter" })
