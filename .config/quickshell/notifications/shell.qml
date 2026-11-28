@@ -6,6 +6,7 @@ ShellRoot {
     ToastPopups {}
     NotificationCenter {}
     VolumeOsd {}
+    MediaPopup {}
 
     IpcHandler {
         target: "notifications"

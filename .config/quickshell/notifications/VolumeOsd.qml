@@ -49,7 +49,7 @@ Scope {
             implicitWidth: 320
             implicitHeight: 56
             color: "transparent"
-            exclusionMode: ExclusionMode.Ignore
+            exclusionMode: ExclusionMode.Normal
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.namespace: "qs-volume-osd"
             mask: Region {}      // click-through

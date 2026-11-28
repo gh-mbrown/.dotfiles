@@ -3,10 +3,12 @@ import Quickshell.Wayland
 import QtQuick
 import QtQuick.Layouts
 
+// Full-screen transparent layer (so clicking outside closes it)
+// with the actual panel docked to the right edge.
 PanelWindow {
     id: win
 
-    property int tab: 0
+    property int tab: 0   // 0 = active, 1 = history
 
     visible: Notifs.centerOpen
     anchors {
@@ -16,11 +18,12 @@ PanelWindow {
         right: true
     }
     color: "transparent"
-    exclusionMode: ExclusionMode.Ignore
+    exclusionMode: ExclusionMode.Normal
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     WlrLayershell.namespace: "qs-notification-center"
 
+    // Click outside the panel to close
     MouseArea {
         anchors.fill: parent
         onClicked: Notifs.centerOpen = false
@@ -46,15 +49,15 @@ PanelWindow {
             border.width: 1
             border.color: Theme.border
 
-            MouseArea {
-                anchors.fill: parent
-            }
+            // Swallow clicks so they don't hit the "click outside" area
+            MouseArea { anchors.fill: parent }
 
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 16
                 spacing: 12
 
+                // Header
                 RowLayout {
                     Layout.fillWidth: true
 
@@ -74,18 +77,19 @@ PanelWindow {
                     }
                 }
 
+                // Now playing (hidden when nothing is playing)
+                MediaCard { Layout.fillWidth: true }
+
+                // Tabs + clear
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 6
-
-                    MediaCard { Layout.fillWidth: true }
 
                     PillButton {
                         text: "Active (" + Notifs.wrappers.length + ")"
                         active: win.tab === 0
                         onClicked: win.tab = 0
                     }
-
                     PillButton {
                         text: "History (" + Notifs.history.length + ")"
                         active: win.tab === 1
@@ -100,6 +104,7 @@ PanelWindow {
                     }
                 }
 
+                // Lists
                 Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
@@ -151,7 +156,7 @@ PanelWindow {
                             body: modelData.body
                             urgency: modelData.urgency
                             time: modelData.time
-                            
+
                             onDismissed: Notifs.removeHistory(index)
                         }
                     }

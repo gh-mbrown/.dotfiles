@@ -12,6 +12,7 @@ hl.bind(
 	mod .. " + M",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
+hl.bind(mod .. " + N", hl.dsp.exec_cmd("qs -c notifications ipc call notifications toggle"))
 
 hl.bind(mod .. " + SHIFT + X", hl.dsp.exec_cmd("systemctl poweroff --now"))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("dolphin"))
