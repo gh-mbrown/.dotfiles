@@ -28,6 +28,7 @@ vim.api.nvim_create_user_command("StatuslineLoad", function()
 		content = {
 			active = function()
 				local filetype = vim.bo[vim.api.nvim_get_current_buf()].filetype
+				local icon = require("utils").icons.get_icon_filetype(filetype)
 				local mode, mode_hl = sl.section_mode({ trunc_width = 0 })
 				local lsp = sl.section_lsp({})
 				local dia = sl.section_diagnostics({
@@ -41,18 +42,13 @@ vim.api.nvim_create_user_command("StatuslineLoad", function()
 				})
 
 				return sl.combine_groups({
-					{ hl = mode_hl, strings = { mode } },
+					{ hl = mode_hl, strings = { string.upper(mode) } },
 					{ hl = "MiniStatuslineDevinfo", strings = { lsp, dia } },
 					"%<",
 					{ hl = "MiniStatuslineFilename", strings = { "%f%m%r" } },
 					"%=",
-					{
-						hl = "MiniStatuslineFileinfo",
-						strings = {
-							require("utils").icons.get_icon_filetype(filetype) .. " " .. filetype,
-						},
-					},
-					{ hl = mode_hl, strings = { "%l|%v" } },
+					{ hl = "MiniStatuslineFileinfo", strings = { "%l|%v" } },
+					{ hl = mode_hl, strings = { icon and icon .. " " .. filetype or filetype } },
 				})
 			end,
 			inactive = function()
