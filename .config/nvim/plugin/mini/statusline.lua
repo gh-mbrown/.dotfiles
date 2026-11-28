@@ -27,7 +27,9 @@ vim.api.nvim_create_user_command("StatuslineLoad", function()
 	sl.setup({
 		content = {
 			active = function()
+				local filetype = vim.bo[vim.api.nvim_get_current_buf()].filetype
 				local mode, mode_hl = sl.section_mode({ trunc_width = 0 })
+				local lsp = sl.section_lsp({})
 				local dia = sl.section_diagnostics({
 					trunc_width = 0,
 					signs = {
@@ -37,15 +39,20 @@ vim.api.nvim_create_user_command("StatuslineLoad", function()
 						HINT = "*",
 					},
 				})
-				local search = sl.section_searchcount({ trunc_width = 0 })
 
 				return sl.combine_groups({
 					{ hl = mode_hl, strings = { mode } },
-					{ hl = "MiniStatuslineDevinfo", strings = { dia } },
+					{ hl = "MiniStatuslineDevinfo", strings = { lsp, dia } },
 					"%<",
 					{ hl = "MiniStatuslineFilename", strings = { "%f%m%r" } },
 					"%=",
-					{ hl = mode_hl, strings = { search, "%l|%2v" } },
+					{
+						hl = "MiniStatuslineFileinfo",
+						strings = {
+							require("utils").icons.get_icon_filetype(filetype) .. " " .. filetype,
+						},
+					},
+					{ hl = mode_hl, strings = { "%l|%v" } },
 				})
 			end,
 			inactive = function()

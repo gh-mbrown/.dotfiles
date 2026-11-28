@@ -1,0 +1,6 @@
+export const config_dir = ($nu.config-path | path dirname)
+export const zoxide_path = ($nu.home-dir | path join ".zoxide.nu")
+export const fzf_path = ($nu.home-dir | path join ".fzf.nu")
+export const autoload_dir = ($nu.data-dir | path join "vendor/autoload")
+export const themes = ($config_dir | path join "themes")
+export const catppuccin_mocha = ($themes | path join "catppuccin_mocha.nu")

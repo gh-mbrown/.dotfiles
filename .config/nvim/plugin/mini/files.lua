@@ -53,4 +53,4 @@ vim.api.nvim_create_user_command("FilesClose", function()
 end, {})
 
 vim.keymap.set("n", "<leader>ff", "<cmd>FilesOpen<CR>", { desc = "Open Mini Files" })
-vim.keymap.set("n", "<leader>fc", "<cmd>FilesOpenCWD<CR>", { desc = "Open Mini Files PWD" })
+vim.keymap.set("n", "<leader>fp", "<cmd>FilesOpenCWD<CR>", { desc = "Open Mini Files PWD" })

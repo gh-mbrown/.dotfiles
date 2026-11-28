@@ -18,7 +18,7 @@ vim.api.nvim_create_user_command("ListPlugins", function()
 	local plugins = {}
 	for _, v in ipairs(vim.pack.get()) do
 		if v.active then
-			local str = string.gsub(v.spec.src, _G.git_root, "")
+			local str = string.gsub(v.spec.name, _G.git_root, "")
 			table.insert(plugins, str)
 		end
 	end
