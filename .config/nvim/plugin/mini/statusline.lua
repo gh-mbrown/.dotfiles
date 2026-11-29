@@ -14,6 +14,14 @@ local init_id = vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(args)
+		if vim.tbl_contains(_G.ignore_files, args.match, {}) then
+			vim.b[args.buf].ministatusline_disable = true
+		end
+	end,
+})
+
 local loaded = false
 vim.api.nvim_create_user_command("StatuslineLoad", function()
 	if loaded then

@@ -13,13 +13,14 @@ _G.ignore_files = {
 	"diff",
 	"fugitive",
 	"ministarter",
+	"fugitiveblame",
 }
 vim.loader.enable()
 vim.g.mapleader = " "
 
 vim.o.undofile = true
 vim.o.autoread = true
-vim.o.laststatus = 2
+vim.o.laststatus = 3
 vim.o.mouse = "a"
 vim.o.tabstop = 4
 vim.o.softtabstop = 4
@@ -98,42 +99,23 @@ vim.keymap.set("v", "p", "P", { desc = "Paste" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
 vim.keymap.set("n", "<C-n>", function()
-	if vim.fn.getqflist({ winid = 0 }).winid == 0 then
-		return "<cmd>nohlsearch<CR>"
+	if require("utils").quickfix.qf_open() then
+		return "<cmd>NextItemQF<CR>"
 	end
-
-	vim.schedule(function()
-		local ok = pcall(vim.cmd, "cnext")
-		if ok then
-			return
-		end
-
-		vim.cmd("cfirst")
-		vim.cmd("normal! zz")
-	end)
-	return ""
-end, { expr = true, desc = "Next Quickfix Item Or Clear Search" })
-
+	return "<cmd>nohlsearch<CR>"
+end, { expr = true, desc = "Next Quickfix Item, Or :nohlsearch" })
 vim.keymap.set("n", "<C-p>", function()
-	if vim.fn.getqflist({ winid = 0 }).winid == 0 then
-		return "<C-p>"
+	if require("utils").quickfix.qf_open() then
+		return "<cmd>PrevItemQF<CR>"
 	end
-
-	vim.schedule(function()
-		local ok = pcall(vim.cmd, "cprev")
-		if ok then
-			return
-		end
-
-		vim.cmd("clast")
-		vim.cmd("normal! zz")
-	end)
-	return ""
-end, { expr = true, desc = "Prev Quickfix Item" })
-
+	return "<C-p>"
+end, { expr = true, desc = "Prev Quickfix Item, Or Default <C-p>" })
 vim.keymap.set("n", "<C-x>", function()
-	return vim.fn.getqflist({ winid = 0 }).winid ~= 0 and "<cmd>cclose<CR>" or "<C-x>"
-end, { expr = true, desc = "Close Quickfix" })
+	if require("utils").quickfix.qf_open() then
+		return "<cmd>CloseQF<CR>"
+	end
+	return "<C-x>"
+end, { expr = true, desc = "Close Quickfix, Or Default <C-x>" })
 
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
