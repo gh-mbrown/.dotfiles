@@ -34,31 +34,37 @@ end, {})
 
 vim.api.nvim_create_user_command("FugitiveOpen", function()
 	vim.cmd.FugitiveLoad()
+	vim.cmd.FilesClose()
 	vim.cmd.Git()
 end, {})
 
 vim.api.nvim_create_user_command("FugitiveLog", function()
 	vim.cmd.FugitiveLoad()
+	vim.cmd.FilesClose()
 	vim.cmd.Git("--paginate log")
 end, {})
 
 vim.api.nvim_create_user_command("FugitiveBlame", function()
 	vim.cmd.FugitiveLoad()
+	vim.cmd.FilesClose()
 	vim.cmd.Git("blame")
 end, {})
 
 vim.api.nvim_create_user_command("FugitiveMergeTool", function()
 	vim.cmd.FugitiveLoad()
+	vim.cmd.FilesClose()
 	vim.cmd.Git("mergetool")
 end, {})
 
 vim.api.nvim_create_user_command("FugitiveDiffTool", function()
 	vim.cmd.FugitiveLoad()
+	vim.cmd.FilesClose()
 	vim.cmd.Git("difftool")
 end, {})
 
 vim.api.nvim_create_user_command("FugitiveDiffSplit", function()
 	vim.cmd.FugitiveLoad()
+	vim.cmd.FilesClose()
 	vim.cmd.Gvdiffsplit()
 end, {})
 

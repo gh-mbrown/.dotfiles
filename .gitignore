@@ -2,23 +2,3 @@
 !.tmux/plugins/tpm
 !.tmux/plugins/tpm/**
 .config/nushell/history.txt
-.config/cachyos-hello.json
-.config/cachyos
-.config/mozilla
-.config/spotify
-.config/dconf
-.config/VSCodium
-.config/micro
-.config/QtProject.conf
-.config/dolphinrc
-.config/session
-.config/pulse
-.config/xfce4
-.config/fish/fish_variables
-.config/GIMP
-.config/retroarch
-.config/btop/btop.log
-.config/sublime-text/Installed Packages
-.config/sublime-text/Lib
-.config/sublime-text/Local
-.config/sublime-text/Packages/mdpopups

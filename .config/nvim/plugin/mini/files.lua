@@ -5,6 +5,18 @@ vim.pack.add({
 	load = function() end,
 })
 
+vim.api.nvim_create_autocmd("VimEnter", {
+	once = true,
+	callback = function()
+		vim.schedule(function()
+			local path = vim.api.nvim_buf_get_name(0)
+			if path ~= "" and vim.fn.isdirectory(path) == 1 then
+				vim.cmd.FilesOpen(path)
+			end
+		end)
+	end,
+})
+
 local loaded = false
 vim.api.nvim_create_user_command("FilesLoad", function()
 	if loaded then
