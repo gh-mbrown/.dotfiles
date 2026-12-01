@@ -9,4 +9,5 @@ cursor-style = block
 scrollbar = never
 font-family = JetBrains Mono
 confirm-close-surface = false
-background-opacity = 1
+background-opacity = 0.7
+background-blur = true

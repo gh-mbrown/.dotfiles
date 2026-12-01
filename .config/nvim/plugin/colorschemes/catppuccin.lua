@@ -17,7 +17,9 @@ vim.api.nvim_create_autocmd("ColorSchemePre", {
 
 		require("catppuccin").setup({
 			flavour = "mocha",
+			transparent_background = true,
 			float = {
+				transparent = true,
 				solid = false,
 			},
 			no_italic = true,
