@@ -1,11 +1,7 @@
-// Zed keymap, mirroring ~/.config/nvim (leader = space).
-// Docs: https://zed.dev/docs/key-bindings
 [
-    // ── Normal mode ──────────────────────────────────────────────
     {
         "context": "Editor && vim_mode == normal && !menu",
         "bindings": {
-            // init.lua
             "space r r": "workspace::Reload",
             "space c l": "lsp_tool::ToggleMenu",
             "space w s": "pane::SplitDown",
@@ -18,13 +14,9 @@
             ">": "vim::Indent",
             "< <": null,
             "> >": null,
-
-            // quickfix maps -> diagnostics
             "ctrl-n": "editor::GoToDiagnostic",
             "ctrl-p": "editor::GoToPreviousDiagnostic",
             "ctrl-x": "workspace::CloseActiveDock",
-
-            // LspAttach
             "space c a": "editor::ToggleCodeActions",
             "space c r": "editor::Rename",
             "space c f": "editor::Format",
@@ -34,8 +26,6 @@
             "g i": "editor::GoToImplementation",
             "g t": "editor::GoToTypeDefinition",
             "g r": "editor::FindAllReferences",
-
-            // fugitive.lua
             "space g g": "git_panel::ToggleFocus",
             "space g l": "git::FileHistory",
             "space g b": "git::Blame",
@@ -43,27 +33,16 @@
             "space g s": "editor::ToggleSelectedDiffHunks",
             "space g p": "git::PullRebase",
             "space g P": "git::Push",
-
-            // hop.lua -> jump labels / sneak
             "space e w": "vim::HelixJumpToWord",
             "space e p": "vim::PushSneak",
-
-            // pack.lua -> extensions
             "space x x": "zed::Extensions",
-
             "space t t": "dev::OpenSyntaxTreeView",
             "space t e": "dev::OpenHighlightsTreeView",
-
-            // mini/bufremove.lua
             "space b d": "pane::CloseActiveItem",
             "space b w": "pane::CloseActiveItem",
             "space b p": "pane::CloseActiveItem",
-
-            // mini/files.lua
             "space f f": "pane::RevealInProjectPanel",
             "space f p": "project_panel::ToggleFocus",
-
-            // mini/pick.lua
             "space p f": "file_finder::Toggle",
             "space p /": "pane::DeploySearch",
             "space p h": "zed::OpenDocs",
@@ -77,25 +56,18 @@
             "space p c": "command_palette::Toggle",
         },
     },
-
-    // ── Visual mode ──────────────────────────────────────────────
     {
         "context": "Editor && vim_mode == visual && !menu",
         "bindings": {
             "space y": ["workspace::SendKeystrokes", "\" + y"],
             "space c a": "editor::ToggleCodeActions",
-            // keep selection after indent (<gv / >gv)
             "<": "editor::Outdent",
             ">": "editor::Indent",
-            // p -> P (don't clobber register)
             "p": ["vim::Paste", { "preserve_clipboard": true }],
-            // :m '>+1 / :m '<-2
             "shift-j": "editor::MoveLineDown",
             "shift-k": "editor::MoveLineUp",
         },
     },
-
-    // ── vim-tmux-navigator ───────────────────────────────────────
     {
         "context": "Workspace",
         "bindings": {
@@ -116,8 +88,6 @@
             "ctrl-\\": "workspace::ActivatePreviousPane",
         },
     },
-
-    // ── Terminal ─────────────────────────────────────────────────
     {
         "context": "Terminal",
         "bindings": {
@@ -129,8 +99,6 @@
             "ctrl-x": "pane::CloseActiveItem",
         },
     },
-
-    // ── mini.files -> project panel ──────────────────────────────
     {
         "context": "ProjectPanel && not_editing",
         "bindings": {
@@ -138,8 +106,6 @@
             "escape": "project_panel::ToggleFocus",
         },
     },
-
-    // ── git panel: escape / <space>gg closes it (close_panel_on_toggle) ─
     {
         "context": "GitPanel && ChangesList",
         "bindings": {
@@ -147,23 +113,18 @@
             "space g g": "git_panel::ToggleFocus",
         },
     },
-
-    // ── mini.pick buffers: <C-x> closes buffer ───────────────────
     {
         "context": "TabSwitcher",
         "bindings": {
             "ctrl-x": "tab_switcher::CloseSelectedItem",
         },
     },
-    // ── completion: <C-y> accepts (mini.completion / native pum) ─
     {
         "context": "Editor && showing_completions",
         "bindings": {
             "ctrl-y": "editor::ConfirmCompletion",
         },
     },
-
-    // ── gitcommit: <C-c><C-c> commits ────────────────────────────
     {
         "context": "GitPanel > Editor || CommitEditor > Editor",
         "bindings": {

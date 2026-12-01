@@ -1,13 +1,3 @@
-// Zed settings
-//
-// For information on how to configure Zed, see the Zed
-// documentation: https://zed.dev/docs/configuring-zed
-//
-// To see all of Zed's default settings without changing your
-// custom settings, run `zed: open default settings` from the
-// command palette (cmd-shift-p / ctrl-shift-p)
-//
-// Mirrors ~/.config/nvim. Keymaps live in keymap.json.
 {
     "close_panel_on_toggle": true,
     "icon_theme": "Catppuccin Mocha",
@@ -20,8 +10,6 @@
     "session": {
         "trust_all_worktrees": true,
     },
-
-    // Fonts / theme (nvim catppuccin mocha, no_italic = true)
     "ui_font_size": 16,
     "buffer_font_size": 14,
     "buffer_font_family": "JetBrainsMono Nerd Font",
@@ -30,41 +18,25 @@
         "light": "Catppuccin Frappé - No Italics",
         "dark": "Catppuccin Mocha - No Italics",
     },
-
-    // guicursor = "n-v-c-i:block"
     "cursor_blink": false,
     "cursor_shape": "block",
-
-    // Vim
     "vim_mode": true,
     "vim": {
-        // nvim doesn't set clipboard=unnamedplus; <leader>y yanks to "+
         "use_system_clipboard": "never",
-        // ignorecase + smartcase
         "use_smartcase_find": true,
         "toggle_relative_line_numbers": false,
     },
-
-    // number + relativenumber
     "relative_line_numbers": "enabled",
-    // cursorline with CursorLine bg = none -> only the line number is highlighted
     "current_line_highlight": "none",
-    // scrolloff = 8
     "vertical_scroll_margin": 8,
-    // wrap = true
     "soft_wrap": "editor_width",
-    // tabstop/shiftwidth = 4, expandtab
     "tab_size": 4,
     "hard_tabs": false,
-    // ignorecase / smartcase for buffer search
     "use_smartcase_search": true,
-    // autopairs
     "use_autoclose": true,
-    // inlay hints disabled on LspAttach
     "inlay_hints": {
         "enabled": false,
     },
-    // vim.diagnostic.config: virtual_text, severity_sort, no update_in_insert
     "diagnostics": {
         "inline": {
             "enabled": true,
@@ -72,10 +44,7 @@
             "update_debounce_ms": 150,
         },
     },
-    // conform BufWritePre
     "format_on_save": "on",
-
-    // ── Minimal UI: hide everything nvim doesn't have ─────────────
     "title_bar": {
         "show": "never",
         "show_menus": false,
@@ -118,17 +87,24 @@
     "show_whitespaces": "none",
     "inline_code_actions": false,
     "selection_highlight": false,
+    "theme_overrides": {
+        "Catppuccin Mocha - No Italics": {
+            "editor.document_highlight.read_background": "#00000000",
+            "editor.document_highlight.write_background": "#00000000",
+        },
+        "Catppuccin Frappé - No Italics": {
+            "editor.document_highlight.read_background": "#00000000",
+            "editor.document_highlight.write_background": "#00000000",
+        },
+    },
     "scroll_beyond_last_line": "vertical_scroll_margin",
-    // no gitsigns / blame in nvim
     "git": {
         "git_gutter": "hide",
         "inline_blame": {
             "enabled": false,
         },
     },
-    // no AI completion in nvim
     "show_edit_predictions": false,
-    // status bar stays (mini.statusline): keep file, position, language, diagnostics
     "status_bar": {
         "show_active_file": true,
         "cursor_position_button": true,
@@ -136,7 +112,6 @@
         "line_endings_button": false,
         "active_encoding_button": "disabled",
     },
-    // dock buttons in the status bar
     "project_panel": { "button": false },
     "outline_panel": { "button": false },
     "collaboration_panel": { "button": false },
@@ -148,8 +123,6 @@
         "button": false,
         "case_sensitive": false,
     },
-
-    // Languages / LSPs (plugin/lspconfig.lua, plugin/conform.lua)
     "languages": {
         "Lua": {
             "formatter": {
@@ -162,8 +135,14 @@
         "Python": {
             "language_servers": ["pyright", "ruff", "!basedpyright", "..."],
         },
+        "CSharp": {
+            "formatter": {
+                "external": {
+                    "command": "dotnet format",
+                },
+            },
+        },
     },
-
     "auto_install_extensions": {
         "catppuccin": true,
         "catppuccin-icons": true,
