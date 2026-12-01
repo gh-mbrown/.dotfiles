@@ -98,9 +98,38 @@ vim.api.nvim_create_user_command("PickHelp", function()
 end, {})
 
 vim.api.nvim_create_user_command("PickBuffers", function()
+	local pick = require("mini.pick")
 	vim.cmd.PickLoad()
 	vim.cmd.FilesClose()
-	require("mini.pick").builtin.buffers({ include_current = false })
+	local current_buf = vim.api.nvim_get_current_buf()
+	pick.builtin.buffers({ include_current = false }, {
+		mappings = {
+			close_buffer = {
+				char = "<C-x>",
+				func = function()
+					local item = pick.get_picker_matches().current
+
+					if item == nil then
+						return
+					end
+
+					vim.cmd.BufremoveDelete(item.bufnr)
+
+					pick.set_picker_items(vim.iter(vim.api.nvim_list_bufs())
+						:filter(function(buf)
+							return (vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted) and buf ~= current_buf
+						end)
+						:map(function(buf)
+							return {
+								bufnr = buf,
+								text = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(buf), ":."),
+							}
+						end)
+						:totable())
+				end,
+			},
+		},
+	})
 end, {})
 
 vim.api.nvim_create_user_command("PickDiagnostics", function()
@@ -151,9 +180,9 @@ vim.api.nvim_create_user_command("PickCommands", function()
 	require("mini.extra").pickers.commands()
 end, {})
 
-vim.keymap.set("n", "<leader>pf", "<cmd>PickGitFilesTracked<CR>", { desc = "Pick Tracked Git Files" })
+vim.keymap.set("n", "<leader>pp", "<cmd>PickGitFilesTracked<CR>", { desc = "Pick Tracked Git Files" })
 vim.keymap.set("n", "<leader>pu", "<cmd>PickGitFilesUntracked<CR>", { desc = "Pick Untracked Git Files" })
-vim.keymap.set("n", "<leader>pa", "<cmd>PickFiles<CR>", { desc = "Pick Files" })
+vim.keymap.set("n", "<leader>pf", "<cmd>PickFiles<CR>", { desc = "Pick Files" })
 vim.keymap.set("n", "<leader>p/", "<cmd>PickLiveGrep<CR>", { desc = "Pick Live Grep" })
 vim.keymap.set("n", "<leader>ph", "<cmd>PickHelp<CR>", { desc = "Pick Help" })
 vim.keymap.set("n", "<leader>pb", "<cmd>PickBuffers<CR>", { desc = "Pick Buffers" })

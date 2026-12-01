@@ -56,12 +56,8 @@ vim.api.nvim_create_user_command("FilesOpenCWD", function()
 end, {})
 
 vim.api.nvim_create_user_command("FilesClose", function()
-	local ok, files = pcall(require, "mini.files")
-	if not ok then
-		return
-	end
-
-	files.close()
+	vim.cmd.FilesLoad()
+	require("mini.files").close()
 end, {})
 
 vim.keymap.set("n", "<leader>ff", "<cmd>FilesOpen<CR>", { desc = "Open Mini Files" })

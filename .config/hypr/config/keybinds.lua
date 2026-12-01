@@ -12,12 +12,12 @@ hl.bind(
 	mod .. " + M",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")
 )
-hl.bind(mod .. " + N", hl.dsp.exec_cmd("qs -c notifications ipc call notifications toggle"))
+hl.bind(mod .. " + N", hl.dsp.exec_cmd("qs ipc call notifications toggle"))
 
 hl.bind(mod .. " + SHIFT + X", hl.dsp.exec_cmd("systemctl poweroff --now"))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("dolphin"))
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mod .. " + Space", hl.dsp.exec_cmd("fuzzel"))
+hl.bind(mod .. " + Space", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mod .. " + T", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen())

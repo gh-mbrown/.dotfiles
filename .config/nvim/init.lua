@@ -12,7 +12,6 @@ _G.ignore_files = {
 	"query",
 	"diff",
 	"fugitive",
-	"ministarter",
 	"fugitiveblame",
 }
 vim.loader.enable()
