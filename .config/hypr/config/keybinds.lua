@@ -1,11 +1,4 @@
 local mod = "SUPER"
-local movement_keys = {
-	H = "l",
-	J = "d",
-	K = "u",
-	L = "r",
-}
-
 hl.bind(mod .. " + Return", hl.dsp.exec_cmd("ghostty"))
 hl.bind(mod .. " + X", hl.dsp.window.close())
 hl.bind(
@@ -15,6 +8,7 @@ hl.bind(
 hl.bind(mod .. " + N", hl.dsp.exec_cmd("qs ipc call notifications toggle"))
 
 hl.bind(mod .. " + SHIFT + X", hl.dsp.exec_cmd("systemctl poweroff --now"))
+hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("dolphin"))
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + Space", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
@@ -24,7 +18,12 @@ hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("firefox --private-window"))
 
-for k, d in pairs(movement_keys) do
+for k, d in pairs({
+	H = "l",
+	J = "d",
+	K = "u",
+	L = "r",
+}) do
 	hl.bind(mod .. " + " .. k, hl.dsp.focus({ direction = d }))
 	hl.bind(mod .. " + SHIFT + " .. k, hl.dsp.window.swap({ direction = d }))
 end
