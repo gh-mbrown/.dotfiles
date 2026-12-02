@@ -18,7 +18,7 @@ end, {})
 
 vim.api.nvim_create_user_command("CmdlineOpen", function()
 	vim.cmd.CmdlineLoad()
-	vim.api.nvim_feedkeys(":", "n", false)
+	vim.api.nvim_feedkeys(":", "ni", false)
 end, {})
 
 vim.keymap.set({ "n", "x" }, ":", "<cmd>CmdlineOpen<CR>", { desc = "Open Cmdline" })

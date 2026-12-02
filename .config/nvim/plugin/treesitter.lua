@@ -35,15 +35,49 @@ vim.api.nvim_create_user_command("LoadTreesitter", function()
 	vim.cmd.packadd("nvim-treesitter")
 end, {})
 
-vim.api.nvim_create_user_command("NewTreesitter", function()
-	vim.cmd.LoadTreesitter()
-	local ts = require("nvim-treesitter")
-	local ft = vim.bo[vim.api.nvim_get_current_buf()].filetype
-	local rft = remaps[ft] or ft
-	if not vim.tbl_contains(ts.get_installed(), rft) and vim.tbl_contains(ts.get_available(), rft) then
-		ts.install({ rft })
+-- Filetypes already checked for an installable parser (avoids reloading the list every FileType)
+local checked = {}
+
+-- Fast path: installed parsers/queries live in stdpath("data")/site (already on 'rtp'), so
+-- highlighting needs no nvim-treesitter. Only load the plugin when a parser is missing.
+local function start(buf, lang)
+	if vim.treesitter.highlighter.active[buf] then
+		return true
 	end
-	pcall(vim.treesitter.start)
+	if lang == nil then
+		return false
+	end
+	local ok, added = pcall(vim.treesitter.language.add, lang)
+	return ok and added and pcall(vim.treesitter.start, buf, lang)
+end
+
+vim.api.nvim_create_user_command("NewTreesitter", function()
+	local buf = vim.api.nvim_get_current_buf()
+	local ft = vim.bo[buf].filetype
+	if start(buf, remaps[ft] or vim.treesitter.language.get_lang(ft)) or checked[ft] then
+		return
+	end
+	checked[ft] = true
+
+	-- Slow path (deferred until after the first draw): load nvim-treesitter, which also
+	-- registers its filetype -> language mappings, then install the parser if available
+	vim.schedule(function()
+		if not vim.api.nvim_buf_is_valid(buf) then
+			return
+		end
+		vim.cmd.LoadTreesitter()
+		local ts = require("nvim-treesitter")
+		local rft = remaps[ft] or vim.treesitter.language.get_lang(ft) or ft
+		if start(buf, rft) then
+			return
+		end
+		if not vim.tbl_contains(ts.get_installed(), rft) and vim.tbl_contains(ts.get_available(), rft) then
+			ts.install({ rft })
+		end
+		vim.api.nvim_buf_call(buf, function()
+			pcall(vim.treesitter.start)
+		end)
+	end)
 end, {})
 
 vim.api.nvim_create_autocmd("FileType", {

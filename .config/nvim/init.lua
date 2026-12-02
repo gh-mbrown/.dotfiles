@@ -57,7 +57,8 @@ vim.o.pumborder = "bold"
 vim.o.pumheight = 10
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
-vim.g.loaded_2html_plugfalsein = 1
+vim.g.loaded_2html_plugin = 1
+vim.g.loaded_fzf = 1 -- Arch's /usr/share/vim/vimfiles fzf.vim (mini.pick is used instead)
 vim.g.did_install_default_menus = 1
 vim.g.loaded_gzip = 1
 vim.g.loaded_getscript = 1
@@ -116,6 +117,11 @@ vim.keymap.set("n", "<C-x>", function()
 	return "<C-x>"
 end, { expr = true, desc = "Close Quickfix, Or Default <C-x>" })
 
+-- Remove Neovim's default gr* LSP maps so `gr` (references) isn't treated as a prefix
+for _, lhs in ipairs({ "grr", "gra", "grn", "gri", "grt", "grx" }) do
+	pcall(vim.keymap.del, { "n", "x" }, lhs)
+end
+
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
@@ -148,24 +154,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { desc = "Goto Type Definition", buffer = args.buf })
 		vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "Goto References", buffer = args.buf })
 		vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
-
-		local ok, cmp = pcall(require, "blink.cmp")
-		if ok then
-			local client = vim.lsp.get_client_by_id(args.data.client_id)
-			local capabilities = vim.lsp.protocol.make_client_capabilities()
-			capabilities = vim.tbl_deep_extend("force", capabilities, cmp.get_lsp_capabilities({}, false))
-			capabilities = vim.tbl_deep_extend("force", capabilities, {
-				textDocument = {
-					foldingRange = {
-						dynamicRegistration = false,
-						lineFoldingOnly = true,
-					},
-				},
-			})
-			vim.lsp.config(client.name, {
-				capabilities = capabilities,
-			})
-		end
 	end,
 })
 

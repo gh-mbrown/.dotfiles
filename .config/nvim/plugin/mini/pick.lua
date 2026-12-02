@@ -98,8 +98,8 @@ vim.api.nvim_create_user_command("PickHelp", function()
 end, {})
 
 vim.api.nvim_create_user_command("PickBuffers", function()
-	local pick = require("mini.pick")
 	vim.cmd.PickLoad()
+	local pick = require("mini.pick")
 	vim.cmd.FilesClose()
 	local current_buf = vim.api.nvim_get_current_buf()
 	pick.builtin.buffers({ include_current = false }, {

@@ -36,13 +36,15 @@ vim.api.nvim_create_autocmd("FileType", {
 			return
 		end
 
-		vim.cmd.LspconfigLoad()
-
-		for _, x in ipairs(server) do
-			vim.lsp.enable(x)
-		end
-
 		all_servers[args.match] = nil
+
+		-- Deferred so loading vim.lsp and spawning the server happen after the first draw
+		vim.schedule(function()
+			vim.cmd.LspconfigLoad()
+			for _, x in ipairs(server) do
+				vim.lsp.enable(x)
+			end
+		end)
 	end,
 })
 
