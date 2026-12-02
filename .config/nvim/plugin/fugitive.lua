@@ -14,14 +14,6 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
-vim.api.nvim_create_autocmd("BufLeave", {
-	pattern = "gitcommit",
-	callback = function()
-		local buf = vim.api.nvim_get_current_buf()
-		vim.keymap.del("i", "<C-c><C-c>", { buf = buf })
-	end,
-})
-
 local loaded = false
 vim.api.nvim_create_user_command("FugitiveLoad", function()
 	if loaded then

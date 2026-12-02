@@ -27,5 +27,5 @@ vim.api.nvim_create_user_command("ListPlugins", function()
 end, {})
 
 vim.keymap.set("n", "<leader>xu", "<cmd>UpdatePlugins<CR>", { desc = "Update Plugins" })
-vim.keymap.set("n", "<leader>xc", "<cmd>CleanPlugins<CR>", { desc = "CleanPlugins" })
-vim.keymap.set("n", "<leader>xl", "<cmd>ListPlugins<CR>", { desc = "ListPlugins" })
+vim.keymap.set("n", "<leader>xc", "<cmd>CleanPlugins<CR>", { desc = "Clean Plugins" })
+vim.keymap.set("n", "<leader>xl", "<cmd>ListPlugins<CR>", { desc = "List Plugins" })

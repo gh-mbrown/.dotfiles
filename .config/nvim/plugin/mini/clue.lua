@@ -19,6 +19,11 @@ local triggers = {
 	{ mode = { "n", "x" }, keys = "z" },
 }
 
+local filetypes = {
+	"minifiles",
+	"undotree",
+}
+
 -- Lazy load: buffer-local <nowait> stubs on each trigger key fire instantly (no 'timeoutlen'
 -- wait, even with longer maps like LSP `gd`), load clue, then replay the key into its triggers.
 local stub_group = vim.api.nvim_create_augroup("lazy_mini_clue", {})
@@ -48,6 +53,19 @@ vim.api.nvim_create_user_command("ClueLoad", function()
 	clue.setup({
 		triggers = triggers,
 		clues = {
+			{ mode = "n", keys = "<leader>b", desc = "+Buffers" },
+			{ mode = "n", keys = "<leader>c", desc = "+Code" },
+			{ mode = "n", keys = "<leader>e", desc = "+Hop" },
+			{ mode = "n", keys = "<leader>f", desc = "+Files" },
+			{ mode = "n", keys = "<leader>g", desc = "+Git" },
+			{ mode = "n", keys = "<leader>i", desc = "+Inspect" },
+			{ mode = "n", keys = "<leader>n", desc = "+Notify" },
+			{ mode = "n", keys = "<leader>p", desc = "+Pick" },
+			{ mode = "n", keys = "<leader>r", desc = "+Reload" },
+			{ mode = "n", keys = "<leader>t", desc = "+Treesitter" },
+			{ mode = "n", keys = "<leader>u", desc = "+Undotree" },
+			{ mode = "n", keys = "<leader>w", desc = "+Windows" },
+			{ mode = "n", keys = "<leader>x", desc = "+Plugins" },
 			clue.gen_clues.square_brackets(),
 			clue.gen_clues.builtin_completion(),
 			clue.gen_clues.g(),
@@ -63,14 +81,13 @@ vim.api.nvim_create_user_command("ClueLoad", function()
 
 	-- mini.files buffers are unlisted, so clue skips them by default
 	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-		if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "minifiles" then
+		if vim.api.nvim_buf_is_loaded(buf) and vim.tbl_contains(filetypes, vim.bo[buf].filetype, {}) then
 			clue.ensure_buf_triggers(buf)
 		end
 	end
 	vim.api.nvim_create_autocmd("FileType", {
-		pattern = "minifiles",
+		pattern = "minifiles,undotree",
 		callback = function(ev)
-			-- Scheduled: mini.files creates its buffer maps after setting the filetype
 			vim.schedule(function()
 				if vim.api.nvim_buf_is_valid(ev.buf) then
 					clue.ensure_buf_triggers(ev.buf)
