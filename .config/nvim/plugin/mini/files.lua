@@ -9,8 +9,11 @@ vim.api.nvim_create_autocmd("VimEnter", {
 	once = true,
 	callback = function()
 		vim.schedule(function()
-			local path = vim.api.nvim_buf_get_name(0)
+			local buf = vim.api.nvim_get_current_buf()
+			local path = vim.api.nvim_buf_get_name(buf)
 			if path ~= "" and vim.fn.isdirectory(path) == 1 then
+				vim.bo[buf].bufhidden = "wipe"
+				vim.bo[buf].buflisted = false
 				vim.cmd.FilesOpen(path)
 			end
 		end)

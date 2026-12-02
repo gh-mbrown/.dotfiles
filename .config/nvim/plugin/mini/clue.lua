@@ -22,6 +22,7 @@ local triggers = {
 local filetypes = {
 	"minifiles",
 	"undotree",
+	"query",
 }
 
 -- Lazy load: buffer-local <nowait> stubs on each trigger key fire instantly (no 'timeoutlen'
@@ -86,7 +87,7 @@ vim.api.nvim_create_user_command("ClueLoad", function()
 		end
 	end
 	vim.api.nvim_create_autocmd("FileType", {
-		pattern = "minifiles,undotree",
+		pattern = "minifiles,undotree,query",
 		callback = function(ev)
 			vim.schedule(function()
 				if vim.api.nvim_buf_is_valid(ev.buf) then
