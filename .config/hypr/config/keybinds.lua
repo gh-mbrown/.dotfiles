@@ -17,6 +17,8 @@ hl.bind(mod .. " + T", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("firefox --private-window"))
+hl.bind(mod .. " + D", hl.dsp.exec_cmd("qs ipc call dashboard toggle"))
+hl.bind(mod .. " + C", hl.dsp.exec_cmd("qs ipc call dashboard open calendar"))
 
 for k, d in pairs({
 	H = "l",

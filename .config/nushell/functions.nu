@@ -11,3 +11,9 @@ def --env opam-env [] {
 
   load-env $vars
 }
+
+# Make a directory (with parents) and cd into it
+def --env mkcd [dir: path] {
+  mkdir $dir
+  cd $dir
+}

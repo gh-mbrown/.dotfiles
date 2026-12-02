@@ -10,6 +10,3 @@ $env.FZF_DEFAULT_OPTS = "
 use settings.nu
 zoxide init nushell | save -f $settings.zoxide_path
 fzf --nushell | save -f $settings.fzf_path
-
-mkdir $settings.autoload_dir
-starship init nu | save -f ($settings.autoload_dir | path join "starship.nu")
