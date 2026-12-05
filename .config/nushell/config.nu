@@ -1,9 +1,9 @@
-if (which tmux | is-not-empty) and ($env.TMUX? | is-empty) and ($env.TERM_PROGRAM? != "vscode") {
+if (which tmux | is-not-empty) and ($env.TMUX? | is-empty) and ($env.TERM_PROGRAM? != "vscode") and ($env.INSIDE_EMACS? | is-empty) {
   exec tmux new-session -A -s main
 }
 
 # --- Editing -----------------------------------------------------------------
-$env.config.edit_mode = "vi"
+$env.config.edit_mode = "emacs"
 $env.config.cursor_shape.vi_insert = "block"
 $env.config.cursor_shape.vi_normal = "block"
 $env.config.buffer_editor = "nvim"          # Ctrl+O opens the current line in nvim

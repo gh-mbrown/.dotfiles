@@ -1,4 +1,4 @@
-$env.EDITOR = "nvim"
+$env.EDITOR = "emacsclient -c"
 $env.config.show_banner = false
 $env.FZF_DEFAULT_OPTS = "
 --color=fg:#CDD6F4,header:#F38BA8,info:#CBA6F7,pointer:#F5E0DC
