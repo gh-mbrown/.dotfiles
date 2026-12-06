@@ -3,3 +3,4 @@
 !.tmux/plugins/tpm/**
 .config/nushell/history.txt
 .config/nushell/history.sqlite3*
+.config/emacs/auto-save-list

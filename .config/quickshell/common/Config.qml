@@ -31,7 +31,7 @@ Singleton {
         { name: "Lock",      glyph: "\uf023", color: Theme.blue,     cmd: ["hyprlock"],                      confirm: false },
         { name: "Sleep",     glyph: "\uf186", color: Theme.lavender, cmd: ["systemctl", "suspend"],          confirm: false },
         { name: "Hibernate", glyph: "\uf2dc", color: Theme.sapphire, cmd: ["systemctl", "hibernate"],        confirm: false },
-        { name: "Log out",   glyph: "\uf08b", color: Theme.peach,    cmd: ["hyprctl", "dispatch", "'hl.dsp.exit()'"],   confirm: true },
+        { name: "Log out",   glyph: "\uf08b", color: Theme.peach,    cmd: ["hyprctl", "dispatch", "hl.dsp.exit()"],     confirm: true },
         { name: "Reboot",    glyph: "\uf021", color: Theme.yellow,   cmd: ["systemctl", "reboot"],           confirm: true },
         { name: "Shut down", glyph: "\uf011", color: Theme.red,      cmd: ["systemctl", "poweroff"],         confirm: true }
     ]

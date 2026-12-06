@@ -7,7 +7,6 @@ hl.bind(
 )
 hl.bind(mod .. " + N", hl.dsp.exec_cmd("qs ipc call notifications toggle"))
 
-hl.bind(mod .. " + SHIFT + X", hl.dsp.exec_cmd("systemctl poweroff --now"))
 hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
 -- hl.bind(mod .. " + E", hl.dsp.exec_cmd("dolphin"))
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))

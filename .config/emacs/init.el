@@ -486,6 +486,12 @@ prompt instead: evil must not take over the minibuffer."
   (keymap-set corfu-map "C-y" #'corfu-insert)
   (keymap-set corfu-map "C-e" #'corfu-quit)
   (keymap-set corfu-map "<escape>" #'my/corfu-quit-to-normal)
+  ;; In insert state evil's own keymap outranks corfu-map, where C-y / C-e
+  ;; copy the character above / below the cursor: bind them in corfu's
+  ;; insert-state map too, or that character is typed after the candidate.
+  (evil-define-key* 'insert corfu-map
+    (kbd "C-y") #'corfu-insert
+    (kbd "C-e") #'corfu-quit)
   ;; RET accepts only a candidate you picked; otherwise it is a plain newline.
   (keymap-set corfu-map "RET"
               `(menu-item "" corfu-insert
@@ -1056,7 +1062,7 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
         (switch-to-buffer (completing-read "Terminal: " terms nil t))
       (my/term-here))))
 
-(defvar my/oil-show-hidden nil "Show dotfiles in oil buffers (g.).")
+(defvar my/oil-show-hidden t "Show dotfiles in oil buffers (g. toggles).")
 (defvar my/oil--clipboard nil "Files yanked with yy, and the text yanked with them.")
 
 (defun my/oil--switches ()
@@ -1066,7 +1072,7 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
 (use-package dired
   :ensure nil
   :custom
-  (dired-listing-switches "-lh --group-directories-first")
+  (dired-listing-switches "-lhA --group-directories-first")  ; -A: dotfiles
   (dired-kill-when-opening-new-dired-buffer t)
   (dired-deletion-confirmer #'y-or-n-p)
   (dired-recursive-deletes 'top)
@@ -1260,6 +1266,65 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
   (interactive)
   (when (or (not (buffer-modified-p)) (y-or-n-p "Discard your changes? "))
     (revert-buffer)))
+
+;; Auto-refresh: `global-auto-revert-mode' skips wdired buffers, so files made
+;; outside Emacs (zig init, git checkout, ...) never showed up.  Each oil
+;; buffer watches its directory and reloads itself when it changes, unless it
+;; holds unsaved edits (then gr reloads by hand).
+(defvar-local my/oil--watch nil "File-notify descriptor for this oil buffer.")
+(defvar-local my/oil--refresh-timer nil "Pending auto-refresh of this oil buffer.")
+(put 'my/oil--watch 'permanent-local t)        ; survive dired <-> wdired switches
+(put 'my/oil--refresh-timer 'permanent-local t)
+
+(defun my/oil--auto-refresh (buf)
+  "Reload oil buffer BUF if it has no pending edits."
+  (when (buffer-live-p buf)
+    (with-current-buffer buf
+      (setq my/oil--refresh-timer nil)
+      (when (and (eq major-mode 'wdired-mode) (not (buffer-modified-p)))
+        (let ((inhibit-message t)) (revert-buffer))))))
+
+(defun my/oil--on-change (buf _event)
+  "Schedule a refresh of BUF (debounced: zig init etc. make bursts of events)."
+  (when (buffer-live-p buf)
+    (with-current-buffer buf
+      (when (timerp my/oil--refresh-timer) (cancel-timer my/oil--refresh-timer))
+      (setq my/oil--refresh-timer
+            (run-with-timer 0.3 nil #'my/oil--auto-refresh buf)))))
+
+(defun my/oil--unwatch ()
+  "Stop watching this buffer's directory."
+  (when my/oil--watch
+    (ignore-errors (file-notify-rm-watch my/oil--watch))
+    (setq my/oil--watch nil))
+  (when (timerp my/oil--refresh-timer) (cancel-timer my/oil--refresh-timer)))
+
+(defun my/oil--watch-dir ()
+  "Watch this oil buffer's directory for changes made outside Emacs."
+  (when (and (not my/oil--watch)
+             (stringp dired-directory)
+             (not (file-remote-p dired-directory)))
+    (let ((buf (current-buffer)))
+      (setq my/oil--watch
+            (ignore-errors
+              (file-notify-add-watch (expand-file-name dired-directory) '(change)
+                                     (lambda (ev) (my/oil--on-change buf ev)))))
+      (add-hook 'kill-buffer-hook #'my/oil--unwatch nil t))))
+
+(advice-add 'my/oil--enter :after
+            (lambda (&optional buffer)
+              (with-current-buffer (or buffer (current-buffer))
+                (when (eq major-mode 'wdired-mode) (my/oil--watch-dir)))))
+
+;; Colour the listing as soon as it is (re)built.  Faces normally come from
+;; jit-lock, which only paints text once redisplay reaches it; every refresh
+;; replaces the whole listing, so names could show up uncoloured for a moment.
+;; `wdired-mode-hook' runs on every entry: new directory, reload, after :w.
+(defun my/oil--fontify ()
+  "Apply the dired faces to the whole oil buffer now."
+  (when (bound-and-true-p font-lock-mode)
+    (font-lock-ensure)))
+(add-hook 'wdired-mode-hook #'my/oil--fontify)
 
 (defun my/oil-create ()
   "Create a file, or a directory when the name ends in / (o, O)."
@@ -1529,8 +1594,9 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
   "S" #'consult-eglot-symbols      "symbols (workspace)")
 
 (my/keys my/files-map
-  "f" #'my/oil-here                "dired at file"
-  "p" #'my/oil-project             "dired at project root")
+  "o" #'my/oil-here                "dired at file"
+  "p" #'my/oil-project             "dired at project root"
+  "f" #'find-file                  "find file anywhere")
 
 (my/keys my/window-map
   "s" #'evil-window-split          "split"
