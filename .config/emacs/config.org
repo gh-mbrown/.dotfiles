@@ -32,10 +32,10 @@ The layout mirrors the Neovim config in =../nvim=:
 | =SPC p= | pick (fuzzy finder)      | =SPC f= | files (oil-style dired)     |
 | =SPC w= | windows                  | =SPC c= | code / LSP                  |
 | =SPC g= | git (magit)              | =SPC b= | buffers                     |
-| =SPC t= | tree-sitter              | =SPC u= | undo tree                   |
+| =SPC s= | tree-sitter              | =SPC u= | undo tree                   |
 | =SPC n= | notifications / messages | =SPC i= | inspect                     |
 | =SPC x= | packages                 | =SPC r= | restart                     |
-| =SPC T= | terminal                 |         |                             |
+| =SPC t= | terminal                 | =SPC e= | hop (avy)                   |
 
 Everything Emacs writes (packages, tree-sitter grammars, history, undo,
 native-compiled code) goes to =~/.local/share/emacs/=, so this directory
@@ -830,6 +830,71 @@ workspace symbol search through the language server.
 (use-package consult-eglot :after (consult eglot))
 #+end_src
 
+** Buffer picker: close and rename buffers
+
+| Key       | Where                                          | Action                                      |
+|-----------+------------------------------------------------+---------------------------------------------|
+| =C-x=     | buffer picker (=SPC p b=, terminal picker)     | close the buffer under the cursor           |
+| =SPC b r= | anywhere                                       | rename the current buffer to any name       |
+
+=C-x= is only bound in those two pickers, so it stays the normal =C-x=
+prefix everywhere else.  After closing a buffer the picker reopens with
+the same search text, so several buffers can be closed in a row.  Only
+buffers are closed: on a recent file or bookmark entry =C-x= does nothing.
+
+Renaming is handy for terminals and other buffers with generic names
+(=*eat*<2>=, =index.ts<src>=): give them a name that makes them easy to
+find in the picker.
+
+#+begin_src emacs-lisp
+(defvar-local my/minibuffer-command nil
+  "The command that opened this minibuffer.
+`current-minibuffer-command' only holds it while the minibuffer is set
+up, so it is saved here for commands run from inside the picker.")
+
+(add-hook 'minibuffer-setup-hook
+          (lambda () (setq my/minibuffer-command current-minibuffer-command)))
+
+(defun my/picker-kill-buffer ()
+  "Close the buffer under the cursor in a buffer picker, then reopen the picker."
+  (interactive)
+  (let* ((cand (vertico--candidate))
+         (multi (get-text-property 0 'multi-category cand))
+         (buf (and (eq (car-safe multi) 'buffer) (get-buffer (cdr multi)))))
+    (if (not (buffer-live-p buf))
+        (message "Not a buffer")
+      (let ((cmd my/minibuffer-command)
+            (input (minibuffer-contents-no-properties)))
+        (when (kill-buffer buf)
+          ;; Leave the picker, then open it again with the same input so the
+          ;; closed buffer is gone from the list.
+          (run-at-time 0 nil
+                       (lambda ()
+                         (minibuffer-with-setup-hook
+                             (lambda () (delete-minibuffer-contents) (insert input))
+                           (let ((this-command cmd))
+                             (call-interactively cmd)))))
+          (abort-recursive-edit))))))
+
+(defvar-keymap my/buffer-picker-map
+  :doc "Extra keys in the buffer pickers."
+  "C-x" #'my/picker-kill-buffer)
+
+(consult-customize consult-buffer :keymap my/buffer-picker-map)
+;; my/term-switch gets the same keymap in the terminal section, once it exists.
+
+(defun my/rename-buffer (name)
+  "Rename the current buffer to NAME (SPC b r).
+The prompt starts with the current name.  If another buffer already has
+NAME, a <2>, <3>, ... suffix is added."
+  (interactive
+   (list (read-string "Rename buffer to: " (buffer-name) nil (buffer-name))))
+  (when (string-blank-p name)
+    (user-error "Buffer name cannot be empty"))
+  (rename-buffer name t)
+  (message "Buffer renamed to %s" (buffer-name)))
+#+end_src
+
 ** embark: actions on candidates
 
 | Key   | Where           | Action                                                         |
@@ -1612,16 +1677,17 @@ module).
 The terminal has two modes, as in nvim:
 
 - *Terminal mode* (the status line shows =TERMINAL=): every key goes to
-  the program in the terminal, =ESC= included, so vim, fzf, htop and so on
-  work normally.  This is a separate evil state, =terminal=.
+  the program in the terminal, except =ESC=, which goes to normal mode
+  (use =C-\ ESC= to send a real =ESC= to vim, fzf and so on).  This is a
+  separate evil state, =terminal=.
 - *Normal mode*: the terminal output is an ordinary read-only buffer.
   Move around, search, select and yank with the usual vim keys.  New output
   keeps arriving but doesn't move the cursor.
 
 | Mode     | Key                       | Action                                               |
 |----------+---------------------------+------------------------------------------------------|
-| terminal | =C-\ C-n=                 | go to normal mode                                    |
-| terminal | =ESC=                     | sent to the program (it does /not/ leave terminal mode) |
+| terminal | =ESC= / =C-\ C-n=         | go to normal mode                                    |
+| terminal | =C-\ ESC=                 | send =ESC= to the program                            |
 | terminal | =C-h= =C-j= =C-k= =C-l=   | go to normal mode and move to another window (like vim-tmux-navigator) |
 | terminal | =C-x=                     | close the terminal (nvim: =BufremoveDelete=)         |
 | normal   | =i= =a= =I= =A=           | go to terminal mode, cursor at the prompt            |
@@ -1632,12 +1698,12 @@ New terminals start in terminal mode.  Opening them:
 
 | Key       | Action                                         |
 |-----------+------------------------------------------------|
-| =C-`=     | toggle the terminal panel at the bottom (see [[*Toggling the terminal (C-`)][below]]) |
+| =C-`=     | toggle the terminal in this window (see [[*Toggling the terminal (C-`)][below]]) |
 | =SPC T t= | new terminal in this window                    |
 | =SPC T s= | new terminal in a split below                  |
 | =SPC T v= | new terminal in a split to the right           |
 | =SPC T p= | new terminal at the project root               |
-| =SPC T b= | switch to an open terminal                     |
+| =SPC T b= | pick an open terminal (also =SPC p t=)         |
 
 The shell is your login shell (=$SHELL=).  When the shell exits, its
 terminal buffer is closed.  eat sets =INSIDE_EMACS=, and nushell's
@@ -1737,9 +1803,8 @@ C-\\ C-n returns to normal state."
     (kill-buffer)))
 
 (defun my/term-send-escape ()
-  "Send ESC to the program in the terminal.
-In a graphical frame the ESC key arrives as <escape>, which the global map
-binds to `keyboard-quit', so it has to be passed on explicitly."
+  "Send ESC to the program in the terminal (C-\\ ESC).
+ESC on its own leaves terminal mode, as in an nvim `tnoremap <Esc> <C-\\><C-n>'."
   (interactive)
   (eat-term-send-string eat-terminal "\e"))
 
@@ -1751,7 +1816,8 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
     (windmove-do-window-select dir)))
 
 (keymap-set evil-terminal-state-map "C-\\ C-n" #'my/term-normal)
-(keymap-set evil-terminal-state-map "<escape>" #'my/term-send-escape)
+(keymap-set evil-terminal-state-map "<escape>" #'my/term-normal)
+(keymap-set evil-terminal-state-map "C-\\ <escape>" #'my/term-send-escape)
 (keymap-set evil-terminal-state-map "C-h" (my/term-windmove 'left))
 (keymap-set evil-terminal-state-map "C-j" (my/term-windmove 'down))
 (keymap-set evil-terminal-state-map "C-k" (my/term-windmove 'up))
@@ -1761,56 +1827,42 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
 
 ** Toggling the terminal (C-`)
 
-=C-`= works like a toggleterm / VS Code terminal panel, from any mode
-(normal, insert, or inside the terminal itself):
+=C-`= flips the current window between your buffer and a terminal, from
+any mode (normal, insert, or inside the terminal itself):
 
-- *No terminal visible*: the most recently used terminal opens in a panel
-  at the bottom of the frame (30% of its height), selected and in terminal
-  mode.  If no terminal exists yet, a new one is started in the current
-  buffer's directory.
-- *A terminal is visible*: its window is closed and you return to the
-  window you came from.  The terminal keeps running in the background, so
-  the next =C-`= brings it back as you left it.  If the terminal is the
-  only window, the window shows the previous buffer instead.
+- *This window isn't showing a terminal*: the most recently used terminal
+  takes over the whole window, in terminal mode.  If no terminal exists
+  yet, a new one is started in the current buffer's directory.
+- *This window is showing a terminal*: the buffer you came from comes
+  back.  The terminal keeps running in the background, so the next =C-`=
+  brings it back as you left it.
 
 =C-`= only exists in graphical frames: text terminals can't send it.
 
 #+begin_src emacs-lisp
-(defvar my/term-toggle-height 0.3
-  "Height of the toggled terminal panel, as a fraction of the frame.")
-
-(defvar my/term--return-window nil
-  "The window that was selected before the terminal panel was shown.")
+(defvar-local my/term--return-buffer nil
+  "In a terminal shown by `my/term-toggle': the buffer it replaced.")
 
 (defun my/term--buffers ()
   "Live terminal buffers, most recently used first."
   (seq-filter (lambda (b) (eq (buffer-local-value 'major-mode b) 'eat-mode))
               (buffer-list)))
 
-(defun my/term--visible-window ()
-  "A window in this frame showing a terminal, preferring the selected one."
-  (seq-find (lambda (w) (eq (buffer-local-value 'major-mode (window-buffer w)) 'eat-mode))
-            (cons (selected-window) (window-list nil 'no-minibuf))))
-
 (defun my/term-toggle ()
-  "Show or hide the terminal panel at the bottom of the frame (C-`)."
+  "Show a terminal in this window, or go back to the buffer it replaced (C-`)."
   (interactive)
-  (if-let* ((win (my/term--visible-window)))
-      ;; Hide it.
-      (progn
-        (if (window-deletable-p win)
-            (delete-window win)
-          (switch-to-prev-buffer win 'bury))
-        (when (window-live-p my/term--return-window)
-          (select-window my/term--return-window)))
-    ;; Show the last terminal, or start one.
-    (setq my/term--return-window (selected-window))
-    (let* ((buffer (or (car (my/term--buffers))
-                       (save-window-excursion (eat nil t))))
-           (win (display-buffer buffer
-                                `((display-buffer-at-bottom)
-                                  (window-height . ,my/term-toggle-height)))))
-      (select-window win)
+  (if (derived-mode-p 'eat-mode)
+      ;; Hide it: back to the buffer we came from.
+      (let ((back my/term--return-buffer))
+        (if (and (buffer-live-p back) (not (eq back (current-buffer))))
+            (switch-to-buffer back)
+          (switch-to-prev-buffer nil 'bury)))
+    ;; Show the last terminal, or start one, in this window.
+    (let ((origin (current-buffer))
+          (buffer (or (car (my/term--buffers))
+                      (save-window-excursion (eat nil t)))))
+      (switch-to-buffer buffer)
+      (setq my/term--return-buffer origin)
       (if (evil-terminal-state-p)
           (my/term--enter)
         (evil-terminal-state)))))
@@ -1848,15 +1900,29 @@ current buffer's directory unless stated otherwise.
   (let ((default-directory (my/project-root)))
     (my/term-here)))
 
+(defvar my/consult-source-terminal
+  `( :name     "Terminal"
+     :narrow   ?t
+     :category buffer
+     :face     consult-buffer
+     :history  buffer-name-history
+     :state    ,#'consult--buffer-state
+     :items    ,(lambda () (consult--buffer-query :mode 'eat-mode
+                                                  :sort 'visibility
+                                                  :as #'consult--buffer-pair)))
+  "`consult-buffer' source listing only terminal buffers.")
+
 (defun my/term-switch ()
-  "Switch to an open terminal."
+  "Pick an open terminal, with preview (SPC p t, SPC T b).
+Starts a new terminal when none is open."
   (interactive)
-  (let ((terms (mapcar #'buffer-name
-                       (seq-filter (lambda (b) (eq (buffer-local-value 'major-mode b) 'eat-mode))
-                                   (buffer-list)))))
-    (if terms
-        (switch-to-buffer (completing-read "Terminal: " terms nil t))
-      (my/term-here))))
+  (if (my/term--buffers)
+      (consult-buffer (list my/consult-source-terminal))
+    (my/term-here)))
+
+;; C-x in this picker closes the terminal under the cursor (see the buffer
+;; picker section).
+(consult-customize my/term-switch :keymap my/buffer-picker-map)
 #+end_src
 
 * Oil-style dired
@@ -2460,6 +2526,46 @@ right away.  The new configuration is used after a restart (=SPC r r=).
           (lambda () (add-hook 'after-save-hook #'my/tangle-config nil t)))
 #+end_src
 
+* Hop: avy
+
+The Emacs counterpart of hop.nvim: label jump targets in the current
+window, type a label to jump there.  Same keys as nvim (=SPC e=):
+
+| Key       | Jump to                                       | hop.nvim command |
+|-----------+-----------------------------------------------+------------------|
+| =SPC e w= | the start of a word                           | =HopBegWord=     |
+| =SPC e e= | the end of a word                             | =HopEndWord=     |
+| =SPC e m= | the middle of a word                          | =HopMidWord=     |
+| =SPC e p= | a match of a pattern (type it, then pause)    | =HopPatternM=    |
+
+Like hop's default, only the current window is labelled.
+
+#+begin_src emacs-lisp
+(use-package avy
+  :commands (avy-goto-word-0 avy-goto-char-timer avy-jump avy-process)
+  :custom
+  (avy-all-windows nil)                 ; hop: multi_windows = false
+  (avy-timeout-seconds 0.6))            ; pause before the pattern is used
+
+(defun my/hop-end-word ()
+  "Jump to the last character of a word (HopEndWord)."
+  (interactive)
+  (require 'avy)
+  (avy-with my/hop-end-word
+    (avy-jump "\\w\\>")))
+
+(defun my/hop-mid-word ()
+  "Jump to the middle of a word (HopMidWord)."
+  (interactive)
+  (require 'avy)
+  (avy-with my/hop-mid-word
+    (avy-process
+     (mapcar (pcase-lambda (`((,beg . ,end) . ,win))
+               (let ((mid (+ beg (/ (- end beg) 2))))
+                 (cons (cons mid (1+ mid)) win)))
+             (avy--regex-candidates "\\<\\w+\\>")))))
+#+end_src
+
 * Leader bindings
 
 ** Helper commands
@@ -2497,6 +2603,7 @@ One keymap per leader group.  which-key shows each as =+name=.
 (defvar-keymap my/packages-map)
 (defvar-keymap my/reload-map)
 (defvar-keymap my/term-map)
+(defvar-keymap my/hop-map)
 
 (my/keys my/leader-map
   "SPC" #'execute-extended-command "M-x"
@@ -2508,8 +2615,9 @@ One keymap per leader group.  which-key shows each as =+name=.
   "c"   my/code-map                "+code"
   "g"   my/git-map                 "+git"
   "b"   my/buffer-map              "+buffers"
-  "t"   my/ts-map                  "+treesitter"
-  "T"   my/term-map                "+terminal"
+  "s"   my/ts-map                  "+treesitter"
+  "t"   my/term-map                "+terminal"
+  "e"   my/hop-map                 "+hop"
   "u"   my/undo-map                "+undotree"
   "n"   my/notify-map              "+notify"
   "i"   my/inspect-map             "+inspect"
@@ -2527,6 +2635,7 @@ One keymap per leader group.  which-key shows each as =+name=.
     "g" #'consult-ripgrep            "live grep"
     "l" #'consult-line               "lines in buffer"
     "b" #'consult-buffer             "buffers"
+    "t" #'my/term-switch             "terminals"
     "r" #'consult-recent-file        "recent files"
     "h" #'describe-symbol            "help"
     "v" #'describe-variable          "help: variable"
@@ -2601,10 +2710,11 @@ One keymap per leader group.  which-key shows each as =+name=.
   "d" #'kill-current-buffer        "delete buffer"
   "w" #'kill-buffer-and-window     "wipe buffer + window"
   "n" #'next-buffer                "next buffer"
-  "p" #'previous-buffer            "previous buffer")
+  "p" #'previous-buffer            "previous buffer"
+  "r" #'my/rename-buffer           "rename buffer")
 #+end_src
 
-** =SPC t=: tree-sitter
+** =SPC s=: tree-sitter
 
 #+begin_src emacs-lisp
 (my/keys my/ts-map
@@ -2614,17 +2724,29 @@ One keymap per leader group.  which-key shows each as =+name=.
   "i" #'treesit-inspect-mode       "inspect node")
 #+end_src
 
-** =SPC T=: terminal
+** =SPC t=: terminal
 
 See [[*Terminal (nvim-style)][Terminal (nvim-style)]].
 
 #+begin_src emacs-lisp
 (my/keys my/term-map
-  "t" #'my/term-here               "terminal here"
+  "n" #'my/term-here               "terminal here"
   "s" #'my/term-split              "terminal split below"
   "v" #'my/term-vsplit             "terminal split right"
   "p" #'my/term-project            "terminal at project root"
-  "b" #'my/term-switch             "switch terminal")
+  "b" #'my/term-switch             "pick terminal")
+#+end_src
+
+** =SPC e=: hop
+
+See [[*Hop: avy][Hop: avy]].
+
+#+begin_src emacs-lisp
+(my/keys my/hop-map
+  "w" #'avy-goto-word-0            "hop beginning word"
+  "p" #'avy-goto-char-timer        "hop pattern"
+  "e" #'my/hop-end-word            "hop end word"
+  "m" #'my/hop-mid-word            "hop middle word")
 #+end_src
 
 ** =SPC u=, =SPC n=, =SPC i=, =SPC r=, =SPC x=
@@ -2644,9 +2766,13 @@ The Emacs counterpart of the nushell =opam-env= command: it runs
 =opam env --sexp= and sets every variable it prints (=PATH=,
 =OPAM_SWITCH_PREFIX=, =CAML_LD_LIBRARY_PATH=, ...) in Emacs, then rebuilds
 =exec-path= from the new =PATH=.  Programs started afterwards (=ocamllsp=,
-=ocamlformat=, new terminals) see the opam switch.  Language servers that
-are already running keep their old environment: restart them with
-=M-x eglot-reconnect=.
+=ocamlformat=, new terminals) see the opam switch.
+
+If the current buffer is an OCaml buffer it is then reloaded so it picks up
+the switch: a running =ocamllsp= is restarted (=eglot-reconnect=, which
+reattaches every buffer it was serving), otherwise the major mode is
+re-run (like nvim's =:e=), which starts =ocamllsp= now that it is on
+=PATH=.
 
 #+begin_src emacs-lisp
 (defun my/opam-env ()
@@ -2663,7 +2789,16 @@ are already running keep their old environment: restart them with
       (setenv name value))
     (setq exec-path (append (parse-colon-path (getenv "PATH"))
                             (list exec-directory)))
+    (my/opam-reload-buffer)
     (message "opam env loaded: %s" (or (getenv "OPAM_SWITCH_PREFIX") "?"))))
+
+(defun my/opam-reload-buffer ()
+  "Reload the current OCaml buffer so it uses the newly loaded opam switch."
+  (when (derived-mode-p 'neocaml-base-mode)
+    (if-let* ((server (and (fboundp 'eglot-current-server)
+                           (eglot-current-server))))
+        (eglot-reconnect server)
+      (normal-mode))))
 
 (my/keys my/packages-map
   "u" #'package-upgrade-all        "upgrade"

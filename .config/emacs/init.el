@@ -385,6 +385,53 @@ A DEFINITION that is a keymap becomes a which-key group."
 
 (use-package consult-eglot :after (consult eglot))
 
+(defvar-local my/minibuffer-command nil
+  "The command that opened this minibuffer.
+`current-minibuffer-command' only holds it while the minibuffer is set
+up, so it is saved here for commands run from inside the picker.")
+
+(add-hook 'minibuffer-setup-hook
+          (lambda () (setq my/minibuffer-command current-minibuffer-command)))
+
+(defun my/picker-kill-buffer ()
+  "Close the buffer under the cursor in a buffer picker, then reopen the picker."
+  (interactive)
+  (let* ((cand (vertico--candidate))
+         (multi (get-text-property 0 'multi-category cand))
+         (buf (and (eq (car-safe multi) 'buffer) (get-buffer (cdr multi)))))
+    (if (not (buffer-live-p buf))
+        (message "Not a buffer")
+      (let ((cmd my/minibuffer-command)
+            (input (minibuffer-contents-no-properties)))
+        (when (kill-buffer buf)
+          ;; Leave the picker, then open it again with the same input so the
+          ;; closed buffer is gone from the list.
+          (run-at-time 0 nil
+                       (lambda ()
+                         (minibuffer-with-setup-hook
+                             (lambda () (delete-minibuffer-contents) (insert input))
+                           (let ((this-command cmd))
+                             (call-interactively cmd)))))
+          (abort-recursive-edit))))))
+
+(defvar-keymap my/buffer-picker-map
+  :doc "Extra keys in the buffer pickers."
+  "C-x" #'my/picker-kill-buffer)
+
+(consult-customize consult-buffer :keymap my/buffer-picker-map)
+;; my/term-switch gets the same keymap in the terminal section, once it exists.
+
+(defun my/rename-buffer (name)
+  "Rename the current buffer to NAME (SPC b r).
+The prompt starts with the current name.  If another buffer already has
+NAME, a <2>, <3>, ... suffix is added."
+  (interactive
+   (list (read-string "Rename buffer to: " (buffer-name) nil (buffer-name))))
+  (when (string-blank-p name)
+    (user-error "Buffer name cannot be empty"))
+  (rename-buffer name t)
+  (message "Buffer renamed to %s" (buffer-name)))
+
 (use-package embark
   :demand t
   :bind (("C-." . embark-act)
@@ -966,9 +1013,8 @@ C-\\ C-n returns to normal state."
     (kill-buffer)))
 
 (defun my/term-send-escape ()
-  "Send ESC to the program in the terminal.
-In a graphical frame the ESC key arrives as <escape>, which the global map
-binds to `keyboard-quit', so it has to be passed on explicitly."
+  "Send ESC to the program in the terminal (C-\\ ESC).
+ESC on its own leaves terminal mode, as in an nvim `tnoremap <Esc> <C-\\><C-n>'."
   (interactive)
   (eat-term-send-string eat-terminal "\e"))
 
@@ -980,48 +1026,37 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
     (windmove-do-window-select dir)))
 
 (keymap-set evil-terminal-state-map "C-\\ C-n" #'my/term-normal)
-(keymap-set evil-terminal-state-map "<escape>" #'my/term-send-escape)
+(keymap-set evil-terminal-state-map "<escape>" #'my/term-normal)
+(keymap-set evil-terminal-state-map "C-\\ <escape>" #'my/term-send-escape)
 (keymap-set evil-terminal-state-map "C-h" (my/term-windmove 'left))
 (keymap-set evil-terminal-state-map "C-j" (my/term-windmove 'down))
 (keymap-set evil-terminal-state-map "C-k" (my/term-windmove 'up))
 (keymap-set evil-terminal-state-map "C-l" (my/term-windmove 'right))
 (keymap-set evil-terminal-state-map "C-x" #'my/term-kill)
 
-(defvar my/term-toggle-height 0.3
-  "Height of the toggled terminal panel, as a fraction of the frame.")
-
-(defvar my/term--return-window nil
-  "The window that was selected before the terminal panel was shown.")
+(defvar-local my/term--return-buffer nil
+  "In a terminal shown by `my/term-toggle': the buffer it replaced.")
 
 (defun my/term--buffers ()
   "Live terminal buffers, most recently used first."
   (seq-filter (lambda (b) (eq (buffer-local-value 'major-mode b) 'eat-mode))
               (buffer-list)))
 
-(defun my/term--visible-window ()
-  "A window in this frame showing a terminal, preferring the selected one."
-  (seq-find (lambda (w) (eq (buffer-local-value 'major-mode (window-buffer w)) 'eat-mode))
-            (cons (selected-window) (window-list nil 'no-minibuf))))
-
 (defun my/term-toggle ()
-  "Show or hide the terminal panel at the bottom of the frame (C-`)."
+  "Show a terminal in this window, or go back to the buffer it replaced (C-`)."
   (interactive)
-  (if-let* ((win (my/term--visible-window)))
-      ;; Hide it.
-      (progn
-        (if (window-deletable-p win)
-            (delete-window win)
-          (switch-to-prev-buffer win 'bury))
-        (when (window-live-p my/term--return-window)
-          (select-window my/term--return-window)))
-    ;; Show the last terminal, or start one.
-    (setq my/term--return-window (selected-window))
-    (let* ((buffer (or (car (my/term--buffers))
-                       (save-window-excursion (eat nil t))))
-           (win (display-buffer buffer
-                                `((display-buffer-at-bottom)
-                                  (window-height . ,my/term-toggle-height)))))
-      (select-window win)
+  (if (derived-mode-p 'eat-mode)
+      ;; Hide it: back to the buffer we came from.
+      (let ((back my/term--return-buffer))
+        (if (and (buffer-live-p back) (not (eq back (current-buffer))))
+            (switch-to-buffer back)
+          (switch-to-prev-buffer nil 'bury)))
+    ;; Show the last terminal, or start one, in this window.
+    (let ((origin (current-buffer))
+          (buffer (or (car (my/term--buffers))
+                      (save-window-excursion (eat nil t)))))
+      (switch-to-buffer buffer)
+      (setq my/term--return-buffer origin)
       (if (evil-terminal-state-p)
           (my/term--enter)
         (evil-terminal-state)))))
@@ -1052,15 +1087,29 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
   (let ((default-directory (my/project-root)))
     (my/term-here)))
 
+(defvar my/consult-source-terminal
+  `( :name     "Terminal"
+     :narrow   ?t
+     :category buffer
+     :face     consult-buffer
+     :history  buffer-name-history
+     :state    ,#'consult--buffer-state
+     :items    ,(lambda () (consult--buffer-query :mode 'eat-mode
+                                                  :sort 'visibility
+                                                  :as #'consult--buffer-pair)))
+  "`consult-buffer' source listing only terminal buffers.")
+
 (defun my/term-switch ()
-  "Switch to an open terminal."
+  "Pick an open terminal, with preview (SPC p t, SPC T b).
+Starts a new terminal when none is open."
   (interactive)
-  (let ((terms (mapcar #'buffer-name
-                       (seq-filter (lambda (b) (eq (buffer-local-value 'major-mode b) 'eat-mode))
-                                   (buffer-list)))))
-    (if terms
-        (switch-to-buffer (completing-read "Terminal: " terms nil t))
-      (my/term-here))))
+  (if (my/term--buffers)
+      (consult-buffer (list my/consult-source-terminal))
+    (my/term-here)))
+
+;; C-x in this picker closes the terminal under the cursor (see the buffer
+;; picker section).
+(consult-customize my/term-switch :keymap my/buffer-picker-map)
 
 (defvar my/oil-show-hidden t "Show dotfiles in oil buffers (g. toggles).")
 (defvar my/oil--clipboard nil "Files yanked with yy, and the text yanked with them.")
@@ -1526,6 +1575,30 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
 (add-hook 'org-mode-hook
           (lambda () (add-hook 'after-save-hook #'my/tangle-config nil t)))
 
+(use-package avy
+  :commands (avy-goto-word-0 avy-goto-char-timer avy-jump avy-process)
+  :custom
+  (avy-all-windows nil)                 ; hop: multi_windows = false
+  (avy-timeout-seconds 0.6))            ; pause before the pattern is used
+
+(defun my/hop-end-word ()
+  "Jump to the last character of a word (HopEndWord)."
+  (interactive)
+  (require 'avy)
+  (avy-with my/hop-end-word
+    (avy-jump "\\w\\>")))
+
+(defun my/hop-mid-word ()
+  "Jump to the middle of a word (HopMidWord)."
+  (interactive)
+  (require 'avy)
+  (avy-with my/hop-mid-word
+    (avy-process
+     (mapcar (pcase-lambda (`((,beg . ,end) . ,win))
+               (let ((mid (+ beg (/ (- end beg) 2))))
+                 (cons (cons mid (1+ mid)) win)))
+             (avy--regex-candidates "\\<\\w+\\>")))))
+
 (defun my/list-packages ()
   "Show the active packages (nvim: ListPlugins)."
   (interactive)
@@ -1552,6 +1625,7 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
 (defvar-keymap my/packages-map)
 (defvar-keymap my/reload-map)
 (defvar-keymap my/term-map)
+(defvar-keymap my/hop-map)
 
 (my/keys my/leader-map
   "SPC" #'execute-extended-command "M-x"
@@ -1563,8 +1637,9 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
   "c"   my/code-map                "+code"
   "g"   my/git-map                 "+git"
   "b"   my/buffer-map              "+buffers"
-  "t"   my/ts-map                  "+treesitter"
-  "T"   my/term-map                "+terminal"
+  "s"   my/ts-map                  "+treesitter"
+  "t"   my/term-map                "+terminal"
+  "e"   my/hop-map                 "+hop"
   "u"   my/undo-map                "+undotree"
   "n"   my/notify-map              "+notify"
   "i"   my/inspect-map             "+inspect"
@@ -1578,6 +1653,7 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
   "g" #'consult-ripgrep            "live grep"
   "l" #'consult-line               "lines in buffer"
   "b" #'consult-buffer             "buffers"
+  "t" #'my/term-switch             "terminals"
   "r" #'consult-recent-file        "recent files"
   "h" #'describe-symbol            "help"
   "v" #'describe-variable          "help: variable"
@@ -1632,7 +1708,8 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
   "d" #'kill-current-buffer        "delete buffer"
   "w" #'kill-buffer-and-window     "wipe buffer + window"
   "n" #'next-buffer                "next buffer"
-  "p" #'previous-buffer            "previous buffer")
+  "p" #'previous-buffer            "previous buffer"
+  "r" #'my/rename-buffer           "rename buffer")
 
 (my/keys my/ts-map
   "l" #'my/ts-list                 "list grammars"
@@ -1641,11 +1718,17 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
   "i" #'treesit-inspect-mode       "inspect node")
 
 (my/keys my/term-map
-  "t" #'my/term-here               "terminal here"
+  "n" #'my/term-here               "terminal here"
   "s" #'my/term-split              "terminal split below"
   "v" #'my/term-vsplit             "terminal split right"
   "p" #'my/term-project            "terminal at project root"
-  "b" #'my/term-switch             "switch terminal")
+  "b" #'my/term-switch             "pick terminal")
+
+(my/keys my/hop-map
+  "w" #'avy-goto-word-0            "hop beginning word"
+  "p" #'avy-goto-char-timer        "hop pattern"
+  "e" #'my/hop-end-word            "hop end word"
+  "m" #'my/hop-mid-word            "hop middle word")
 
 (my/keys my/undo-map    "u" #'vundo                    "undo tree")
 (my/keys my/notify-map  "h" #'view-echo-area-messages  "message history")
@@ -1668,7 +1751,16 @@ binds to `keyboard-quit', so it has to be passed on explicitly."
       (setenv name value))
     (setq exec-path (append (parse-colon-path (getenv "PATH"))
                             (list exec-directory)))
+    (my/opam-reload-buffer)
     (message "opam env loaded: %s" (or (getenv "OPAM_SWITCH_PREFIX") "?"))))
+
+(defun my/opam-reload-buffer ()
+  "Reload the current OCaml buffer so it uses the newly loaded opam switch."
+  (when (derived-mode-p 'neocaml-base-mode)
+    (if-let* ((server (and (fboundp 'eglot-current-server)
+                           (eglot-current-server))))
+        (eglot-reconnect server)
+      (normal-mode))))
 
 (my/keys my/packages-map
   "u" #'package-upgrade-all        "upgrade"
