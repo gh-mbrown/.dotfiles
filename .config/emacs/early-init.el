@@ -6,6 +6,22 @@
 (setq gc-cons-threshold most-positive-fixnum
       gc-cons-percentage 0.6)
 
+(defconst my/windows-p (eq system-type 'windows-nt)
+  "Non-nil when Emacs runs on Windows.")
+
+(defconst my/data-home
+  (file-name-as-directory
+   (expand-file-name
+    (if my/windows-p
+        (or (getenv "LOCALAPPDATA") "~/AppData/Local")
+      (or (getenv "XDG_DATA_HOME") "~/.local/share"))))
+  "Per-user data directory: XDG data home on Linux, LOCALAPPDATA on Windows.")
+
+(defconst my/user-home
+  (file-name-as-directory
+   (expand-file-name (or (and my/windows-p (getenv "USERPROFILE")) "~")))
+  "The user's home directory (the profile folder on Windows).")
+
 (defconst my/config-dir user-emacs-directory
   "The directory holding config.org, init.el and early-init.el.")
 
@@ -17,13 +33,30 @@
       (org-babel-tangle-file org))
     (message "config.org changed: tangled it again")))
 
-(setq user-emacs-directory
-      (expand-file-name "emacs/" (or (getenv "XDG_DATA_HOME") "~/.local/share/")))
+(defvar my/file-name-handler-alist file-name-handler-alist
+  "`file-name-handler-alist' as it was before startup.")
+(setq file-name-handler-alist
+      (delq nil (list (rassq 'jka-compr-handler my/file-name-handler-alist))))
+(add-hook 'after-init-hook
+          (lambda ()
+            ;; Keep handlers that packages added during init.
+            (setq file-name-handler-alist
+                  (delete-dups (append file-name-handler-alist
+                                       my/file-name-handler-alist))))
+          100)
+
+(setq user-emacs-directory (expand-file-name "emacs/" my/data-home))
 (make-directory user-emacs-directory t)
 (setq package-user-dir (expand-file-name "elpa" user-emacs-directory))
 (when (fboundp 'startup-redirect-eln-cache)
   (startup-redirect-eln-cache (expand-file-name "eln-cache/" user-emacs-directory)))
 
+(setq package-quickstart t
+      package-quickstart-file (expand-file-name "package-quickstart.el" user-emacs-directory))
+(when (and (file-exists-p package-quickstart-file)
+           (file-newer-than-file-p package-user-dir package-quickstart-file))
+  (delete-file package-quickstart-file)
+  (delete-file (concat package-quickstart-file "c")))
 (setq package-enable-at-startup t
       native-comp-async-report-warnings-errors 'silent
       native-comp-jit-compilation t
@@ -36,8 +69,9 @@
         (horizontal-scroll-bars . nil)
         (internal-border-width . 0)
         (background-color . "#1e1e2e")
-        (foreground-color . "#cdd6f4")
-        (font . "JetBrainsMono Nerd Font-12")))
+        (foreground-color . "#cdd6f4")))
+(unless my/windows-p
+  (push '(font . "JetBrainsMono Nerd Font-12") default-frame-alist))
 
 (setq menu-bar-mode nil
       tool-bar-mode nil

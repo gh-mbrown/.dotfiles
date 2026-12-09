@@ -38,8 +38,12 @@ The layout mirrors the Neovim config in =../nvim=:
 | =SPC t= | terminal                 | =SPC e= | hop (avy)                   |
 
 Everything Emacs writes (packages, tree-sitter grammars, history, undo,
-native-compiled code) goes to =~/.local/share/emacs/=, so this directory
-(in the dotfiles repo) contains only configuration.
+native-compiled code) goes to =~/.local/share/emacs/= (=%LOCALAPPDATA%\emacs\=
+on Windows), so this directory (in the dotfiles repo) contains only
+configuration.
+
+The same files work on Linux and Windows without changes; see [[*Linux or Windows][Linux or
+Windows]] for what differs.
 
 * Early init
 :PROPERTIES:
@@ -68,6 +72,42 @@ allocates a lot, so collection is put off until init is done.  The
 #+begin_src emacs-lisp
 (setq gc-cons-threshold most-positive-fixnum
       gc-cons-percentage 0.6)
+#+end_src
+
+** Linux or Windows
+
+The same files run unchanged on Linux and Windows.  Everything that differs
+tests =my/windows-p=; the main differences are:
+
+| Linux                                  | Windows                                           |
+|----------------------------------------+---------------------------------------------------|
+| state in =~/.local/share/emacs/=       | state in =%LOCALAPPDATA%\emacs\= (not roaming)    |
+| tree-sitter modes, grammars built      | tree-sitter off; classic major modes instead      |
+| eat terminal (=C-`=, =SPC t=)          | no terminal                                       |
+| subprocess shell =/bin/sh=             | Emacs' own =cmdproxy.exe=                         |
+|                                        | pipe and file-attribute tuning, fewer git calls   |
+
+=my/data-home= is the per-user data directory (=$XDG_DATA_HOME= or
+=~/.local/share= on Linux, =%LOCALAPPDATA%= on Windows), and =my/user-home=
+the user's home (=%USERPROFILE%= on Windows: there Emacs' =~= is =%HOME%= or
+=%APPDATA%=, not the profile folder where =.dotnet= and friends live).
+
+#+begin_src emacs-lisp
+(defconst my/windows-p (eq system-type 'windows-nt)
+  "Non-nil when Emacs runs on Windows.")
+
+(defconst my/data-home
+  (file-name-as-directory
+   (expand-file-name
+    (if my/windows-p
+        (or (getenv "LOCALAPPDATA") "~/AppData/Local")
+      (or (getenv "XDG_DATA_HOME") "~/.local/share"))))
+  "Per-user data directory: XDG data home on Linux, LOCALAPPDATA on Windows.")
+
+(defconst my/user-home
+  (file-name-as-directory
+   (expand-file-name (or (and my/windows-p (getenv "USERPROFILE")) "~")))
+  "The user's home directory (the profile folder on Windows).")
 #+end_src
 
 ** Keep state out of the dotfiles directory
@@ -102,14 +142,36 @@ startup fast.
     (message "config.org changed: tangled it again")))
 #+end_src
 
+** No file name handlers during startup
+
+Every file Emacs loads during startup is first matched against
+=file-name-handler-alist= (TRAMP, compressed files, ...), which is
+measurable with hundreds of files, and more so on Windows' slower file
+system.  Startup runs with only the handler for compressed =.el.gz= files;
+the full list is back before files from the command line are opened.
+
+#+begin_src emacs-lisp
+(defvar my/file-name-handler-alist file-name-handler-alist
+  "`file-name-handler-alist' as it was before startup.")
+(setq file-name-handler-alist
+      (delq nil (list (rassq 'jka-compr-handler my/file-name-handler-alist))))
+(add-hook 'after-init-hook
+          (lambda ()
+            ;; Keep handlers that packages added during init.
+            (setq file-name-handler-alist
+                  (delete-dups (append file-name-handler-alist
+                                       my/file-name-handler-alist))))
+          100)
+#+end_src
+
 ** Where state goes
 
 Packages go to =elpa/= and native-compiled code to =eln-cache/=, both
-under the redirected =user-emacs-directory=.
+under the redirected =user-emacs-directory=: =~/.local/share/emacs/= on
+Linux, =%LOCALAPPDATA%\emacs\= on Windows (see [[*Linux or Windows][Linux or Windows]]).
 
 #+begin_src emacs-lisp
-(setq user-emacs-directory
-      (expand-file-name "emacs/" (or (getenv "XDG_DATA_HOME") "~/.local/share/")))
+(setq user-emacs-directory (expand-file-name "emacs/" my/data-home))
 (make-directory user-emacs-directory t)
 (setq package-user-dir (expand-file-name "elpa" user-emacs-directory))
 (when (fboundp 'startup-redirect-eln-cache)
@@ -122,8 +184,21 @@ under the redirected =user-emacs-directory=.
 - Native compilation runs in the background (JIT) and its warnings are
   not shown.
 - =load-prefer-newer=: load a =.el= file over a stale compiled =.elc=.
+- =package-quickstart=: activate every package from one pre-built file
+  instead of reading each package's autoloads at startup.  package.el
+  rebuilds it whenever a package is installed, upgraded or removed.  If
+  =elpa/= changed some other way (a copy, a sync, or packages installed
+  while quickstart was off), the file is older than =elpa/=: it is
+  deleted, startup activates packages the slow way once, and
+  [[*Rebuild the package quickstart file][Rebuild the package quickstart file]] writes a new one.
 
 #+begin_src emacs-lisp
+(setq package-quickstart t
+      package-quickstart-file (expand-file-name "package-quickstart.el" user-emacs-directory))
+(when (and (file-exists-p package-quickstart-file)
+           (file-newer-than-file-p package-user-dir package-quickstart-file))
+  (delete-file package-quickstart-file)
+  (delete-file (concat package-quickstart-file "c")))
 (setq package-enable-at-startup t
       native-comp-async-report-warnings-errors 'silent
       native-comp-jit-compilation t
@@ -141,7 +216,10 @@ appears with the default look:
   make it see-through again, add =(alpha-background . 70)= to the list
   (70 = 70% opaque).
 - The text color and font are given too, so the first frame is drawn
-  correctly before the theme loads (no white flash).
+  correctly before the theme loads (no white flash).  On Windows the font
+  is left out: the Nerd Font is registered under different family names
+  there (=JetBrainsMono NF=, ...), and [[*Theme, font and icons][Theme, font and icons]] picks
+  whichever one is installed.
 
 #+begin_src emacs-lisp
 (setq default-frame-alist
@@ -151,8 +229,9 @@ appears with the default look:
         (horizontal-scroll-bars . nil)
         (internal-border-width . 0)
         (background-color . "#1e1e2e")
-        (foreground-color . "#cdd6f4")
-        (font . "JetBrainsMono Nerd Font-12")))
+        (foreground-color . "#cdd6f4")))
+(unless my/windows-p
+  (push '(font . "JetBrainsMono Nerd Font-12") default-frame-alist))
 #+end_src
 
 Turn the bars off in the mode variables too, skip resizing the frame while
@@ -232,6 +311,18 @@ packages this file no longer asks for.
           (lambda () (setq package-selected-packages (delete-dups (reverse my/packages)))))
 #+end_src
 
+** Rebuild the package quickstart file
+
+When there is no quickstart file (first start on a machine, or
+=early-init.el= deleted a stale one), build it once Emacs is idle, so the
+next start is fast again.
+
+#+begin_src emacs-lisp
+(unless (file-exists-p package-quickstart-file)
+  (run-with-idle-timer 2 nil (lambda ()
+                               (let ((inhibit-message t)) (package-quickstart-refresh)))))
+#+end_src
+
 * Defaults (vim options from nvim/init.lua)
 
 ** custom.el
@@ -242,6 +333,30 @@ directory, not into this config.
 #+begin_src emacs-lisp
 (setq custom-file (locate-user-emacs-file "custom.el"))
 (load custom-file 'noerror 'nomessage)
+#+end_src
+
+** Subprocess shell
+
+The login shell is nushell, and Emacs takes =shell-file-name= from =$SHELL=.
+Emacs and packages run POSIX command lines through that shell (=project.el=
+lists files with =find -H . \( ... \) -prune=, grep commands, =compile=,
+etc.), and nushell's built-in =find= rejects those flags.  Run such commands
+with =/bin/sh=, and keep nushell for interactive shells (=M-x shell=, eat).
+
+On Windows there is no =/bin/sh=: commands run through Emacs' own
+=cmdproxy.exe= (even if =%SHELL%= is set to nu), and =M-x shell= uses nu,
+else PowerShell.
+
+#+begin_src emacs-lisp
+(if my/windows-p
+    (let ((proxy (expand-file-name "cmdproxy.exe" exec-directory)))
+      (when (file-exists-p proxy)
+        (setq shell-file-name proxy))
+      (setq explicit-shell-file-name
+            (or (executable-find "nu") (executable-find "pwsh")
+                (executable-find "powershell") shell-file-name)))
+  (setq shell-file-name "/bin/sh"
+        explicit-shell-file-name (or (executable-find "nu") "/bin/sh")))
 #+end_src
 
 ** Garbage collection after startup
@@ -276,6 +391,45 @@ so redisplay doesn't scan for bidirectional runs.
       bidi-inhibit-bpa t)
 (setq-default bidi-display-reordering 'left-to-right
               bidi-paragraph-direction 'left-to-right)
+#+end_src
+
+** Version control on file open
+
+The built-in =vc= package runs on every file you open: it checks each of
+its seven backends (RCS, CVS, SVN, Hg, ...) by walking up the directory
+tree, then runs =git= to get the file's state for a mode-line indicator
+this config never shows ([[*Status line][Status line]] has its own git segment).  Only
+Git is checked, and the per-file refresh is dropped.  =vc= commands
+(=C-x v ...=) and =project.el= still work: they look the backend up when
+they need it.
+
+#+begin_src emacs-lisp
+(setq vc-handled-backends '(Git))
+(remove-hook 'find-file-hook #'vc-refresh-state)
+#+end_src
+
+** Windows performance
+
+Settings that only matter on Windows:
+
+| Setting                         | Why                                                         |
+|---------------------------------+-------------------------------------------------------------|
+| =w32-get-true-file-attributes=  | nil: don't look up NTFS owners/permissions on every =stat=  |
+| =w32-pipe-read-delay=           | 0: read subprocess output (LSP replies) without waiting     |
+| =w32-pipe-buffer-size=          | 64 kB pipe reads instead of the 4 kB default                |
+| =ls-lisp-verbosity=             | nil: dired doesn't look up owner and group (slow, and hidden anyway) |
+
+Antivirus scanning is the other big cost on Windows, and no setting in
+here can change it: exclude =%LOCALAPPDATA%\emacs= (and your repositories)
+from Defender's real-time scan for faster package loading and git.
+
+#+begin_src emacs-lisp
+(when my/windows-p
+  (setq w32-get-true-file-attributes nil
+        w32-pipe-read-delay 0
+        w32-pipe-buffer-size (* 64 1024)
+        ls-lisp-verbosity nil
+        ls-lisp-dirs-first t))
 #+end_src
 
 ** Editing defaults
@@ -355,6 +509,9 @@ config and help buffers.
 (global-auto-revert-mode 1)                  ; autoread
 (savehist-mode 1)
 (save-place-mode 1)
+;; Drop deleted files from the list after 5 idle minutes, not at startup
+;; (checking 500 files then is slow on Windows, and hangs on network paths).
+(setq recentf-auto-cleanup 300)
 (recentf-mode 1)
 (setq recentf-max-saved-items 500
       recentf-exclude (list (regexp-quote (expand-file-name user-emacs-directory))))
@@ -374,12 +531,39 @@ see below).
 
 * Theme, font and icons
 
-- Font: JetBrainsMono Nerd Font at 12 pt.
+- Font: JetBrainsMono Nerd Font at 12 pt.  The Nerd Fonts installers
+  register it under different names (=JetBrainsMono Nerd Font= on Linux,
+  often =JetBrainsMono NF= on Windows), so the first installed name in
+  =my/font-families= is used; without any of them, the plain JetBrains
+  Mono, Cascadia Code or Consolas (icons then show as boxes).
 - Theme: Catppuccin, Mocha flavor (the same theme as nvim and ghostty).
 - =nerd-icons= draws file and mode icons with the Nerd Font's glyphs.
 
+Fonts can only be looked up once a graphical frame exists.  When Emacs
+runs as a daemon there is none at startup, so the font is chosen when the
+first client frame opens.
+
 #+begin_src emacs-lisp
-(set-face-attribute 'default nil :family "JetBrainsMono Nerd Font" :height 120)
+(defvar my/font-families
+  '("JetBrainsMono Nerd Font" "JetBrainsMono NF" "JetBrainsMono NFM"
+    "JetBrainsMono Nerd Font Mono" "JetBrains Mono" "Cascadia Code" "Consolas")
+  "Font families to use, best first; the first installed one wins.")
+
+(defvar my/font-family nil "The font family chosen by `my/setup-font'.")
+
+(defun my/setup-font (&optional frame)
+  "Use the first installed font of `my/font-families' (once, in a GUI FRAME)."
+  (with-selected-frame (or frame (selected-frame))
+    (when (and (not my/font-family) (display-graphic-p))
+      (setq my/font-family
+            (seq-find (lambda (f) (find-font (font-spec :family f))) my/font-families))
+      (when my/font-family
+        (set-face-attribute 'default nil :family my/font-family :height 120)
+        (when (string-match-p "Nerd Font\\|NF" my/font-family)
+          (setq nerd-icons-font-family my/font-family))))))
+
+(my/setup-font)
+(add-hook 'server-after-make-frame-hook #'my/setup-font)
 
 (use-package catppuccin-theme
   :demand t
@@ -389,7 +573,9 @@ see below).
   (load-theme 'catppuccin t))
 
 (use-package nerd-icons
-  :custom (nerd-icons-font-family "JetBrainsMono Nerd Font"))
+  :init
+  ;; Unless `my/setup-font' already chose an installed Nerd Font.
+  (defvar nerd-icons-font-family "JetBrainsMono Nerd Font"))
 #+end_src
 
 * Evil (vim emulation)
@@ -1073,21 +1259,29 @@ Emacs uses the tree-sitter version of a major mode (=*-ts-mode=) for every
 language that has one, and downloads and builds its grammar the first time
 you open such a file.  Font-lock level 4 highlights as much as possible.
 
+*On Windows tree-sitter is off*: no =*-ts-mode= is preferred, no grammar
+is ever downloaded or built (there is often no C compiler), and the
+classic major modes from [[*Languages][Languages]] are used instead.
+
 #+begin_src emacs-lisp
-(use-package treesit
-  :ensure nil
-  :demand t
-  :custom
-  (treesit-auto-install-grammar 'always)  ; built-in *-ts-modes build their grammar
-  (treesit-font-lock-level 4)
-  :config
-  (setopt treesit-enabled-modes t))       ; prefer *-ts-mode for every language
+(if my/windows-p
+    (setq treesit-enabled-modes nil
+          treesit-auto-install-grammar 'never)
+  (use-package treesit
+    :ensure nil
+    :demand t
+    :custom
+    (treesit-auto-install-grammar 'always)  ; built-in *-ts-modes build their grammar
+    (treesit-font-lock-level 4)
+    :config
+    (setopt treesit-enabled-modes t)))      ; prefer *-ts-mode for every language
 #+end_src
 
 ** Grammars for third-party modes
 
 Zig and Nushell modes come from packages that don't build their own
-grammar, so each mode first makes sure its grammar is installed.
+grammar, so each mode first makes sure its grammar is installed (not on
+Windows, where these modes aren't used).
 
 #+begin_src emacs-lisp
 (defvar my/ts-extra-grammars
@@ -1095,12 +1289,13 @@ grammar, so each mode first makes sure its grammar is installed.
     (nushell-ts-mode nushell-ts-mode nu "https://github.com/nushell/tree-sitter-nu"))
   "Entries of (MODE FEATURE LANG . RECIPE).")
 
-(dolist (spec my/ts-extra-grammars)
-  (pcase-let ((`(,mode ,_feature ,lang . ,recipe) spec))
-    (add-to-list 'treesit-language-source-alist (cons lang recipe))
-    (advice-add mode :before
-                (lambda (&rest _) (treesit-ensure-installed lang))
-                '((name . my/ts-ensure-grammar)))))
+(unless my/windows-p
+  (dolist (spec my/ts-extra-grammars)
+    (pcase-let ((`(,mode ,_feature ,lang . ,recipe) spec))
+      (add-to-list 'treesit-language-source-alist (cons lang recipe))
+      (advice-add mode :before
+                  (lambda (&rest _) (treesit-ensure-installed lang))
+                  '((name . my/ts-ensure-grammar))))))
 #+end_src
 
 ** Grammar commands (=SPC t=)
@@ -1114,8 +1309,9 @@ grammar, so each mode first makes sure its grammar is installed.
   (let (langs)
     (dolist (dir (cons (locate-user-emacs-file "tree-sitter") treesit-extra-load-path))
       (when (file-directory-p dir)
-        (dolist (f (directory-files dir nil "\\`libtree-sitter-.*\\.so\\'"))
-          (push (replace-regexp-in-string "\\`libtree-sitter-\\(.*\\)\\.so\\'" "\\1" f)
+        (dolist (f (directory-files dir nil "\\`libtree-sitter-.*\\.\\(?:so\\|dll\\|dylib\\)\\'"))
+          (push (replace-regexp-in-string
+                 "\\`libtree-sitter-\\(.*\\)\\.\\(?:so\\|dll\\|dylib\\)\\'" "\\1" f)
                 langs))))
     (sort (delete-dups langs) #'string<)))
 
@@ -1161,30 +1357,64 @@ Major modes for languages Emacs doesn't support out of the box:
 | qml-mode        | QML                                                   |
 | powershell      | PowerShell                                            |
 
+The first four are tree-sitter modes, so they are installed on Linux
+only.  =use-package='s =:if= doesn't stop a package from being installed,
+hence the plain =unless= / =when=.
+
 #+begin_src emacs-lisp
-(use-package zig-ts-mode
-  ;; Win over zig-mode if it is installed too.
-  :init (setq auto-mode-alist (rassq-delete-all 'zig-mode auto-mode-alist))
-  :mode "\\.\\(zig\\|zon\\)\\'")
-(use-package neocaml                       ; tree-sitter OCaml
-  :config
-  (advice-add 'neocaml--setup-mode :before
-              (lambda (&rest _) (neocaml-install-grammars))))  ; no y-or-n prompt
-(use-package nushell-ts-mode
-  :mode "\\.nu\\'"
-  :config
-  ;; The current tree-sitter-nu grammar names types with a single `flat_type'
-  ;; node instead of the "int"/"string"/... keywords the mode's `types' rule
-  ;; expects; that rule fails to compile and raises a
-  ;; treesit-font-lock-rules-mismatch warning.  Replace it with one that fits.
-  (setq nushell-ts-mode--font-lock-settings
-        (append (seq-remove (lambda (s) (eq (nth 2 s) 'types))
-                            nushell-ts-mode--font-lock-settings)
-                (treesit-font-lock-rules
-                 :language 'nu
-                 :feature 'types
-                 '((flat_type) @font-lock-type-face)))))
-(use-package kdl-mode)                     ; installs its own grammar
+(unless my/windows-p
+  (use-package zig-ts-mode
+    ;; Win over zig-mode if it is installed too.
+    :init (setq auto-mode-alist (rassq-delete-all 'zig-mode auto-mode-alist))
+    :mode "\\.\\(zig\\|zon\\)\\'")
+  (use-package neocaml                     ; tree-sitter OCaml
+    :config
+    (advice-add 'neocaml--setup-mode :before
+                (lambda (&rest _) (neocaml-install-grammars))))  ; no y-or-n prompt
+  (use-package nushell-ts-mode
+    :mode "\\.nu\\'"
+    :config
+    ;; The current tree-sitter-nu grammar names types with a single `flat_type'
+    ;; node instead of the "int"/"string"/... keywords the mode's `types' rule
+    ;; expects; that rule fails to compile and raises a
+    ;; treesit-font-lock-rules-mismatch warning.  Replace it with one that fits.
+    (setq nushell-ts-mode--font-lock-settings
+          (append (seq-remove (lambda (s) (eq (nth 2 s) 'types))
+                              nushell-ts-mode--font-lock-settings)
+                  (treesit-font-lock-rules
+                   :language 'nu
+                   :feature 'types
+                   '((flat_type) @font-lock-type-face)))))
+  (use-package kdl-mode))                  ; installs its own grammar
+#+end_src
+
+On Windows (no tree-sitter) these classic modes take their place.  Lua
+uses Emacs' built-in =lua-mode=; KDL has no classic mode and opens as
+plain text.
+
+| Package      | Language |
+|--------------+----------|
+| rust-mode    | Rust     |
+| go-mode      | Go       |
+| yaml-mode    | YAML     |
+| zig-mode     | Zig      |
+| tuareg       | OCaml    |
+| nushell-mode | Nushell  |
+
+#+begin_src emacs-lisp
+(when my/windows-p
+  (use-package rust-mode)
+  (use-package go-mode)
+  (use-package yaml-mode)
+  (use-package zig-mode
+    :custom (zig-format-on-save nil))      ; formatted by my/format-on-save
+  (use-package tuareg)
+  (use-package nushell-mode :mode "\\.nu\\'"))
+#+end_src
+
+Modes used on both systems:
+
+#+begin_src emacs-lisp
 (use-package fish-mode)
 (use-package fsharp-mode
   :config (add-hook 'fsharp-mode-hook (lambda () (setq-local comment-start "// "))))
@@ -1202,12 +1432,14 @@ go-to-definition and so on.
 
 Some servers live outside the usual =PATH=: .NET global tools in
 =~/.dotnet/tools= and servers installed by nvim's Mason in
-=~/.local/share/nvim/mason/bin=.  Both are added to =exec-path= (and to
-=PATH= for programs Emacs starts) when they exist.
+=~/.local/share/nvim/mason/bin= (=%LOCALAPPDATA%\nvim-data\mason\bin= on
+Windows).  Both are added to =exec-path= (and to =PATH= for programs Emacs
+starts) when they exist.
 
 #+begin_src emacs-lisp
-(dolist (dir (list (expand-file-name "~/.local/share/nvim/mason/bin")
-                   (expand-file-name "~/.dotnet/tools")))
+(dolist (dir (list (expand-file-name (if my/windows-p "nvim-data/mason/bin" "nvim/mason/bin")
+                                     my/data-home)
+                   (expand-file-name ".dotnet/tools" my/user-home)))
   (when (and (file-directory-p dir) (not (member dir exec-path)))
     (add-to-list 'exec-path dir)
     (setenv "PATH" (concat dir path-separator (getenv "PATH")))))
@@ -1230,15 +1462,31 @@ it was installed.  =my/roslyn-program= returns the first one it finds:
 for =roslyn-language-server=, which isn't installed, so eglot never started
 in C# buffers.
 
+The search runs only in C# buffers, and the server it finds is remembered:
+=my/lsp-servers= is evaluated for every file you open, and four =PATH=
+searches per file add up (especially on Windows).
+
 #+begin_src emacs-lisp
+(defvar my/roslyn-program--found nil "The Roslyn server found by `my/roslyn-program'.")
+
 (defun my/roslyn-program ()
-  "Path of an installed Roslyn language server, or nil."
+  "Path of an installed Roslyn language server, or nil.
+Searched for only in C# buffers; once found, the result is reused."
+  (or my/roslyn-program--found
+      (and (derived-mode-p 'csharp-mode 'csharp-ts-mode)
+           (setq my/roslyn-program--found (my/roslyn-program--search)))))
+
+(defun my/roslyn-program--search ()
+  "Look for an installed Roslyn language server."
   (or (executable-find "roslyn-language-server")
       (executable-find "Microsoft.CodeAnalysis.LanguageServer")
       (executable-find "roslyn")
       (car (last (sort (file-expand-wildcards
                         (expand-file-name
-                         "~/.local/share/zed/extensions/work/csharp/roslyn-*/tools/*/*/Microsoft.CodeAnalysis.LanguageServer"))
+                         (concat (if my/windows-p "Zed" "zed")
+                                 "/extensions/work/csharp/roslyn-*/tools/*/*/Microsoft.CodeAnalysis.LanguageServer"
+                                 (if my/windows-p ".exe" ""))
+                         my/data-home))
                        #'string-version-lessp)))))
 #+end_src
 
@@ -1249,44 +1497,55 @@ The servers from =nvim/plugin/lspconfig.lua=.  Each entry is
 reports) and one or more commands.  When a language lists two commands,
 the first one that is installed is used (pyright, else ruff).
 
+Each language lists both its tree-sitter mode (Linux) and its classic mode
+(Windows, see [[*Languages][Languages]]).  A mode that isn't in use costs nothing.
+
 #+begin_src emacs-lisp
-(defvar my/powershell-es-bundle (expand-file-name "~/.local/share/powershell-es")
+(defvar my/powershell-es-bundle (expand-file-name "powershell-es" my/data-home)
   "Where PowerShellEditorServices is unpacked.")
 
 (defun my/lsp-servers ()
   "Language servers from nvim/plugin/lspconfig.lua: (MODES . COMMANDS).
 MODES are (MODE . LANGUAGE-ID) pairs.  When a language lists two commands,
 the first one that is installed is used."
-  (let ((roslyn-logs (expand-file-name "~/.cache/emacs/roslyn-logs"))
-        (pses my/powershell-es-bundle))
-    `((((lua-ts-mode . "lua")) ("lua-language-server"))
-      (((neocaml-mode . "ocaml") (neocaml-interface-mode . "ocaml.interface")) ("ocamllsp"))
+  (let* ((roslyn-logs (if my/windows-p
+                          (expand-file-name "roslyn-logs" temporary-file-directory)
+                        (expand-file-name "~/.cache/emacs/roslyn-logs")))
+         (pses my/powershell-es-bundle)
+         (pses-args
+          (list "-NoLogo" "-NoProfile" "-Command"
+                (format "%s/PowerShellEditorServices/Start-EditorServices.ps1 -BundledModulesPath %s -LogPath %s/pses.log -SessionDetailsPath %s/pses.session.json -FeatureFlags @() -AdditionalModules @() -HostName emacs -HostProfileId 0 -HostVersion 1.0.0 -Stdio -LogLevel Normal"
+                        pses pses temporary-file-directory temporary-file-directory))))
+    `((((lua-ts-mode . "lua") (lua-mode . "lua")) ("lua-language-server"))
+      (((neocaml-mode . "ocaml") (neocaml-interface-mode . "ocaml.interface")
+        (tuareg-mode . "ocaml"))
+       ("ocamllsp"))
       (((csharp-ts-mode . "csharp") (csharp-mode . "csharp"))
        (,(or (my/roslyn-program) "roslyn-language-server")
         "--stdio" "--logLevel=Information"
         ,(concat "--extensionLogDirectory=" roslyn-logs)))
       (((html-ts-mode . "html") (mhtml-ts-mode . "html") (mhtml-mode . "html") (html-mode . "html"))
        ("vscode-html-language-server" "--stdio"))
-      (((zig-ts-mode . "zig")) ("zls"))
+      (((zig-ts-mode . "zig") (zig-mode . "zig")) ("zls"))
       ;; eglot runs one server per buffer: pyright, or ruff if pyright is missing.
       (((python-ts-mode . "python") (python-mode . "python"))
        ("pyright-langserver" "--stdio") ("ruff" "server"))
       (((c-ts-mode . "c") (c-mode . "c") (c++-ts-mode . "cpp") (c++-mode . "cpp")
         (c-or-c++-ts-mode . "cpp"))
        ("clangd"))
+      ;; PowerShell 7 (pwsh), else Windows PowerShell 5.
       (((powershell-mode . "powershell"))
-       ("pwsh" "-NoLogo" "-NoProfile" "-Command"
-        ,(format "%s/PowerShellEditorServices/Start-EditorServices.ps1 -BundledModulesPath %s -LogPath %s/pses.log -SessionDetailsPath %s/pses.session.json -FeatureFlags @() -AdditionalModules @() -HostName emacs -HostProfileId 0 -HostVersion 1.0.0 -Stdio -LogLevel Normal"
-                 pses pses temporary-file-directory temporary-file-directory)))
-      (((yaml-ts-mode . "yaml")) ("azure-pipelines-language-server" "--stdio"))
-      (((go-ts-mode . "go") (go-mod-ts-mode . "go.mod")) ("gopls"))
+       ("pwsh" ,@pses-args) ("powershell" ,@pses-args))
+      (((yaml-ts-mode . "yaml") (yaml-mode . "yaml")) ("azure-pipelines-language-server" "--stdio"))
+      (((go-ts-mode . "go") (go-mod-ts-mode . "go.mod") (go-mode . "go") (go-dot-mod-mode . "go.mod"))
+       ("gopls"))
       (((bash-ts-mode . "shellscript") (sh-mode . "shellscript")) ("bash-language-server" "start"))
       (((fish-mode . "fish")) ("fish-lsp" "start"))
       (((json-ts-mode . "json") (js-json-mode . "json")) ("vscode-json-language-server" "--stdio"))
-      (((rust-ts-mode . "rust")) ("rust-analyzer"))
+      (((rust-ts-mode . "rust") (rust-mode . "rust")) ("rust-analyzer"))
       (((fsharp-mode . "fsharp")) ("fsautocomplete" "--adaptive-lsp-server-enabled"))
       (((kdl-mode . "kdl")) ("kdl-lsp"))
-      (((nushell-ts-mode . "nu")) ("nu" "--lsp"))
+      (((nushell-ts-mode . "nu") (nushell-mode . "nu")) ("nu" "--lsp"))
       (((qml-mode . "qml")) ("qmlls6")))))
 
 (defun my/lsp-command-for (mode)
@@ -1457,6 +1716,60 @@ Key bindings in buffers managed by eglot (nvim's =LspAttach= maps):
   (add-hook 'eglot-managed-mode-hook #'evil-normalize-keymaps))
 #+end_src
 
+** Stop language servers when the last client frame closes
+
+Emacs runs as a daemon and is opened with =emacsclient=.  Closing the
+client only deletes its frame: the daemon, its buffers and their language
+servers keep running (=eglot-autoshutdown= only fires when the last buffer
+of a server is killed).  So when the last client frame is deleted
+(=C-x C-c=, closing the window, ...), shut down every eglot server.
+
+The buffers stay open in the daemon.  Those that had a server are marked,
+and the server is started again the next time one is shown in a window
+(a new =emacsclient= frame, switching to it, ...).
+
+#+begin_src emacs-lisp
+(defvar-local my/eglot--restart-on-show nil
+  "Non-nil if this buffer's server was stopped when the last frame closed.")
+
+(defun my/eglot--other-client-frame-p (frame)
+  "Non-nil if a client frame other than FRAME is still open."
+  (seq-some (lambda (f)
+              (and (not (eq f frame))
+                   (frame-live-p f)
+                   (frame-parameter f 'client)))
+            (frame-list)))
+
+(defun my/eglot-shutdown-on-last-frame (frame)
+  "Shut down all eglot servers when FRAME is the last client frame."
+  (when (and (daemonp)
+             (featurep 'eglot)
+             (not (my/eglot--other-client-frame-p frame)))
+    (dolist (buf (buffer-list))
+      (with-current-buffer buf
+        (when (eglot-managed-p)
+          (setq my/eglot--restart-on-show t))))
+    ;; After the frame is gone, so closing it isn't held up by the servers.
+    (run-with-timer
+     0 nil
+     (lambda ()
+       (unless (my/eglot--other-client-frame-p nil)
+         (dolist (server (seq-uniq (apply #'append
+                                          (hash-table-values eglot--servers-by-project))))
+           (ignore-errors (eglot-shutdown server))))))))
+
+(defun my/eglot-restart-on-show (frame)
+  "Restart eglot in FRAME's windows' buffers whose server was stopped."
+  (dolist (win (window-list frame 'never))
+    (with-current-buffer (window-buffer win)
+      (when my/eglot--restart-on-show
+        (setq my/eglot--restart-on-show nil)
+        (my/eglot-maybe)))))
+
+(add-hook 'delete-frame-functions #'my/eglot-shutdown-on-last-frame)
+(add-hook 'window-buffer-change-functions #'my/eglot-restart-on-show)
+#+end_src
+
 ** Hover documentation (eldoc)
 
 Eldoc shows documentation for the symbol at point in the echo area (one
@@ -1540,8 +1853,11 @@ the buffer is formatted in place just before it is written.
 #+begin_src emacs-lisp
 (defvar my/formatters
   '((lua-ts-mode "stylua" "--search-parent-directories" "--stdin-filepath" FILE "-")
+    (lua-mode "stylua" "--search-parent-directories" "--stdin-filepath" FILE "-")
     (zig-ts-mode "zig" "fmt" "--stdin")
-    (neocaml-base-mode "ocamlformat" "--name" FILE "-"))
+    (zig-mode "zig" "fmt" "--stdin")
+    (neocaml-base-mode "ocamlformat" "--name" FILE "-")
+    (tuareg-mode "ocamlformat" "--name" FILE "-"))
   "(MODE PROGRAM . ARGS) run on save; FILE is replaced by the buffer's file.")
 
 (defun my/format-with (program args)
@@ -1710,25 +2026,64 @@ terminal buffer is closed.  eat sets =INSIDE_EMACS=, and nushell's
 =config.nu= doesn't start tmux when that variable is set, so you get a plain
 shell.
 
+*Not on Windows*: eat needs a Unix pseudo-terminal, so on Windows it isn't
+installed and =C-`=, =SPC t= and =SPC p t= aren't bound.  Use Windows
+Terminal next to Emacs.
+
 ** eat
 
 #+begin_src emacs-lisp
-(use-package eat
-  :commands (eat)
-  :custom
-  (eat-kill-buffer-on-exit t)          ; close the buffer when the shell exits
-  (eat-enable-yank-to-terminal t)      ; Emacs yanks go to the terminal
-  :config
-  (add-hook 'eat-mode-hook #'my/term-setup-buffer)
-  (add-hook 'eat-exec-hook #'my/term-start)
-  (evil-define-key* 'normal eat-mode-map
-    "i" #'my/term-insert
-    "a" #'my/term-insert
-    "I" #'my/term-insert
-    "A" #'my/term-insert
-    "p" #'my/term-paste
-    "P" #'my/term-paste
-    "q" #'quit-window))
+(unless my/windows-p
+  (use-package eat
+    :commands (eat)
+    :custom
+    (eat-kill-buffer-on-exit t)          ; close the buffer when the shell exits
+    (eat-enable-yank-to-terminal t)      ; Emacs yanks go to the terminal
+    :config
+    (add-hook 'eat-mode-hook #'my/term-setup-buffer)
+    (add-hook 'eat-exec-hook #'my/term-start)
+    (evil-define-key* 'normal eat-mode-map
+      "i" #'my/term-insert
+      "a" #'my/term-insert
+      "I" #'my/term-insert
+      "A" #'my/term-insert
+      "p" #'my/term-paste
+      "P" #'my/term-paste
+      "q" #'quit-window)))
+#+end_src
+
+** Line-drawing characters (zig build freezing the terminal)
+
+Programs that draw boxes or trees with the DEC line-drawing character set
+(=ESC ( 0=), like the progress tree of =zig build=, froze the terminal: no
+more output was shown.  eat 0.9.4 swaps those characters for box-drawing
+ones with =aset= on an ASCII string, which Emacs 31 refuses ("Attempt to
+store non-ASCII char into multibyte string").  The error is raised on every
+chunk of output, so the screen stops updating.
+
+The advice below does the swap first, building a new string, so eat finds
+nothing left to swap.  It only acts while that character set is selected.
+Remove it once eat is fixed upstream.
+
+#+begin_src emacs-lisp
+(defun my/eat--translate-line-drawing (write str &optional beg end)
+  "Call WRITE (`eat--t-write') with DEC line-drawing chars of STR translated."
+  (let ((beg (or beg 0))
+        (end (or end (length str))))
+    (if (and (eq (alist-get (car (eat--t-term-charset eat--t-term))
+                            (cdr (eat--t-term-charset eat--t-term)))
+                 'dec-line-drawing)
+             (< beg end))
+        (let ((s (substring str beg end)))
+          (funcall write
+                   (concat (mapcar (lambda (c)
+                                     (or (gethash c eat--t-dec-line-drawing-chars) c))
+                                   s))
+                   0 (length s)))
+      (funcall write str beg end))))
+
+(with-eval-after-load 'eat
+  (advice-add 'eat--t-write :around #'my/eat--translate-line-drawing))
 #+end_src
 
 ** The terminal evil state
@@ -1867,8 +2222,9 @@ any mode (normal, insert, or inside the terminal itself):
           (my/term--enter)
         (evil-terminal-state)))))
 
-(keymap-global-set "C-`" #'my/term-toggle)
-(keymap-set evil-terminal-state-map "C-`" #'my/term-toggle)
+(unless my/windows-p
+  (keymap-global-set "C-`" #'my/term-toggle)
+  (keymap-set evil-terminal-state-map "C-`" #'my/term-toggle))
 #+end_src
 
 ** Opening terminals
@@ -2174,7 +2530,8 @@ Evil's line operators are adapted for oil buffers:
   (interactive)
   (my/oil--settle)
   (let ((dir (directory-file-name (expand-file-name default-directory))))
-    (unless (equal dir "/")
+    ;; At a root ("/", "C:/") the parent is the directory itself.
+    (unless (equal (file-name-directory dir) (file-name-as-directory dir))
       (my/oil--goto-dir (file-name-directory dir) dir))))
 
 (defun my/oil-project-root ()
@@ -2336,7 +2693,11 @@ in insert state and =C-c C-c= commits.
   (magit-display-buffer-function #'magit-display-buffer-same-window-except-diff-v1)
   :config
   ;; gitcommit: start in insert state; C-c C-c commits (as in nvim).
-  (add-hook 'git-commit-setup-hook #'evil-insert-state))
+  (add-hook 'git-commit-setup-hook #'evil-insert-state)
+  ;; Every status refresh runs a dozen git processes, each slow to start on
+  ;; Windows: skip the "Tags:" header there (git describe on every refresh).
+  (when my/windows-p
+    (remove-hook 'magit-status-headers-hook #'magit-insert-tags-header)))
 #+end_src
 
 Pull with rebase (nvim: FugitivePull), and pull then push (nvim:
@@ -2376,15 +2737,19 @@ FugitivePush).
 The same layout as the mini.statusline setup in nvim:
 
 #+begin_example
- MODE | lsp  !E ?W @I | path [+] [RO]  ...  line|col | icon filetype
+ MODE |  branch +A ~C -D | lsp  !E ?W @I | path [+] [RO]  ...  line|col | icon filetype
 #+end_example
 
 - =MODE= is the evil state, colored per state (Catppuccin Mocha colors).
+- Then the git branch and this file's lines added (=+=), changed (=~=) and
+  removed (=-=) compared with the last commit, counted as you type.
 - Next come the language server's name and the number of errors (=!=),
   warnings (=?=) and notes (=@=).
 - Then the file path relative to the project root, =[+]= if modified and
   =[RO]= if read-only.
 - On the right: line and column, then the file type with its icon.
+- In a split, only the selected window gets the full status line.  The
+  others show just the file path (with =[+]= / =[RO]=), dimmed.
 
 ** State names and colors
 
@@ -2461,6 +2826,202 @@ The relative path is computed once per buffer and cached.
       ft)))
 #+end_src
 
+** Git branch and changed lines segment
+
+For each file in a git repository the buffer keeps:
+
+- =my/sl--branch=: the current branch (or the short commit id when
+  detached).
+- =my/sl--git-base=: a temporary file holding the file as it is in =HEAD=.
+- =my/sl--diff=: lines added, changed and removed: the buffer (saved or
+  not) compared with that base by =diff -U0=.  In each hunk, the lines
+  present on both sides count as changed, the rest as added or removed
+  (as mini.diff and gitsigns count them).
+
+Everything runs as background processes, so typing never waits for git.
+The counts are recomputed half a second after the last edit.  Branch and
+base are read again when the file is opened or saved, after magit
+refreshes (commit, checkout, ...), and when the buffer is shown or selected
+(at most every 2 seconds, which catches a =git checkout= in a terminal).
+Untracked files and files not yet committed show the branch only; remote
+files show nothing.
+
+On Windows, starting a process takes tens of milliseconds and blocks
+Emacs while it does, so the counts wait a full second after the last edit
+and a shown buffer is re-read at most every 10 seconds.  =diff= ignores
+=CR= at line ends there, so files checked out with CRLF line endings don't
+count every line as changed.  Without =git= (or =diff=) on =PATH= the
+segment (or the counts) is left out; on Windows, Git for Windows puts
+=diff= in =Git\usr\bin=, which isn't on =PATH= by default (or install
+diffutils with scoop/winget).
+
+#+begin_src emacs-lisp
+(defvar my/sl--git-program (executable-find "git") "git, if installed.")
+(defvar my/sl--diff-program (executable-find "diff") "diff, if installed.")
+(defvar my/sl--diff-delay (if my/windows-p 1.0 0.5)
+  "Idle seconds after an edit before the changed lines are counted again.")
+(defvar my/sl--refresh-interval (if my/windows-p 10 2)
+  "Seconds before a shown or selected buffer re-reads branch and HEAD.")
+
+(defvar-local my/sl--branch nil "Git branch of this buffer's file.")
+(defvar-local my/sl--git-base nil "Temp file with this file as in HEAD.")
+(defvar-local my/sl--diff nil "(ADDED CHANGED REMOVED) lines versus HEAD.")
+(defvar-local my/sl--diff-timer nil)
+(defvar-local my/sl--diff-proc nil)
+(defvar-local my/sl--git-refreshed 0 "`float-time' of the last refresh.")
+
+(defun my/sl--git-file-p ()
+  "Non-nil if this buffer visits a local file and git is installed."
+  (and my/sl--git-program buffer-file-name (not (file-remote-p buffer-file-name))))
+
+(defun my/sl--git (buffer args callback)
+  "Run git ARGS in BUFFER's file directory; call CALLBACK in BUFFER with
+the output (a unibyte string) on success, or nil on failure."
+  (let* ((default-directory (file-name-directory (buffer-file-name buffer)))
+         (out (generate-new-buffer " *sl-git*" t)))
+    (make-process
+     :name "sl-git" :buffer out :noquery t :connection-type 'pipe
+     :coding 'binary :stderr null-device
+     :command (cons my/sl--git-program args)
+     :sentinel
+     (lambda (proc _event)
+       (unless (process-live-p proc)
+         (let ((ok (eq (process-exit-status proc) 0))
+               (text (with-current-buffer out (buffer-string))))
+           (kill-buffer out)
+           (when (buffer-live-p buffer)
+             (with-current-buffer buffer
+               (funcall callback (and ok text))))))))))
+
+(defun my/sl--git-cleanup ()
+  "Delete this buffer's HEAD temp file."
+  (when (and my/sl--git-base (file-exists-p my/sl--git-base))
+    (delete-file my/sl--git-base))
+  (setq my/sl--git-base nil))
+
+(defun my/sl--git-refresh (&rest _)
+  "Read the branch and the HEAD version of this buffer's file again."
+  (when (my/sl--git-file-p)
+    (setq my/sl--git-refreshed (float-time))
+    (let ((buffer (current-buffer)))
+      (my/sl--git
+       buffer '("branch" "--show-current")
+       (lambda (out)
+         (let ((branch (and out (string-trim out))))
+           (if (and branch (string-empty-p branch))
+               (my/sl--git buffer '("rev-parse" "--short" "HEAD")
+                           (lambda (sha)
+                             (setq my/sl--branch (and sha (string-trim sha)))
+                             (force-mode-line-update)))
+             (setq my/sl--branch branch)
+             (force-mode-line-update)))))
+      (my/sl--git
+       buffer (list "show" (concat "HEAD:./" (file-name-nondirectory buffer-file-name)))
+       (lambda (content)
+         (if (not content)
+             (progn (my/sl--git-cleanup) (setq my/sl--diff nil)
+                    (force-mode-line-update))
+           (unless my/sl--git-base
+             (setq my/sl--git-base (make-temp-file "sl-git-base")))
+           (let ((coding-system-for-write 'binary))
+             (write-region content nil my/sl--git-base nil 'silent))
+           (add-hook 'after-change-functions #'my/sl--diff-schedule nil t)
+           (add-hook 'kill-buffer-hook #'my/sl--git-cleanup nil t)
+           (my/sl--diff-update)))))))
+
+(defun my/sl--diff-schedule (&rest _)
+  "Recount the changed lines once editing pauses."
+  (when my/sl--diff-timer (cancel-timer my/sl--diff-timer))
+  (setq my/sl--diff-timer
+        (run-with-idle-timer my/sl--diff-delay nil #'my/sl--diff-update (current-buffer))))
+
+(defun my/sl--diff-update (&optional buffer)
+  "Count the lines of BUFFER changed from HEAD with `diff -U0'."
+  (with-current-buffer (or buffer (current-buffer))
+    (when (and my/sl--diff-program my/sl--git-base (file-exists-p my/sl--git-base))
+      (when (process-live-p my/sl--diff-proc) (delete-process my/sl--diff-proc))
+      (let* ((buffer (current-buffer))
+             (out (generate-new-buffer " *sl-diff*" t))
+             (proc (make-process
+                    :name "sl-diff" :buffer out :noquery t :connection-type 'pipe
+                    :coding (cons 'binary
+                                  (coding-system-change-eol-conversion
+                                   (or buffer-file-coding-system 'utf-8) nil))
+                    :command `(,my/sl--diff-program
+                               ,@(and my/windows-p '("--strip-trailing-cr"))
+                               "-U0" ,my/sl--git-base "-")
+                    :sentinel
+                    (lambda (proc _event)
+                      (unless (process-live-p proc)
+                        (let ((counts (and (memq (process-exit-status proc) '(0 1))
+                                           (with-current-buffer out
+                                             (my/sl--count-hunks)))))
+                          (kill-buffer out)
+                          (when (and counts (buffer-live-p buffer))
+                            (with-current-buffer buffer
+                              (setq my/sl--diff counts)
+                              (force-mode-line-update)))))))))
+        (setq my/sl--diff-proc proc)
+        (save-restriction
+          (widen)
+          (process-send-region proc (point-min) (point-max)))
+        (process-send-eof proc)))))
+
+(defun my/sl--count-hunks ()
+  "(ADDED CHANGED REMOVED) from the `diff -U0' output in this buffer."
+  (let ((added 0) (changed 0) (removed 0))
+    (goto-char (point-min))
+    (while (re-search-forward
+            "^@@ -[0-9]+\\(?:,\\([0-9]+\\)\\)? \\+[0-9]+\\(?:,\\([0-9]+\\)\\)? @@" nil t)
+      (let* ((old (if (match-string 1) (string-to-number (match-string 1)) 1))
+             (new (if (match-string 2) (string-to-number (match-string 2)) 1))
+             (both (min old new)))
+        (cl-incf changed both)
+        (cl-incf added (- new both))
+        (cl-incf removed (- old both))))
+    (list added changed removed)))
+
+(defun my/sl--git-refresh-all ()
+  "Refresh the git segment of every file buffer (after magit changes things)."
+  (dolist (buffer (buffer-list))
+    (with-current-buffer buffer
+      (when (my/sl--git-file-p) (my/sl--git-refresh)))))
+
+(defun my/sl--git-refresh-shown (frame)
+  "Refresh the git segment of buffers shown in FRAME, at most once per
+`my/sl--refresh-interval' each."
+  (dolist (win (window-list frame 'never))
+    (with-current-buffer (window-buffer win)
+      (when (and (my/sl--git-file-p)
+                 (> (- (float-time) my/sl--git-refreshed) my/sl--refresh-interval))
+        (my/sl--git-refresh)))))
+
+(add-hook 'find-file-hook #'my/sl--git-refresh)
+(add-hook 'after-save-hook #'my/sl--git-refresh)
+(add-hook 'magit-post-refresh-hook #'my/sl--git-refresh-all)
+(add-hook 'window-buffer-change-functions #'my/sl--git-refresh-shown)
+(add-hook 'window-selection-change-functions #'my/sl--git-refresh-shown)
+
+(defun my/sl--git-segment ()
+  "Branch and changed-line counts, colored, or nil outside git."
+  (when my/sl--branch
+    (let ((counts (cl-mapcan
+                   (lambda (n sign color)
+                     (and (> n 0)
+                          (list (propertize (format "%s%d" sign n)
+                                            'face `(:background "#313244" :foreground ,color)))))
+                   (or my/sl--diff '(0 0 0)) '("+" "~" "-")
+                   '("#a6e3a1" "#f9e2af" "#f38ba8"))))
+      ;; Padded by hand: `my/sl--seg' would give every part the same face.
+      (let ((space (propertize " " 'face '(:background "#313244"))))
+        (concat space
+                (string-join (cons (propertize (concat " " my/sl--branch)
+                                               'face '(:background "#313244" :foreground "#cba6f7"))
+                                   counts)
+                             space)
+                space)))))
+#+end_src
+
 ** Assembling the status line
 
 Inactive windows show their mode in gray.
@@ -2470,34 +3031,35 @@ Inactive windows show their mode in gray.
   "TEXT padded with a space on each side, in FACE."
   (propertize (concat " " text " ") 'face face))
 
+(defun my/sl--file-name ()
+  "Path of this buffer, =[+]= if modified and =[RO]= if read-only."
+  (concat (my/sl--path)
+          (when (and buffer-file-name (buffer-modified-p)) " [+]")
+          (when buffer-read-only " [RO]")))
+
 (defun my/sl-left ()
-  "The left side of the status line."
-  (let* ((active (mode-line-window-selected-p))
-         (state (my/sl--state))
-         (mode-face (if active
-                        `(:background ,(cdr state) :foreground "#11111b" :weight bold)
-                      '(:background "#45475a" :foreground "#a6adc8" :weight bold)))
-         (dev (string-join (delq nil (list (my/sl--lsp)
-                                           (let ((d (my/sl--diagnostics)))
-                                             (and d (not (string-empty-p d)) d))))
-                           "  ")))
-    (concat (my/sl--seg (car state) mode-face)
-            (unless (string-empty-p dev)
-              (my/sl--seg dev '(:background "#313244" :foreground "#cdd6f4")))
-            (my/sl--seg (concat (my/sl--path)
-                                (when (and buffer-file-name (buffer-modified-p)) " [+]")
-                                (when buffer-read-only " [RO]"))
-                        '(:foreground "#cdd6f4")))))
+  "The left side of the status line: only the file name in inactive windows."
+  (if (not (mode-line-window-selected-p))
+      (my/sl--seg (my/sl--file-name) '(:foreground "#6c7086"))
+    (let* ((state (my/sl--state))
+           (mode-face `(:background ,(cdr state) :foreground "#11111b" :weight bold))
+           (dev (string-join (delq nil (list (my/sl--lsp)
+                                             (let ((d (my/sl--diagnostics)))
+                                               (and d (not (string-empty-p d)) d))))
+                             "  ")))
+      (concat (my/sl--seg (car state) mode-face)
+              (my/sl--git-segment)
+              (unless (string-empty-p dev)
+                (my/sl--seg dev '(:background "#313244" :foreground "#cdd6f4")))
+              (my/sl--seg (my/sl--file-name) '(:foreground "#cdd6f4"))))))
 
 (defun my/sl-right ()
-  "The right side of the status line."
-  (let* ((active (mode-line-window-selected-p))
-         (state (my/sl--state))
-         (ft-face (if active
-                      `(:background ,(cdr state) :foreground "#11111b" :weight bold)
-                    '(:background "#45475a" :foreground "#a6adc8"))))
-    (concat (my/sl--seg (format-mode-line "%l|%C") '(:background "#313244" :foreground "#cdd6f4"))
-            (my/sl--seg (my/sl--filetype) ft-face))))
+  "The right side of the status line: empty in inactive windows."
+  (when (mode-line-window-selected-p)
+    (let* ((state (my/sl--state))
+           (ft-face `(:background ,(cdr state) :foreground "#11111b" :weight bold)))
+      (concat (my/sl--seg (format-mode-line "%l|%C") '(:background "#313244" :foreground "#cdd6f4"))
+              (my/sl--seg (my/sl--filetype) ft-face)))))
 
 (setq-default mode-line-format
               '((:eval (my/sl-left))
@@ -2616,13 +3178,14 @@ One keymap per leader group.  which-key shows each as =+name=.
   "g"   my/git-map                 "+git"
   "b"   my/buffer-map              "+buffers"
   "s"   my/ts-map                  "+treesitter"
-  "t"   my/term-map                "+terminal"
   "e"   my/hop-map                 "+hop"
   "u"   my/undo-map                "+undotree"
   "n"   my/notify-map              "+notify"
   "i"   my/inspect-map             "+inspect"
   "x"   my/packages-map            "+packages"
   "r"   my/reload-map              "+reload")
+(unless my/windows-p                    ; no terminal on Windows
+  (my/keys my/leader-map "t" my/term-map "+terminal"))
 #+end_src
 
 ** =SPC p=: pick
@@ -2635,7 +3198,6 @@ One keymap per leader group.  which-key shows each as =+name=.
     "g" #'consult-ripgrep            "live grep"
     "l" #'consult-line               "lines in buffer"
     "b" #'consult-buffer             "buffers"
-    "t" #'my/term-switch             "terminals"
     "r" #'consult-recent-file        "recent files"
     "h" #'describe-symbol            "help"
     "v" #'describe-variable          "help: variable"
@@ -2650,6 +3212,8 @@ One keymap per leader group.  which-key shows each as =+name=.
     "D" #'consult-flymake            "diagnostics (file)"
     "s" #'consult-imenu              "symbols"
     "S" #'consult-eglot-symbols      "symbols (workspace)")
+  (unless my/windows-p                  ; no terminal on Windows
+    (my/keys my/pick-map "t" #'my/term-switch "terminals"))
 #+end_src
 
 ** =SPC f=: files
@@ -2794,7 +3358,7 @@ re-run (like nvim's =:e=), which starts =ocamllsp= now that it is on
 
 (defun my/opam-reload-buffer ()
   "Reload the current OCaml buffer so it uses the newly loaded opam switch."
-  (when (derived-mode-p 'neocaml-base-mode)
+  (when (derived-mode-p 'neocaml-base-mode 'tuareg-mode)
     (if-let* ((server (and (fboundp 'eglot-current-server)
                            (eglot-current-server))))
         (eglot-reconnect server)
