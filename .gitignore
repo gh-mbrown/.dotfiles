@@ -5,3 +5,4 @@
 .config/nushell/history.sqlite3*
 .config/emacs/auto-save-list
 .config/emacs/eln-cache
+**/fish_variables

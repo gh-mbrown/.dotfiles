@@ -8,7 +8,7 @@ hl.bind(
 hl.bind(mod .. " + N", hl.dsp.exec_cmd("qs ipc call notifications toggle"))
 
 hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
--- hl.bind(mod .. " + E", hl.dsp.exec_cmd("dolphin"))
+hl.bind(mod .. " + E", hl.dsp.exec_cmd("dolphin"))
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + Space", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mod .. " + P", hl.dsp.window.pseudo())
@@ -18,11 +18,6 @@ hl.bind(mod .. " + B", hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("firefox --private-window"))
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("qs ipc call dashboard toggle"))
 hl.bind(mod .. " + C", hl.dsp.exec_cmd("qs ipc call dashboard open calendar"))
-hl.bind(mod .. " + E", hl.dsp.exec_cmd("emacsclient -c"))
-hl.bind(mod .. " + R", function()
-	hl.exec_cmd("emacsclient --eval '(save-buffers-kill-emacs)'")
-	hl.exec_cmd("emacs --daemon")
-end)
 
 for k, d in pairs({
 	H = "l",
