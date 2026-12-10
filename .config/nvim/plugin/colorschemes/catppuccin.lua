@@ -37,6 +37,11 @@ vim.api.nvim_create_autocmd("ColorSchemePre", {
 					indentscope_color = "",
 				},
 				hop = true,
+				blink_indent = true,
+				blink_pairs = true,
+				blink_cmp = {
+					style = "bordered",
+				},
 			},
 		})
 	end,

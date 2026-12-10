@@ -1,0 +1,75 @@
+vim.pack.add({
+	{ src = _G.git_root .. "saghen/blink.cmp", version = vim.version.range("1.*") },
+	{ src = _G.git_root .. "rafamadriz/friendly-snippets" },
+}, {
+	confirm = false,
+	load = function() end,
+})
+
+local loaded = false
+vim.api.nvim_create_user_command("CmpLoad", function()
+	if loaded then
+		return
+	end
+	loaded = true
+
+	vim.cmd.packadd("blink.cmp")
+	vim.cmd.packadd("rafamadriz/friendly-snippets")
+
+	require("blink.cmp").setup({
+		cmdline = {
+			enabled = false,
+		},
+		completion = {
+			keyword = {
+				range = "full",
+			},
+			accept = {
+				auto_brackets = {
+					enabled = false,
+				},
+			},
+			list = {
+				selection = {
+					preselect = true,
+					auto_insert = false,
+				},
+			},
+			menu = {
+				auto_show = true,
+				draw = {
+					columns = {
+						{ "label", "label_description", gap = 1 },
+						{ "kind_icon", "kind" },
+					},
+				},
+			},
+			documentation = {
+				auto_show = true,
+				auto_show_delay_ms = 0,
+			},
+			ghost_text = {
+				enabled = true,
+			},
+		},
+		sources = {
+			default = {
+				"lsp",
+				"path",
+				"snippets",
+				"buffer",
+			},
+		},
+		snippets = {
+			preset = "default",
+		},
+		signature = {
+			enabled = true,
+		},
+	})
+end)
+
+vim.api.nvim_create_autocmd("InsertEnter", {
+	once = true,
+	command = "CmpLoad",
+})

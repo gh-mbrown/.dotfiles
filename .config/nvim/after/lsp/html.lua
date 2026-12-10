@@ -1,7 +1,7 @@
 return {
-    filetypes = {
-        "html",
-        "razor",
-        "cshtml"
-    }
+	filetypes = {
+		"html",
+		"razor",
+		"cshtml",
+	},
 }
