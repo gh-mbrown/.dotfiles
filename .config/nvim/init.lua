@@ -6,20 +6,37 @@ _G.ignore_files = {
 	"gitcommit",
 	"help",
 	"qf",
-	"mininotify",
-	"minipick",
-	"minifiles",
 	"query",
 	"diff",
 	"fugitive",
 	"fugitiveblame",
+	"oil",
+	"oil_preview",
+	"oil_progress",
+	"TelescopePrompt",
+	"TelescopeResults",
+	"notify",
+	"wk",
+	"blink-cmp-menu",
+	"blink-cmp-documentation",
+	"blink-cmp-signature",
 }
 vim.loader.enable()
 vim.g.mapleader = " "
 
+-- Reading ShaDa (registers, marks, history) is slow: do it after the first draw
+if vim.o.shadafile ~= "NONE" then
+	local shada = vim.o.shada
+	vim.o.shada = ""
+	require("utils.pack").after_draw(function()
+		vim.o.shada = shada
+		vim.cmd("silent! rshada")
+	end)
+end
+
 vim.o.undofile = true
 vim.o.autoread = true
-vim.o.laststatus = 3
+-- vim.o.laststatus = 3
 vim.o.mouse = "a"
 vim.o.tabstop = 4
 vim.o.softtabstop = 4
@@ -98,24 +115,7 @@ vim.keymap.set("n", ">", ">>", { desc = "Indent" })
 vim.keymap.set("v", "p", "P", { desc = "Paste" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
-vim.keymap.set("n", "<C-n>", function()
-	if require("utils").quickfix.qf_open() then
-		return "<cmd>NextItemQF<CR>"
-	end
-	return "<cmd>nohlsearch<CR>"
-end, { expr = true, desc = "Next Quickfix Item, Or :nohlsearch" })
-vim.keymap.set("n", "<C-p>", function()
-	if require("utils").quickfix.qf_open() then
-		return "<cmd>PrevItemQF<CR>"
-	end
-	return "<C-p>"
-end, { expr = true, desc = "Prev Quickfix Item, Or Default <C-p>" })
-vim.keymap.set("n", "<C-x>", function()
-	if require("utils").quickfix.qf_open() then
-		return "<cmd>CloseQF<CR>"
-	end
-	return "<C-x>"
-end, { expr = true, desc = "Close Quickfix, Or Default <C-x>" })
+vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear highlight search" })
 
 -- Remove Neovim's default gr* LSP maps so `gr` (references) isn't treated as a prefix
 for _, lhs in ipairs({ "grr", "gra", "grn", "gri", "grt", "grx" }) do
@@ -149,10 +149,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { buffer = args.buf, desc = "Code Format" })
 		vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = args.buf, desc = "LSP Hover" })
 		vim.keymap.set("n", "J", vim.diagnostic.open_float, { desc = "Hover Diagnostic Info", buffer = args.buf })
-		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Goto Definiton", buffer = args.buf })
-		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Goto Implementations", buffer = args.buf })
-		vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { desc = "Goto Type Definition", buffer = args.buf })
-		vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "Goto References", buffer = args.buf })
 		vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
 	end,
 })

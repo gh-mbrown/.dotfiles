@@ -1,9 +1,6 @@
-vim.pack.add({
-	{ src = _G.git_root .. "saghen/blink.cmp", version = vim.version.range("1.*") },
+require("utils.pack").add({
+	{ src = _G.git_root .. "saghen/blink.cmp", range = "1.*" },
 	{ src = _G.git_root .. "rafamadriz/friendly-snippets" },
-}, {
-	confirm = false,
-	load = function() end,
 })
 
 local loaded = false
@@ -14,7 +11,7 @@ vim.api.nvim_create_user_command("CmpLoad", function()
 	loaded = true
 
 	vim.cmd.packadd("blink.cmp")
-	vim.cmd.packadd("rafamadriz/friendly-snippets")
+	vim.cmd.packadd("friendly-snippets")
 
 	require("blink.cmp").setup({
 		cmdline = {
@@ -49,7 +46,7 @@ vim.api.nvim_create_user_command("CmpLoad", function()
 				auto_show_delay_ms = 0,
 			},
 			ghost_text = {
-				enabled = true,
+				enabled = false,
 			},
 		},
 		sources = {

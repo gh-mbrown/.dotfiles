@@ -1,8 +1,5 @@
-vim.pack.add({
+require("utils.pack").add({
 	{ src = _G.git_root .. "nvim-mini/mini.cmdline" },
-}, {
-	confirm = false,
-	load = function() end,
 })
 
 local loaded = false

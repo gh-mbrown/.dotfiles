@@ -1,8 +1,5 @@
-vim.pack.add({
+require("utils.pack").add({
 	{ src = _G.git_root .. "neovim/nvim-lspconfig" },
-}, {
-	confirm = false,
-	load = function() end,
 })
 
 local all_servers = {

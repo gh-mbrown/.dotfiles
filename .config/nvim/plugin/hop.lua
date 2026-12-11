@@ -1,8 +1,5 @@
-vim.pack.add({
+require("utils.pack").add({
 	{ src = _G.git_root .. "smoka7/hop.nvim" },
-}, {
-	confirm = false,
-	load = function() end,
 })
 
 local loaded = false

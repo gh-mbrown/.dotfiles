@@ -1,8 +1,5 @@
-vim.pack.add({
+require("utils.pack").add({
 	{ src = _G.git_root .. "saghen/blink.indent" },
-}, {
-	confirm = false,
-	load = function() end,
 })
 
 vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {

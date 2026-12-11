@@ -1,49 +1,39 @@
-vim.api.nvim_create_user_command("PairsDownload", function()
-	vim.cmd.packadd("blink.lib")
-	vim.cmd.packadd("blink.pairs")
-	require("blink.pairs").download()
-end, {})
-
 vim.api.nvim_create_autocmd("PackChanged", {
 	callback = function(ev)
-		if ev.data.spec.name == "blink.pairs" and ev.data.kind == "update" then
-			vim.schedule(vim.cmd.PairsDownload)
+		if ev.data.spec.name == "blink.pairs" and (ev.data.kind == "install" or ev.data.kind == "update") then
+			vim.schedule(function()
+				vim.cmd.packadd("blink.lib")
+				vim.cmd.packadd("blink.pairs")
+				require("blink.pairs").download()
+			end)
 		end
 	end,
 })
 
-vim.pack.add({
+require("utils.pack").add({
 	{ src = _G.git_root .. "saghen/blink.lib" },
-	{ src = _G.git_root .. "saghen/blink.pairs", version = vim.version.range("*") },
-}, {
-	confirm = false,
-	load = function() end,
+	{ src = _G.git_root .. "saghen/blink.pairs", range = "*" },
 })
-
-local group = vim.api.nvim_create_augroup("lazy_blink_pairs", {})
 
 local loaded = false
 vim.api.nvim_create_user_command("PairsLoad", function()
 	if loaded then
 		return
 	end
-	loaded = false
+	loaded = true
 
 	vim.cmd.packadd("blink.lib")
 	vim.cmd.packadd("blink.pairs")
 	require("blink.pairs").setup()
-	vim.api.nvim_del_augroup_by_id(group)
-end)
+end, {})
 
-vim.api.nvim_create_autocmd("InsertEnter", { group = group, callback = vim.cmd.PairsLoad })
-vim.api.nvim_create_autocmd("CmdlineEnter", { group = group, pattern = ":", callback = vim.cmd.PairsLoad })
-vim.api.nvim_create_autocmd("CursorHold", {
-	group = group,
-	callback = function(args)
-		local bo = vim.bo[args.buf]
-		if bo.buftype ~= "" or bo.filetype == "" or vim.tbl_contains(_G.ignore_files, bo.filetype) then
-			return
-		end
-		vim.cmd.PairsLoad()
-	end,
-})
+vim.api.nvim_create_autocmd("InsertEnter", { once = true, command = "PairsLoad" })
+-- vim.api.nvim_create_autocmd("CursorHold", {
+-- 	callback = function(args)
+-- 		local bo = vim.bo[args.buf]
+-- 		if bo.buftype ~= "" or bo.filetype == "" or vim.tbl_contains(_G.ignore_files, bo.filetype) then
+-- 			return
+-- 		end
+-- 		vim.cmd.PairsLoad()
+-- 	end,
+-- })
