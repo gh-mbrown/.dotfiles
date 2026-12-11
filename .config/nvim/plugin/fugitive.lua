@@ -63,7 +63,7 @@ end, {})
 
 vim.keymap.set("n", "<leader>gg", "<cmd>FugitiveOpen<CR>", { desc = "Open Fugitive" })
 vim.keymap.set("n", "<leader>gl", "<cmd>FugitiveLog<CR>", { desc = "Open Fugitive Log" })
-vim.keymap.set("n", "<leader>gb", "<cmd>FugitiveBlame<CR>", { desc = "Open Fugitive Blame" })
+vim.keymap.set("n", "<leader>gB", "<cmd>FugitiveBlame<CR>", { desc = "Open Fugitive Blame" })
 vim.keymap.set("n", "<leader>gm", "<cmd>FugitiveMergeTool<CR>", { desc = "Open Fugitive Merge Tool" })
 vim.keymap.set("n", "<leader>gd", "<cmd>FugitiveDiffTool<CR>", { desc = "Open Fugitive Diff Tool" })
 vim.keymap.set("n", "<leader>gs", "<cmd>FugitiveDiffSplit<CR>", { desc = "Open Fugitive Diff Split" })

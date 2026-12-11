@@ -157,6 +157,12 @@ vim.api.nvim_create_user_command("TelescopeDiagnostics", function()
 	load_telescope_run_func("diagnostics")
 end, {})
 
+vim.api.nvim_create_user_command("TelescopeNotify", function()
+	vim.cmd.TelescopeLoad()
+	vim.cmd.IconsLoad()
+	require("telescope").extensions.notify.notify()
+end, {})
+
 vim.keymap.set("n", "<leader>pp", "<cmd>TelescopeGitFiles<CR>", { desc = "Telescope Git Files" })
 vim.keymap.set("n", "<leader>pf", "<cmd>TelescopeFiles<CR>", { desc = "Telescope Files" })
 vim.keymap.set("n", "<leader>pg", "<cmd>TelescopeGrep<CR>", { desc = "Telescope Grep" })
@@ -164,12 +170,13 @@ vim.keymap.set("n", "<leader>pb", "<cmd>TelescopeBuffers<CR>", { desc = "Telesco
 vim.keymap.set("n", "<leader>ph", "<cmd>TelescopeHelp<CR>", { desc = "Telescope Help" })
 vim.keymap.set("n", "<leader>pc", "<cmd>TelescopeCommands<CR>", { desc = "Telescope Commands" })
 vim.keymap.set("n", "<leader>pk", "<cmd>TelescopeKeymaps<CR>", { desc = "Telescope Keymaps" })
-vim.keymap.set("n", "<leader>gb", "<cmd>TelescopeGitBrenaches<CR>", { desc = "Telescope Git Branches" })
+vim.keymap.set("n", "<leader>gb", "<cmd>TelescopeGitBranches<CR>", { desc = "Telescope Git Branches" })
 vim.keymap.set("n", "<leader>gS", "<cmd>TelescopeGitStash<CR>", { desc = "Telescope Git Stash" })
 vim.keymap.set("n", "<leader>pt", "<cmd>TelescopeTreesitter<CR>", { desc = "Telescope Treeistter" })
 vim.keymap.set("n", "<leader>ps", "<cmd>TelescopeDocumentSymbols<CR>", { desc = "Telescope Document Symbols" })
 vim.keymap.set("n", "<leader>pS", "<cmd>TelescopeWorkspaceSymbols<CR>", { desc = "Telescope Workspace Symbols" })
 vim.keymap.set("n", "<leader>pd", "<cmd>TelescopeDiagnostics<CR>", { desc = "Telescope Diagnostics" })
+vim.keymap.set("n", "<leader>pn", "<cmd>TelescopeNotify<CR>", { desc = "Telescope Notify" })
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
