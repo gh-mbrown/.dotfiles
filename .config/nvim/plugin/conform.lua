@@ -2,6 +2,12 @@ require("utils.pack").add({
 	{ src = _G.git_root .. "stevearc/conform.nvim" },
 })
 
+local formatters_by_ft = {
+	lua = { "stylua", lsp_format = "fallback" },
+	zig = { "zigfmt", lsp_format = "fallback" },
+	ocaml = { "ocamlformat", lsp_format = "fallback" },
+}
+
 local loaded = false
 vim.api.nvim_create_user_command("ConformLoad", function()
 	if loaded then
@@ -11,17 +17,17 @@ vim.api.nvim_create_user_command("ConformLoad", function()
 
 	vim.cmd.packadd("conform.nvim")
 	require("conform").setup({
-		formatters_by_ft = {
-			lua = { "stylua", lsp_format = "fallback" },
-			zig = { "zigfmt", lsp_format = "fallback" },
-			ocaml = { "ocamlformat", lsp_format = "fallback" },
-		},
+		formatters_by_ft = formatters_by_ft,
 	})
 end, {})
 
 vim.api.nvim_create_autocmd("BufWritePre", {
 	pattern = "*",
 	callback = function(args)
+		-- Nothing to do for other filetypes, so don't load conform for them
+		if not formatters_by_ft[vim.bo[args.buf].filetype] then
+			return
+		end
 		vim.cmd.ConformLoad()
 		require("conform").format({ bufnr = args.buf })
 	end,

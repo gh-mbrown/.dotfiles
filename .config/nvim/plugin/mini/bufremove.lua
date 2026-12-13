@@ -1,5 +1,5 @@
 require("utils.pack").add({
-	{ src = _G.git_root .. "nvim-mini/mini.bufremove" },
+	{ src = _G.mini_root .. "mini.bufremove" },
 })
 
 local loaded = false

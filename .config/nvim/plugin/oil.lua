@@ -44,7 +44,7 @@ end, {})
 
 vim.api.nvim_create_user_command("OilOpen", function(cmd)
 	local args = cmd.args ~= "" and cmd.args or nil
-	local dir = args and vim.fn.isdirectory(args) == 0 and vim.fs.dirname(args) or args
+	local dir = (args and vim.fn.isdirectory(args) == 0) and vim.fs.dirname(args) or args
 	vim.cmd.OilLoad()
 	require("oil").open(dir)
 end, { nargs = "?" })
@@ -53,8 +53,16 @@ vim.api.nvim_create_user_command("OilOpenCWD", function()
 	vim.cmd.OilOpen(vim.fn.getcwd())
 end, {})
 
+vim.api.nvim_create_user_command("OilDeleteOpen", function()
+	local bufnr = vim.api.nvim_get_current_buf()
+	local name = vim.api.nvim_buf_get_name(0)
+	vim.cmd.OilOpen(name)
+	vim.cmd.BufremoveDelete(bufnr)
+end, {})
+
 vim.keymap.set("n", "<leader>ff", "<cmd>OilOpen<CR>", { desc = "Oil Open" })
 vim.keymap.set("n", "<leader>fc", "<cmd>OilOpenCWD<CR>", { desc = "Oil Open CWD" })
+vim.keymap.set("n", "<leader>fd", "<cmd>OilDeleteOpen<CR>", { desc = "Oil Delete Buffer Than Open" })
 
 -- Oil replaces netrw, so it also has to load when a directory or oil:// buffer is opened
 local group = vim.api.nvim_create_augroup("lazy_oil", {})

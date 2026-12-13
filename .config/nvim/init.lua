@@ -13,10 +13,8 @@ _G.ignore_files = {
 	"oil",
 	"oil_preview",
 	"oil_progress",
-	"TelescopePrompt",
-	"TelescopeResults",
-	"notify",
-	"wk",
+	"mininotify",
+	"minipick",
 	"blink-cmp-menu",
 	"blink-cmp-documentation",
 	"blink-cmp-signature",
@@ -36,7 +34,6 @@ end
 
 vim.o.undofile = true
 vim.o.autoread = true
--- vim.o.laststatus = 3
 vim.o.mouse = "a"
 vim.o.tabstop = 4
 vim.o.softtabstop = 4
@@ -69,7 +66,6 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.splitright = true
 vim.o.splitbelow = true
-vim.o.cursorline = true
 vim.o.pumborder = "bold"
 vim.o.pumheight = 10
 vim.g.loaded_netrw = 1
@@ -116,11 +112,6 @@ vim.keymap.set("v", "p", "P", { desc = "Paste" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
 vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear highlight search" })
-
--- Remove Neovim's default gr* LSP maps so `gr` (references) isn't treated as a prefix
-for _, lhs in ipairs({ "grr", "gra", "grn", "gri", "grt", "grx" }) do
-	pcall(vim.keymap.del, { "n", "x" }, lhs)
-end
 
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {

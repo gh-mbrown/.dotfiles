@@ -10,7 +10,7 @@ vim.api.nvim_create_user_command("CmpLoad", function()
 	end
 	loaded = true
 
-	vim.cmd.packadd("blink.cmp")
+	vim.cmd.packadd("blink.cmp") -- its plugin/ file adds completion capabilities to vim.lsp.config("*")
 	vim.cmd.packadd("friendly-snippets")
 
 	require("blink.cmp").setup({
@@ -57,6 +57,9 @@ vim.api.nvim_create_user_command("CmpLoad", function()
 				"buffer",
 			},
 		},
+		fuzzy = {
+			implementation = "lua",
+		},
 		snippets = {
 			preset = "default",
 		},
@@ -64,7 +67,7 @@ vim.api.nvim_create_user_command("CmpLoad", function()
 			enabled = true,
 		},
 	})
-end)
+end, {})
 
 vim.api.nvim_create_autocmd("InsertEnter", {
 	once = true,

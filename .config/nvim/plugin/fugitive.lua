@@ -21,14 +21,24 @@ vim.api.nvim_create_user_command("FugitiveLoad", function()
 	vim.cmd.packadd("vim-fugitive")
 end, {})
 
+-- Placeholders so :Git / :G work before load; fugitive redefines both when it loads
+for _, name in ipairs({ "Git", "G" }) do
+	vim.api.nvim_create_user_command(name, function(cmd)
+		vim.cmd.FugitiveLoad()
+		vim.cmd(cmd.mods .. " Git" .. (cmd.bang and "!" or "") .. " " .. cmd.args)
+	end, {
+		nargs = "*",
+		bang = true,
+		complete = function(...)
+			vim.cmd.FugitiveLoad()
+			return vim.fn["fugitive#Complete"](...)
+		end,
+	})
+end
+
 vim.api.nvim_create_user_command("FugitiveOpen", function()
 	vim.cmd.FugitiveLoad()
 	vim.cmd.Git()
-end, {})
-
-vim.api.nvim_create_user_command("FugitiveLog", function()
-	vim.cmd.FugitiveLoad()
-	vim.cmd.Git("--paginate log")
 end, {})
 
 vim.api.nvim_create_user_command("FugitiveBlame", function()
@@ -39,11 +49,6 @@ end, {})
 vim.api.nvim_create_user_command("FugitiveMergeTool", function()
 	vim.cmd.FugitiveLoad()
 	vim.cmd.Git("mergetool")
-end, {})
-
-vim.api.nvim_create_user_command("FugitiveDiffTool", function()
-	vim.cmd.FugitiveLoad()
-	vim.cmd.Git("difftool")
 end, {})
 
 vim.api.nvim_create_user_command("FugitiveDiffSplit", function()
@@ -61,11 +66,9 @@ vim.api.nvim_create_user_command("FugitivePush", function()
 	vim.cmd.Git("push")
 end, {})
 
-vim.keymap.set("n", "<leader>gg", "<cmd>FugitiveOpen<CR>", { desc = "Open Fugitive" })
-vim.keymap.set("n", "<leader>gl", "<cmd>FugitiveLog<CR>", { desc = "Open Fugitive Log" })
-vim.keymap.set("n", "<leader>gB", "<cmd>FugitiveBlame<CR>", { desc = "Open Fugitive Blame" })
-vim.keymap.set("n", "<leader>gm", "<cmd>FugitiveMergeTool<CR>", { desc = "Open Fugitive Merge Tool" })
-vim.keymap.set("n", "<leader>gd", "<cmd>FugitiveDiffTool<CR>", { desc = "Open Fugitive Diff Tool" })
-vim.keymap.set("n", "<leader>gs", "<cmd>FugitiveDiffSplit<CR>", { desc = "Open Fugitive Diff Split" })
+vim.keymap.set("n", "<leader>gg", "<cmd>FugitiveOpen<CR>", { desc = "Fugitive" })
+vim.keymap.set("n", "<leader>gl", "<cmd>FugitiveBlame<CR>", { desc = "Fugitive Blame" })
+vim.keymap.set("n", "<leader>gm", "<cmd>FugitiveMergeTool<CR>", { desc = "Fugitive Merge Tool" })
+vim.keymap.set("n", "<leader>gs", "<cmd>FugitiveDiffSplit<CR>", { desc = "Fugitive Diff Split" })
 vim.keymap.set("n", "<leader>gp", "<cmd>FugitivePull<CR>", { desc = "Fugitive Pull" })
 vim.keymap.set("n", "<leader>gP", "<cmd>FugitivePush<CR>", { desc = "Fugitive Push" })

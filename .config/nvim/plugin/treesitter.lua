@@ -77,10 +77,15 @@ vim.api.nvim_create_user_command("NewTreesitter", function()
 	end)
 end, {})
 
+local ignored = {}
+for _, ft in ipairs(_G.ignore_files) do
+	ignored[ft] = true
+end
+
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
 	callback = function(args)
-		if vim.tbl_contains(_G.ignore_files, args.match, {}) then
+		if ignored[args.match] then
 			return
 		end
 		vim.cmd.NewTreesitter()

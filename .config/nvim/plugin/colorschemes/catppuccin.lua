@@ -33,16 +33,11 @@ vim.api.nvim_create_user_command("CatppuccinLoad", function()
 				indentscope_color = "",
 			},
 			hop = true,
-			blink_indent = true,
-			blink_pairs = true,
 			blink_cmp = {
 				style = "bordered",
 			},
-			telescope = {
-				enabled = true,
-			},
-			which_key = true,
 			notify = true,
+			gitsigns = true,
 		},
 	})
 end, {})

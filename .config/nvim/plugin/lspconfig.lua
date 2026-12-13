@@ -28,8 +28,8 @@ local all_servers = {
 
 vim.api.nvim_create_autocmd("FileType", {
 	callback = function(args)
-		local server = all_servers[args.match]
-		if not server then
+		local servers = all_servers[args.match]
+		if not servers then
 			return
 		end
 
@@ -38,8 +38,12 @@ vim.api.nvim_create_autocmd("FileType", {
 		-- Deferred so loading vim.lsp and spawning the server happen after the first draw
 		vim.schedule(function()
 			vim.cmd.LspconfigLoad()
-			for _, x in ipairs(server) do
-				vim.lsp.enable(x)
+			-- Both must be set up before the server starts: blink.cmp for its client
+			-- capabilities, mini.notify to catch the server's progress messages
+			vim.cmd.CmpLoad()
+			vim.cmd.NotifyLoad()
+			for _, server in ipairs(servers) do
+				vim.lsp.enable(server)
 			end
 		end)
 	end,
