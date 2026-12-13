@@ -10,14 +10,12 @@ hl.bind(mod .. " + N", hl.dsp.exec_cmd("qs ipc call notifications toggle"))
 hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("dolphin"))
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mod .. " + Space", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
+hl.bind(mod .. " + Space", hl.dsp.exec_cmd("fuzzel"))
 hl.bind(mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mod .. " + T", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("firefox --private-window"))
-hl.bind(mod .. " + D", hl.dsp.exec_cmd("qs ipc call dashboard toggle"))
-hl.bind(mod .. " + C", hl.dsp.exec_cmd("qs ipc call dashboard open calendar"))
 
 for k, d in pairs({
 	H = "l",
