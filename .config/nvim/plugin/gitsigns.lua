@@ -6,5 +6,5 @@ require("utils.pack").add({
 -- setup() attaches to every buffer that is already loaded.
 require("utils.pack").after_draw(function()
 	vim.cmd.packadd("gitsigns.nvim")
-	require("gitsigns").setup()
+	require("gitsigns").setup({})
 end)

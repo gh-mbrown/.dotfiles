@@ -36,7 +36,6 @@ vim.api.nvim_create_user_command("CatppuccinLoad", function()
 			blink_cmp = {
 				style = "bordered",
 			},
-			notify = true,
 			gitsigns = true,
 		},
 	})

@@ -42,9 +42,8 @@ sl.setup({
 			})
 		end,
 		inactive = function()
-			local filename = sl.section_filename({})
 			return sl.combine_groups({
-				{ hl = "MiniStatuslineFilename", strings = { filename } },
+				{ hl = "MiniStatuslineFilename", strings = { "%f%m%r" } },
 			})
 		end,
 	},

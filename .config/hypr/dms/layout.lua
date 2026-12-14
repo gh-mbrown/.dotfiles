@@ -13,6 +13,9 @@ hl.config({
 			passes = 2,
 		},
 	},
+	misc = {
+		bell_sound = "",
+	},
 })
 
 -- Hand-written or migrated hyprland.lua often lacks this; tweened island lifts misplace the drag pointer.
@@ -20,5 +23,10 @@ hl.layer_rule({ match = { namespace = "^dms:dankisland$" }, no_anim = true })
 
 hl.layer_rule({
 	match = { namespace = "^dms:bar$" },
+	xray = true,
+})
+
+hl.layer_rule({
+	match = { namespace = "^dms:dankisland$" },
 	xray = true,
 })
