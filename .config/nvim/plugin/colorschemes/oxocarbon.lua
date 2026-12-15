@@ -58,8 +58,8 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 		vim.api.nvim_set_hl(0, "MiniStatuslineFilename", { bg = oxocarbon.base00 })
 
 		-- Hop
-		vim.api.nvim_set_hl(0, "HopNextKey", { fg = oxocarbon.base14, bold = true })
-		vim.api.nvim_set_hl(0, "HopNextKey1", { fg = oxocarbon.base14, bold = true })
-		vim.api.nvim_set_hl(0, "HopNextKey2", { fg = oxocarbon.base12 })
+		vim.api.nvim_set_hl(0, "HopNextKey", { fg = oxocarbon.base12, bold = true })
+		vim.api.nvim_set_hl(0, "HopNextKey1", { fg = oxocarbon.base12, bold = true })
+		vim.api.nvim_set_hl(0, "HopNextKey2", { fg = oxocarbon.base14 })
 	end,
 })
