@@ -80,12 +80,12 @@ vim.api.nvim_create_user_command("PickGrep", function()
 end, {})
 
 vim.api.nvim_create_user_command("PickBuffers", function()
+	local current_buf = vim.api.nvim_get_current_buf()
 	load_pick_run_func("buffers", nil, { include_current = false }, nil, {
 		mappings = {
 			close_buffer = {
 				char = "<M-d>",
 				func = function()
-					local current_buf = vim.api.nvim_get_current_buf()
 					local pick = require("mini.pick")
 					local item = pick.get_picker_matches().current
 
