@@ -10,3 +10,4 @@ alias .....='cd ../../../..'
 alias ......='cd ../../../../..'
 alias tarnow='tar -acf '
 alias untar='tar -zxvf '
+abbr -a !! --position anywhere --function last_history_item

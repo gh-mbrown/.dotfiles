@@ -8,8 +8,14 @@ function copy
         command cp $argv
     end
 end
+
 function mc
     mkdir -p $argv[1] && cd $argv[1]
 end
+
 function fish_greeting
+end
+
+function last_history_item
+    echo $history[1]
 end

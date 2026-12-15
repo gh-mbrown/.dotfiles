@@ -13,8 +13,9 @@ vim.api.nvim_create_autocmd("ColorSchemePre", {
 vim.api.nvim_create_autocmd("ColorScheme", {
 	pattern = "oxocarbon",
 	callback = function()
-		-- Misc
 		local oxocarbon = require("oxocarbon").oxocarbon
+
+		-- Misc
 		local cursor_line = vim.api.nvim_get_hl(0, { name = "CursorLine" })
 		local set_line_nr = function()
 			local line_nr = vim.api.nvim_get_hl(0, { name = "LineNr" })

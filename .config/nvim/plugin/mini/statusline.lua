@@ -20,31 +20,33 @@ local function get_lsps()
 	end
 end
 
-vim.cmd.packadd("mini.statusline")
-local sl = require("mini.statusline")
-sl.setup({
-	content = {
-		active = function()
-			local mode, mode_hl = sl.section_mode({ trunc_width = 120 })
-			local git = sl.section_git({ trunc_width = 40 })
-			local diff = sl.section_diff({ trunc_width = 75 })
-			local diagnostics = sl.section_diagnostics({ trunc_width = 75 })
-			local lsp = get_lsps()
+require("utils.pack").after_draw(function()
+	vim.cmd.packadd("mini.statusline")
+	local sl = require("mini.statusline")
+	sl.setup({
+		content = {
+			active = function()
+				local mode, mode_hl = sl.section_mode({ trunc_width = 120 })
+				local git = sl.section_git({ trunc_width = 40 })
+				local diff = sl.section_diff({ trunc_width = 75 })
+				local diagnostics = sl.section_diagnostics({ trunc_width = 75 })
+				local lsp = get_lsps()
 
-			return sl.combine_groups({
-				{ hl = mode_hl, strings = { string.upper(mode) } },
-				{ hl = "MiniStatuslineDevInfo", strings = { git, diff, diagnostics } },
-				"%<",
-				{ hl = "MiniStatuslineFilename", strings = { "%f%m%r" } },
-				"%=",
-				{ hl = "MiniStatuslineFileinfo", strings = { lsp } },
-				{ hl = mode_hl, strings = { "%l|%2v" } },
-			})
-		end,
-		inactive = function()
-			return sl.combine_groups({
-				{ hl = "MiniStatuslineFilename", strings = { "%f%m%r" } },
-			})
-		end,
-	},
-})
+				return sl.combine_groups({
+					{ hl = mode_hl, strings = { string.upper(mode) } },
+					{ hl = "MiniStatuslineDevInfo", strings = { git, diff, diagnostics } },
+					"%<",
+					{ hl = "MiniStatuslineFilename", strings = { "%f%m%r" } },
+					"%=",
+					{ hl = "MiniStatuslineFileinfo", strings = { lsp } },
+					{ hl = mode_hl, strings = { "%l|%2v" } },
+				})
+			end,
+			inactive = function()
+				return sl.combine_groups({
+					{ hl = "MiniStatuslineFilename", strings = { "%f%m%r" } },
+				})
+			end,
+		},
+	})
+end)
