@@ -10,12 +10,18 @@ vim.api.nvim_create_user_command("CmpLoad", function()
 	end
 	loaded = true
 
-	vim.cmd.packadd("blink.cmp") -- its plugin/ file adds completion capabilities to vim.lsp.config("*")
+	vim.cmd.packadd("blink.cmp")
 	vim.cmd.packadd("friendly-snippets")
 
 	require("blink.cmp").setup({
 		cmdline = {
-			enabled = false,
+			enabled = true,
+			keymap = {
+				preset = "cmdline",
+			},
+			completion = {
+				menu = { auto_show = true },
+			},
 		},
 		completion = {
 			keyword = {
@@ -69,7 +75,7 @@ vim.api.nvim_create_user_command("CmpLoad", function()
 	})
 end, {})
 
-vim.api.nvim_create_autocmd("InsertEnter", {
+vim.api.nvim_create_autocmd({ "InsertEnter", "CmdlineEnter" }, {
 	once = true,
 	command = "CmpLoad",
 })

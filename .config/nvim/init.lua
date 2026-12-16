@@ -66,8 +66,8 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.splitright = true
 vim.o.splitbelow = true
-vim.o.pumborder = "bold"
-vim.o.pumheight = 10
+-- vim.o.pumborder = "bold"
+-- vim.o.pumheight = 10
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_nvim_dir_plugin = 1
@@ -115,7 +115,7 @@ vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear highlight se
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 

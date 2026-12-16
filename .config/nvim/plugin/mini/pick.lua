@@ -45,6 +45,9 @@ vim.api.nvim_create_user_command("PickLoad", function()
 			scroll_down = "<C-d>",
 			scroll_up = "<C-u>",
 		},
+		options = {
+			use_cache = true,
+		},
 		window = {
 			config = function()
 				local height = math.floor(0.75 * vim.o.lines)
@@ -57,6 +60,7 @@ vim.api.nvim_create_user_command("PickLoad", function()
 					col = math.floor(0.5 * (vim.o.columns - width)),
 				}
 			end,
+			prompt_caret = "󰗧",
 		},
 	})
 	require("mini.extra").setup()
