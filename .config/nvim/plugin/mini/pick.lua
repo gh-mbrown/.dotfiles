@@ -47,13 +47,14 @@ vim.api.nvim_create_user_command("PickLoad", function()
 		},
 		window = {
 			config = function()
-				local height = math.floor(0.3 * vim.o.lines)
+				local height = math.floor(0.75 * vim.o.lines)
+				local width = math.floor(0.75 * vim.o.columns)
 				return {
 					anchor = "NW",
 					height = height,
-					width = vim.o.columns,
-					row = vim.o.lines,
-					col = vim.o.columns,
+					width = width,
+					row = math.floor(0.5 * (vim.o.lines - height)),
+					col = math.floor(0.5 * (vim.o.columns - width)),
 				}
 			end,
 		},

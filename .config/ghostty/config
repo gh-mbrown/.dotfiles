@@ -1,4 +1,4 @@
-theme = dankcolors
+theme = Catppuccin Mocha
 window-decoration = true
 cursor-style-blink = false
 window-vsync = false
@@ -9,5 +9,5 @@ cursor-style = block
 scrollbar = never
 font-family = JetBrains Mono
 confirm-close-surface = false
-background-opacity = 0.9
+background-opacity = 1
 background-blur = false
