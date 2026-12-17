@@ -15,8 +15,9 @@ vim.api.nvim_create_autocmd("FileType", {
 ---@param func function()
 ---@param arg string|nil
 local function load_git_run_func(func, arg)
-	vim.cmd.FugitiveLoad()
 	return function(_)
+		vim.cmd.FugitiveLoad()
+		vim.cmd.FilesClose()
 		func(arg)
 	end
 end

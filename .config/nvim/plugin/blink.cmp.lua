@@ -17,7 +17,7 @@ vim.api.nvim_create_user_command("CmpLoad", function()
 		cmdline = {
 			enabled = true,
 			keymap = {
-				preset = "cmdline",
+				preset = "inherit",
 			},
 			completion = {
 				menu = { auto_show = true },
