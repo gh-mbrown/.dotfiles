@@ -37,6 +37,10 @@
       "rev": "4384356a18a230de6f4c930a8fc720085c3fa0df",
       "src": "https://github.com/nvim-mini/mini.extra"
     },
+    "mini.files": {
+      "rev": "bf671396edd8b462c98044376582bb3a2ce79a80",
+      "src": "https://github.com/nvim-mini/mini.files"
+    },
     "mini.icons": {
       "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
       "src": "https://github.com/nvim-mini/mini.icons"
@@ -68,10 +72,6 @@
     "nvim-treesitter": {
       "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
-    },
-    "oil.nvim": {
-      "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
-      "src": "https://github.com/stevearc/oil.nvim"
     },
     "toggleterm.nvim": {
       "rev": "9a88eae817ef395952e08650b3283726786fb5fb",

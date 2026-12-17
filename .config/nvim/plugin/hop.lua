@@ -2,6 +2,17 @@ require("utils.pack").add({
 	{ src = _G.git_root .. "smoka7/hop.nvim" },
 })
 
+---Loads Hop and runs the passed function name
+---@param fn string
+---@param pos string|nil
+local function load_hop_run_func(fn, pos)
+	pos = pos and pos or nil
+	return function(_)
+		vim.cmd.HopLoad()
+		require("hop")[fn]({ hint_position = require("hop.hint").HintPosition[pos] })
+	end
+end
+
 local loaded = false
 vim.api.nvim_create_user_command("HopLoad", function()
 	if loaded then
@@ -12,25 +23,10 @@ vim.api.nvim_create_user_command("HopLoad", function()
 	require("hop").setup()
 end, {})
 
-vim.api.nvim_create_user_command("HopBegWord", function()
-	vim.cmd.HopLoad()
-	require("hop").hint_words()
-end, {})
-
-vim.api.nvim_create_user_command("HopPatternM", function()
-	vim.cmd.HopLoad()
-	require("hop").hint_patterns()
-end, {})
-
-vim.api.nvim_create_user_command("HopEndWord", function()
-	vim.cmd.HopLoad()
-	require("hop").hint_words({ hint_position = require("hop.hint").HintPosition.END })
-end, {})
-
-vim.api.nvim_create_user_command("HopMidWord", function()
-	vim.cmd.HopLoad()
-	require("hop").hint_words({ hint_position = require("hop.hint").HintPosition.MIDDLE })
-end, {})
+vim.api.nvim_create_user_command("HopBegWord", load_hop_run_func("hint_words"), {})
+vim.api.nvim_create_user_command("HopPatternM", load_hop_run_func("hint_patterns"), {})
+vim.api.nvim_create_user_command("HopEndWord", load_hop_run_func("hint_words", "END"), {})
+vim.api.nvim_create_user_command("HopMidWord", load_hop_run_func("hint_words", "MIDDLE"), {})
 
 vim.keymap.set("n", "<leader>ew", "<cmd>HopBegWord<CR>", { desc = "Hop Beginning Word" })
 vim.keymap.set("n", "<leader>ep", "<cmd>HopPatternM<CR>", { desc = "Hop Pattern" })

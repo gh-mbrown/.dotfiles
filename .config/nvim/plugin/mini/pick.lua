@@ -14,9 +14,12 @@ local function load_pick_run_func(func, module, local_opts, to_require, opts)
 	module = module and module or "builtin"
 	local_opts = local_opts and local_opts or {}
 	opts = opts and opts or {}
-	vim.cmd.PickLoad()
-	vim.cmd.IconsLoad()
-	require(to_require)[module][func](local_opts, opts)
+	return function(_)
+		vim.cmd.FilesClose()
+		vim.cmd.PickLoad()
+		vim.cmd.IconsLoad()
+		require(to_require)[module][func](local_opts, opts)
+	end
 end
 
 local select = function(_, _, _, _)
@@ -68,21 +71,21 @@ vim.api.nvim_create_user_command("PickLoad", function()
 	select = pick.ui_select
 end, {})
 
-vim.api.nvim_create_user_command("PickGitFilesTracked", function()
-	load_pick_run_func("git_files", "pickers", nil, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command(
+	"PickGitFilesTracked",
+	load_pick_run_func("git_files", "pickers", nil, "mini.extra"),
+	{}
+)
 
-vim.api.nvim_create_user_command("PickGitFilesUntracked", function()
-	load_pick_run_func("git_files", "pickers", { scope = "untracked" }, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command(
+	"PickGitFilesUntracked",
+	load_pick_run_func("git_files", "pickers", { scope = "untracked" }, "mini.extra"),
+	{}
+)
 
-vim.api.nvim_create_user_command("PickFiles", function()
-	load_pick_run_func("files", nil, { tool = "fd" })
-end, {})
+vim.api.nvim_create_user_command("PickFiles", load_pick_run_func("files", nil, { tool = "fd" }), {})
 
-vim.api.nvim_create_user_command("PickGrep", function()
-	load_pick_run_func("grep_live")
-end, {})
+vim.api.nvim_create_user_command("PickGrep", load_pick_run_func("grep_live"), {})
 
 vim.api.nvim_create_user_command("PickBuffers", function()
 	local current_buf = vim.api.nvim_get_current_buf()
@@ -114,52 +117,54 @@ vim.api.nvim_create_user_command("PickBuffers", function()
 				end,
 			},
 		},
-	})
+	})()
 end, {})
 
-vim.api.nvim_create_user_command("PickHelp", function()
-	load_pick_run_func("help")
-end, {})
+vim.api.nvim_create_user_command("PickHelp", load_pick_run_func("help"), {})
 
-vim.api.nvim_create_user_command("PickCommands", function()
-	load_pick_run_func("commands", "pickers", {}, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command("PickCommands", load_pick_run_func("commands", "pickers", {}, "mini.extra"), {})
 
-vim.api.nvim_create_user_command("PickDiagnosticsCurrent", function()
-	load_pick_run_func("diagnostic", "pickers", { scope = "current" }, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command(
+	"PickDiagnosticsCurrent",
+	load_pick_run_func("diagnostic", "pickers", { scope = "current" }, "mini.extra"),
+	{}
+)
 
-vim.api.nvim_create_user_command("PickDiagnosticsAll", function()
-	load_pick_run_func("diagnostic", "pickers", { scope = "all" }, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command(
+	"PickDiagnosticsAll",
+	load_pick_run_func("diagnostic", "pickers", { scope = "all" }, "mini.extra"),
+	{}
+)
 
-vim.api.nvim_create_user_command("PickGitBranchesLocal", function()
-	load_pick_run_func("git_branches", "pickers", { scope = "local" }, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command(
+	"PickGitBranchesLocal",
+	load_pick_run_func("git_branches", "pickers", { scope = "local" }, "mini.extra"),
+	{}
+)
 
-vim.api.nvim_create_user_command("PickGitBranchesRemotes", function()
-	load_pick_run_func("git_branches", "pickers", { scope = "remotes" }, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command(
+	"PickGitBranchesRemotes",
+	load_pick_run_func("git_branches", "pickers", { scope = "remotes" }, "mini.extra"),
+	{}
+)
 
-vim.api.nvim_create_user_command("PickGitCommits", function()
-	load_pick_run_func("git_commits", "pickers", nil, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command("PickGitCommits", load_pick_run_func("git_commits", "pickers", nil, "mini.extra"), {})
 
-vim.api.nvim_create_user_command("PickGitHunks", function()
-	load_pick_run_func("git_hunks", "pickers", nil, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command("PickGitHunks", load_pick_run_func("git_hunks", "pickers", nil, "mini.extra"), {})
 
-vim.api.nvim_create_user_command("PickKeymaps", function()
-	load_pick_run_func("keymaps", "pickers", nil, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command("PickKeymaps", load_pick_run_func("keymaps", "pickers", nil, "mini.extra"), {})
 
-vim.api.nvim_create_user_command("PickDocumentSymbol", function()
-	load_pick_run_func("lsp", "pickers", { scope = "document_symbol" }, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command(
+	"PickDocumentSymbol",
+	load_pick_run_func("lsp", "pickers", { scope = "document_symbol" }, "mini.extra"),
+	{}
+)
 
-vim.api.nvim_create_user_command("PickWorkspaceSymbol", function()
-	load_pick_run_func("lsp", "pickers", { scope = "workspace_symbol" }, "mini.extra")
-end, {})
+vim.api.nvim_create_user_command(
+	"PickWorkspaceSymbol",
+	load_pick_run_func("lsp", "pickers", { scope = "workspace_symbol" }, "mini.extra"),
+	{}
+)
 
 -- LSP locations: jump straight there when there is one result, otherwise pick from the list
 ---@param item vim.quickfix.entry
@@ -189,6 +194,7 @@ local function lsp_pick(method)
 
 			vim.cmd.PickLoad()
 			vim.cmd.IconsLoad()
+			vim.cmd.FilesClose()
 			for _, item in ipairs(items) do
 				item.path = item.filename
 				item.text = string.format(

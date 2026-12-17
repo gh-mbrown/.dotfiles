@@ -11,6 +11,16 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+---Loads Fugitive and runs the passed function
+---@param func function()
+---@param arg string|nil
+local function load_git_run_func(func, arg)
+	vim.cmd.FugitiveLoad()
+	return function(_)
+		func(arg)
+	end
+end
+
 local loaded = false
 vim.api.nvim_create_user_command("FugitiveLoad", function()
 	if loaded then
@@ -21,50 +31,12 @@ vim.api.nvim_create_user_command("FugitiveLoad", function()
 	vim.cmd.packadd("vim-fugitive")
 end, {})
 
--- Placeholders so :Git / :G work before load; fugitive redefines both when it loads
-for _, name in ipairs({ "Git", "G" }) do
-	vim.api.nvim_create_user_command(name, function(cmd)
-		vim.cmd.FugitiveLoad()
-		vim.cmd(cmd.mods .. " Git" .. (cmd.bang and "!" or "") .. " " .. cmd.args)
-	end, {
-		nargs = "*",
-		bang = true,
-		complete = function(...)
-			vim.cmd.FugitiveLoad()
-			return vim.fn["fugitive#Complete"](...)
-		end,
-	})
-end
-
-vim.api.nvim_create_user_command("FugitiveOpen", function()
-	vim.cmd.FugitiveLoad()
-	vim.cmd.Git()
-end, {})
-
-vim.api.nvim_create_user_command("FugitiveBlame", function()
-	vim.cmd.FugitiveLoad()
-	vim.cmd.Git("blame")
-end, {})
-
-vim.api.nvim_create_user_command("FugitiveMergeTool", function()
-	vim.cmd.FugitiveLoad()
-	vim.cmd.Git("mergetool")
-end, {})
-
-vim.api.nvim_create_user_command("FugitiveDiffSplit", function()
-	vim.cmd.FugitiveLoad()
-	vim.cmd.Gvdiffsplit()
-end, {})
-
-vim.api.nvim_create_user_command("FugitivePull", function()
-	vim.cmd.FugitiveLoad()
-	vim.cmd.Git("pull --rebase")
-end, {})
-
-vim.api.nvim_create_user_command("FugitivePush", function()
-	vim.cmd.FugitivePull()
-	vim.cmd.Git("push")
-end, {})
+vim.api.nvim_create_user_command("FugitiveOpen", load_git_run_func(vim.cmd.Git), {})
+vim.api.nvim_create_user_command("FugitiveBlame", load_git_run_func(vim.cmd.Git, "blame"), {})
+vim.api.nvim_create_user_command("FugitiveMergeTool", load_git_run_func(vim.cmd.Git, "mergetool"), {})
+vim.api.nvim_create_user_command("FugitiveDiffSplit", load_git_run_func(vim.cmd.Gvdiffsplit), {})
+vim.api.nvim_create_user_command("FugitivePull", load_git_run_func(vim.cmd.Git, "pull --rebase"), {})
+vim.api.nvim_create_user_command("FugitivePush", load_git_run_func(vim.cmd.Git, "push"), {})
 
 vim.keymap.set("n", "<leader>gg", "<cmd>FugitiveOpen<CR>", { desc = "Fugitive" })
 vim.keymap.set("n", "<leader>gl", "<cmd>FugitiveBlame<CR>", { desc = "Fugitive Blame" })

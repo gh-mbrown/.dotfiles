@@ -3,10 +3,12 @@ require("utils.pack").add({
 })
 
 ---Loads ToggleTerm and runs the passed function
----@param func fun()
+---@param func function()
 local function load_term_run_func(func)
-	vim.cmd.TerminalLoad()
-	func()
+	return function(_)
+		vim.cmd.TerminalLoad()
+		func()
+	end
 end
 
 local loaded = false
@@ -28,9 +30,7 @@ vim.api.nvim_create_user_command("TerminalLoad", function()
 	})
 end, {})
 
-vim.api.nvim_create_user_command("TerminalToggle", function()
-	load_term_run_func(vim.cmd.ToggleTerm)
-end, {})
+vim.api.nvim_create_user_command("TerminalToggle", load_term_run_func(vim.cmd.ToggleTerm), {})
 
 ---Shows the terminal's own buffer in the picker window, so the preview keeps the terminal's colors
 ---@param win integer picker window
@@ -104,14 +104,8 @@ local function pick_terminal()
 end
 
 vim.api.nvim_create_user_command("TerminalSelect", pick_terminal, {})
-
-vim.api.nvim_create_user_command("TerminalNew", function()
-	load_term_run_func(vim.cmd.TermNew)
-end, {})
-
-vim.api.nvim_create_user_command("TerminalRename", function()
-	load_term_run_func(vim.cmd.ToggleTermSetName)
-end, {})
+vim.api.nvim_create_user_command("TerminalNew", load_term_run_func(vim.cmd.TermNew), {})
+vim.api.nvim_create_user_command("TerminalRename", load_term_run_func(vim.cmd.ToggleTermSetName), {})
 
 vim.keymap.set("n", "<M-`>", "<cmd>TerminalToggle<CR>", { desc = "Terminal Toggle" })
 vim.keymap.set("n", "<leader>pt", "<cmd>TerminalSelect<CR>", { desc = "Terminal Select" })
