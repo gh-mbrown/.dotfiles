@@ -35,7 +35,7 @@ vim.api.nvim_create_autocmd("UIEnter", {
 							{ hl = mode_hl, strings = { string.upper(mode) } },
 							{ hl = "MiniStatuslineDevInfo", strings = { git, diff, diagnostics } },
 							"%<",
-							{ hl = "MiniStatuslineFilename", strings = {} },
+							{ hl = "MiniStatuslineFilename", strings = { "%f%m%r" } },
 							"%=",
 							{ hl = "MiniStatuslineFileinfo", strings = { lsp } },
 							{ hl = mode_hl, strings = { "%l|%2v" } },

@@ -52,8 +52,7 @@ vim.opt.cinoptions = {
 	"(0",
 }
 vim.o.laststatus = 3
-vim.o.showtabline = 2
-vim.o.tabline = "%f %m%r"
+vim.o.showtabline = 0
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.cursorline = true
@@ -133,7 +132,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.api.nvim_create_autocmd("Filetype", {
-	pattern = "directory",
+	pattern = { "directory" },
 	callback = function(ev)
 		vim.bo[ev.buf].bufhidden = "wipe"
 	end,
@@ -187,6 +186,28 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
+-- TODO: Fix this
+vim.api.nvim_create_autocmd("TabLeave", {
+	callback = function()
+		if not vim.t.close_on_leave then
+			return
+		end
+		local tab = vim.api.nvim_get_current_tabpage()
+		vim.schedule(function()
+			if vim.api.nvim_tabpage_is_valid(tab) and #vim.api.nvim_list_tabpages() > 1 then
+				pcall(vim.cmd, vim.api.nvim_tabpage_get_number(tab) .. "tabclose")
+			end
+		end)
+	end,
+})
+vim.api.nvim_create_autocmd("TabNewEntered", {
+	command = "CloseOnLeave",
+})
+
+vim.api.nvim_create_user_command("CloseOnLeave", function()
+	vim.t.close_on_leave = true
+end, {})
+
 require("mbrown")
 
 vim.pack.add({
@@ -200,7 +221,7 @@ vim.pack.add({
 	{ src = mini_root .. "mini.pick" },
 	{ src = mini_root .. "mini.extra" },
 	{ src = mini_root .. "mini.statusline" },
-	{ src = git_root .. "saghen/blink.cmp", range = "1.*" },
+	{ src = git_root .. "saghen/blink.cmp", version = vim.version.range("1.*") },
 	{ src = git_root .. "rafamadriz/friendly-snippets" },
 	{ src = git_root .. "stevearc/conform.nvim" },
 	{ src = git_root .. "tpope/vim-fugitive" },

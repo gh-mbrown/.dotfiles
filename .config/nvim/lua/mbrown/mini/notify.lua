@@ -1,6 +1,10 @@
 local loaded = false
 local notify
 
+local ignored_lsps = {
+	fsautocomplete = true,
+}
+
 vim.api.nvim_create_user_command("NotifyLoad", function()
 	if loaded then
 		return
@@ -16,6 +20,17 @@ vim.api.nvim_create_user_command("NotifyLoad", function()
 		},
 	})
 	notify = mini_notify.make_notify()
+
+	vim.schedule(function()
+		local handler = vim.lsp.handlers["$/progress"]
+		vim.lsp.handlers["$/progress"] = function(err, result, ctx, config)
+			local client = vim.lsp.get_client_by_id(ctx.client_id)
+			if client and ignored_lsps[client.name] then
+				return
+			end
+			return handler(err, result, ctx, config)
+		end
+	end)
 end, {})
 
 vim.api.nvim_create_user_command("NotifyHistory", function()
