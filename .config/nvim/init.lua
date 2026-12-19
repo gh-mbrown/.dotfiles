@@ -11,10 +11,9 @@ _G.ignore_files = {
 	"fugitive",
 	"fugitiveblame",
 	"oil",
-	"oil_preview",
-	"oil_progress",
 	"mininotify",
 	"minipick",
+	"minifiles",
 	"blink-cmp-menu",
 	"blink-cmp-documentation",
 	"blink-cmp-signature",
@@ -52,6 +51,9 @@ vim.opt.cinoptions = {
 	"t0",
 	"(0",
 }
+vim.o.laststatus = 3
+vim.o.showtabline = 2
+vim.o.tabline = "%f %m%r"
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.cursorline = true
@@ -210,9 +212,10 @@ vim.pack.add({
 	{ src = git_root .. "numToStr/Navigator.nvim" },
 	{ src = git_root .. "nvim-treesitter/nvim-treesitter" },
 	{ src = git_root .. "mbbill/undotree" },
+	{ src = git_root .. "rose-pine/neovim", name = "rose-pine" },
 }, {
 	confirm = false,
 	load = function() end,
 })
 
-vim.cmd.colorscheme("catppuccin-nvim")
+vim.cmd.colorscheme("rose-pine")

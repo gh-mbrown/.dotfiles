@@ -11,7 +11,6 @@ vim.api.nvim_create_user_command("InputLoad", function()
 	input.setup({
 		handlers = {
 			key = function(state, key)
-				vim.print(key)
 				-- Ctrl + D
 				if key == "\4" then
 					state.input, state.caret = "", 1

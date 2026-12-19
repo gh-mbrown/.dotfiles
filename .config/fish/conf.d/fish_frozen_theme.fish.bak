@@ -5,36 +5,36 @@
 #     man fish-interactive | less +/^SYNTAX.HIGHLIGHTING
 # for appropriate commands to add to ~/.config/fish/config.fish instead.
 
-set --global fish_color_autosuggestion brblack
-set --global fish_color_cancel --reverse
-set --global fish_color_command --reset
-set --global fish_color_comment red
-set --global fish_color_cwd green
-set --global fish_color_cwd_root red
-set --global fish_color_end green
-set --global fish_color_error brred
-set --global fish_color_escape brcyan
+set --global fish_color_autosuggestion 6c7086
+set --global fish_color_cancel f38ba8
+set --global fish_color_command 89b4fa
+set --global fish_color_comment 7f849c
+set --global fish_color_cwd f9e2af
+set --global fish_color_cwd_root 
+set --global fish_color_end fab387
+set --global fish_color_error f38ba8
+set --global fish_color_escape eba0ac
 set --global fish_color_gray 6c7086
-set --global fish_color_history_current --bold
-set --global fish_color_host --reset
-set --global fish_color_host_remote yellow
+set --global fish_color_history_current 
+set --global fish_color_host 89b4fa
+set --global fish_color_host_remote a6e3a1
 set --global fish_color_keyword cba6f7
-set --global fish_color_normal --reset
-set --global fish_color_operator brcyan
+set --global fish_color_normal cdd6f4
+set --global fish_color_operator f5c2e7
 set --global fish_color_option a6e3a1
-set --global fish_color_param cyan
-set --global fish_color_quote yellow
-set --global fish_color_redirection cyan --bold
-set --global fish_color_search_match white --bold --background=brblack
-set --global fish_color_selection white --bold --background=brblack
-set --global fish_color_status red
-set --global fish_color_user brgreen
-set --global fish_color_valid_path --underline=single
+set --global fish_color_param f2cdcd
+set --global fish_color_quote a6e3a1
+set --global fish_color_redirection f5c2e7
+set --global fish_color_search_match --background=313244
+set --global fish_color_selection --background=313244
+set --global fish_color_status f38ba8
+set --global fish_color_user 94e2d5
+set --global fish_color_valid_path 
 set --global fish_pager_color_completion cdd6f4
-set --global fish_pager_color_description yellow --italics
-set --global fish_pager_color_prefix --bold --underline=single
-set --global fish_pager_color_progress brwhite --bold --background=cyan
-set --global fish_pager_color_selected_background --reverse
+set --global fish_pager_color_description 6c7086
+set --global fish_pager_color_prefix f5c2e7
+set --global fish_pager_color_progress 6c7086
+set --global fish_pager_color_selected_background 
 set --global fish_pager_color_selected_completion 
 set --global fish_pager_color_selected_description 
 set --global fish_pager_color_selected_prefix 
