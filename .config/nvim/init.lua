@@ -1,5 +1,5 @@
-_G.git_root = "https://github.com/"
-_G.mini_root = _G.git_root .. "nvim-mini/"
+local git_root = "https://github.com/"
+local mini_root = git_root .. "nvim-mini/"
 _G.ignore_files = {
 	"undotree",
 	"git",
@@ -26,10 +26,15 @@ vim.g.mapleader = " "
 if vim.o.shadafile ~= "NONE" then
 	local shada = vim.o.shada
 	vim.o.shada = ""
-	require("utils.pack").after_draw(function()
-		vim.o.shada = shada
-		vim.cmd("silent! rshada")
-	end)
+	vim.api.nvim_create_autocmd("UIEnter", {
+		once = true,
+		callback = function()
+			vim.defer_fn(function()
+				vim.o.shada = shada
+				vim.cmd("silent! rshada")
+			end, 1)
+		end,
+	})
 end
 
 vim.o.undofile = true
@@ -125,6 +130,13 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+vim.api.nvim_create_autocmd("Filetype", {
+	pattern = "directory",
+	callback = function(ev)
+		vim.bo[ev.buf].bufhidden = "wipe"
+	end,
+})
+
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
 		vim.keymap.set(
@@ -172,3 +184,35 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		})
 	end,
 })
+
+require("mbrown")
+
+vim.pack.add({
+	{ src = git_root .. "catppuccin/nvim", name = "catppuccin" },
+	{ src = mini_root .. "mini.bufremove" },
+	{ src = mini_root .. "mini.cmdline" },
+	{ src = mini_root .. "mini.files" },
+	{ src = mini_root .. "mini.icons" },
+	{ src = mini_root .. "mini.input" },
+	{ src = mini_root .. "mini.notify" },
+	{ src = mini_root .. "mini.pick" },
+	{ src = mini_root .. "mini.extra" },
+	{ src = mini_root .. "mini.statusline" },
+	{ src = git_root .. "saghen/blink.cmp", range = "1.*" },
+	{ src = git_root .. "rafamadriz/friendly-snippets" },
+	{ src = git_root .. "stevearc/conform.nvim" },
+	{ src = git_root .. "tpope/vim-fugitive" },
+	{ src = git_root .. "lewis6991/gitsigns.nvim" },
+	{ src = git_root .. "smoka7/hop.nvim" },
+	{ src = git_root .. "neovim/nvim-lspconfig" },
+	{ src = git_root .. "windwp/nvim-autopairs" },
+	{ src = git_root .. "akinsho/toggleterm.nvim" },
+	{ src = git_root .. "numToStr/Navigator.nvim" },
+	{ src = git_root .. "nvim-treesitter/nvim-treesitter" },
+	{ src = git_root .. "mbbill/undotree" },
+}, {
+	confirm = false,
+	load = function() end,
+})
+
+vim.cmd.colorscheme("catppuccin-nvim")

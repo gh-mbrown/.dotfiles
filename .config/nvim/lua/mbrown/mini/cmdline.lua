@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.mini_root .. "mini.cmdline" },
-})
-
 local loaded = false
 vim.api.nvim_create_user_command("CmdlineLoad", function()
 	if loaded then

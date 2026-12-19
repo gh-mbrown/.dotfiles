@@ -11,10 +11,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 	end,
 })
 
-require("utils.pack").add({
-	{ src = _G.git_root .. "nvim-treesitter/nvim-treesitter" },
-})
-
 local remaps = {
 	cs = "c_sharp",
 	jsonc = "json",

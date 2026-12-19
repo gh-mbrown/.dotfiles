@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.mini_root .. "mini.bufremove" },
-})
-
 local loaded = false
 vim.api.nvim_create_user_command("BufremoveLoad", function()
 	if loaded then
@@ -34,10 +30,3 @@ vim.keymap.set("n", "<leader>bd", "<cmd>BufremoveDelete<CR>", { desc = "Delete c
 vim.keymap.set("n", "<leader>bw", "<cmd>BufremoveWipeout<CR>", { desc = "Wipeout current buffer" })
 vim.keymap.set("n", "<leader>bp", "<cmd>BufremoveHide<CR>", { desc = "Hide current buffer" })
 vim.keymap.set("t", "<C-x>", "<cmd>BufremoveDelete<CR>", { desc = "Delete current buffer terminal" })
-
-vim.api.nvim_create_autocmd("Filetype", {
-	pattern = "directory",
-	callback = function(ev)
-		vim.bo[ev.buf].bufhidden = "wipe"
-	end,
-})

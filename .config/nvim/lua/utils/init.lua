@@ -1,7 +1,6 @@
 local M = {}
 local lazy = {
 	buffers = "utils.buffers",
-	quickfix = "utils.quickfix",
 }
 
 setmetatable(M, {

@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.git_root .. "akinsho/toggleterm.nvim" },
-})
-
 ---Loads ToggleTerm and runs the passed function
 ---@param func function()
 local function load_term_run_func(func)
@@ -29,8 +25,6 @@ vim.api.nvim_create_user_command("TerminalLoad", function()
 		},
 	})
 end, {})
-
-vim.api.nvim_create_user_command("TerminalToggle", load_term_run_func(vim.cmd.ToggleTerm), {})
 
 ---Shows the terminal's own buffer in the picker window, so the preview keeps the terminal's colors
 ---@param win integer picker window
@@ -103,6 +97,7 @@ local function pick_terminal()
 	})
 end
 
+vim.api.nvim_create_user_command("TerminalToggle", load_term_run_func(vim.cmd.ToggleTerm), {})
 vim.api.nvim_create_user_command("TerminalSelect", pick_terminal, {})
 vim.api.nvim_create_user_command("TerminalNew", load_term_run_func(vim.cmd.TermNew), {})
 vim.api.nvim_create_user_command("TerminalRename", load_term_run_func(vim.cmd.ToggleTermSetName), {})

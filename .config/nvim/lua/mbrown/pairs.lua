@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.git_root .. "windwp/nvim-autopairs" },
-})
-
 local loaded = false
 vim.api.nvim_create_user_command("PairsLoad", function()
 	if loaded then

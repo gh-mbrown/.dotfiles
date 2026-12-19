@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.git_root .. "mbbill/undotree" },
-})
-
 vim.g.undotree_DiffCommand = vim.fn.has("win32") == 1 and "FC" or "diff"
 vim.g.undotree_SetFocusWhenToggle = 1
 vim.g.undotree_WindowLayout = 2

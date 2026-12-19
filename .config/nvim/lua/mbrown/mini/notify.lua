@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.mini_root .. "mini.notify" },
-})
-
 local loaded = false
 local notify
 

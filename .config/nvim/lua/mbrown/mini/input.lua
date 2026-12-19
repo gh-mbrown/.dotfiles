@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.mini_root .. "mini.input" },
-})
-
 local loaded = false
 vim.api.nvim_create_user_command("InputLoad", function()
 	if loaded then

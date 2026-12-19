@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.git_root .. "neovim/nvim-lspconfig" },
-})
-
 local all_servers = {
 	lua = { "lua_ls" },
 	ocaml = { "ocamllsp" },

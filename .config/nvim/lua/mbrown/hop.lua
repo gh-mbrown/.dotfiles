@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.git_root .. "smoka7/hop.nvim" },
-})
-
 ---Loads Hop and runs the passed function name
 ---@param fn string
 ---@param pos string|nil

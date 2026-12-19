@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.git_root .. "tpope/vim-fugitive" },
-})
-
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "gitcommit",
 	callback = function()

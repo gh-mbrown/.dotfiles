@@ -1,8 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.git_root .. "saghen/blink.cmp", range = "1.*" },
-	{ src = _G.git_root .. "rafamadriz/friendly-snippets" },
-})
-
 local loaded = false
 vim.api.nvim_create_user_command("CmpLoad", function()
 	if loaded then

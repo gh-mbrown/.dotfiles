@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.git_root .. "catppuccin/nvim", name = "catppuccin" },
-})
-
 vim.api.nvim_create_autocmd("ColorSchemePre", {
 	once = true,
 	pattern = "catppuccin-nvim",

@@ -1,7 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.git_root .. "stevearc/conform.nvim" },
-})
-
 local formatters_by_ft = {
 	lua = { "stylua", lsp_format = "fallback" },
 	zig = { "zigfmt", lsp_format = "fallback" },

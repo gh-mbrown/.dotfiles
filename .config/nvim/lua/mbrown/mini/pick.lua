@@ -1,8 +1,3 @@
-require("utils.pack").add({
-	{ src = _G.mini_root .. "mini.pick" },
-	{ src = _G.mini_root .. "mini.extra" },
-})
-
 ---Passes in function name, package to require, module to call function, and options to load picker
 ---@param func string
 ---@param module string|nil
@@ -22,9 +17,7 @@ local function load_pick_run_func(func, module, local_opts, to_require, opts)
 	end
 end
 
-local select = function(_, _, _, _)
-	vim.print("Not Implemented")
-end
+local select
 
 vim.ui.select = function(items, opts, on_choice)
 	vim.cmd.PickLoad()
