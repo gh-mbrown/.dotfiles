@@ -195,7 +195,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 require("mbrown")
 
 vim.pack.add({
-	{ src = git_root .. "catppuccin/nvim", name = "catppuccin" },
 	{ src = mini_root .. "mini.bufremove" },
 	{ src = mini_root .. "mini.cmdline" },
 	{ src = mini_root .. "mini.files" },
@@ -207,6 +206,7 @@ vim.pack.add({
 	{ src = mini_root .. "mini.statusline" },
 	{ src = mini_root .. "mini.completion" },
 	{ src = mini_root .. "mini.snippets" },
+	{ src = git_root .. "catppuccin/nvim", name = "catppuccin" },
 	{ src = git_root .. "rafamadriz/friendly-snippets" },
 	{ src = git_root .. "stevearc/conform.nvim" },
 	{ src = git_root .. "tpope/vim-fugitive" },
