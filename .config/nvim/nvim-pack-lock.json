@@ -4,11 +4,6 @@
       "rev": "91d86506ac2a039504d5205d32a1d4bc7aa57072",
       "src": "https://github.com/numToStr/Navigator.nvim"
     },
-    "blink.cmp": {
-      "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
-      "src": "https://github.com/saghen/blink.cmp",
-      "version": "1.0.0 - 2.0.0"
-    },
     "catppuccin": {
       "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
       "src": "https://github.com/catppuccin/nvim"
@@ -37,6 +32,10 @@
       "rev": "842ae3fe52c49e9724b889790e9d0aaf4110d09a",
       "src": "https://github.com/nvim-mini/mini.cmdline"
     },
+    "mini.completion": {
+      "rev": "cdf8bdff3d98b1ef10dde0a3d4e727358fa89d41",
+      "src": "https://github.com/nvim-mini/mini.completion"
+    },
     "mini.extra": {
       "rev": "4384356a18a230de6f4c930a8fc720085c3fa0df",
       "src": "https://github.com/nvim-mini/mini.extra"
@@ -60,6 +59,10 @@
     "mini.pick": {
       "rev": "da1e0a2ffc88e25a69261624668f11b48268146b",
       "src": "https://github.com/nvim-mini/mini.pick"
+    },
+    "mini.snippets": {
+      "rev": "493cc4678488b6352b54fb722eda739014f65129",
+      "src": "https://github.com/nvim-mini/mini.snippets"
     },
     "mini.statusline": {
       "rev": "5b71f198cf3a2039d1786362274316841379b665",

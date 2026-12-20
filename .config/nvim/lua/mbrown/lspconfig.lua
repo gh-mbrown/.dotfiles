@@ -34,9 +34,10 @@ vim.api.nvim_create_autocmd("FileType", {
 		-- Deferred so loading vim.lsp and spawning the server happen after the first draw
 		vim.schedule(function()
 			vim.cmd.LspconfigLoad()
-			-- Both must be set up before the server starts: blink.cmp for its client
+			-- Both must be set up before the server starts: mini.completion for its client
 			-- capabilities, mini.notify to catch the server's progress messages
-			vim.cmd.CmpLoad()
+			vim.cmd.CompletionLoad()
+			vim.lsp.config("*", { capabilities = MiniCompletion.get_lsp_capabilities() })
 			vim.cmd.NotifyLoad()
 			for _, server in ipairs(servers) do
 				vim.lsp.enable(server)

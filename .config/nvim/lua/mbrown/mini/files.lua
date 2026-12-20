@@ -30,7 +30,11 @@ end, {})
 vim.api.nvim_create_user_command("FilesOpen", function(cmd)
 	local file = cmd.args ~= "" and cmd.args or vim.api.nvim_buf_get_name(0)
 	vim.cmd.FilesLoad()
-	require("mini.files").open(file)
+	local files = require("mini.files")
+	if files.get_explorer_state() then
+		return
+	end
+	files.open(file)
 end, { nargs = "?" })
 
 vim.api.nvim_create_user_command("FilesCWD", function()

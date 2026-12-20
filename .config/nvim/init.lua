@@ -10,13 +10,9 @@ _G.ignore_files = {
 	"diff",
 	"fugitive",
 	"fugitiveblame",
-	"oil",
 	"mininotify",
 	"minipick",
 	"minifiles",
-	"blink-cmp-menu",
-	"blink-cmp-documentation",
-	"blink-cmp-signature",
 }
 vim.loader.enable()
 vim.g.mapleader = " "
@@ -72,6 +68,8 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.splitright = true
 vim.o.splitbelow = true
+vim.o.pumborder = "bold"
+vim.o.pumheight = 15
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_nvim_dir_plugin = 1
@@ -131,8 +129,16 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+vim.api.nvim_create_autocmd({ "FileType", "TermOpen" }, {
+	pattern = { "toggleterm", "term://*" },
+	callback = function()
+		vim.wo.number = true
+		vim.wo.relativenumber = true
+	end,
+})
+
 vim.api.nvim_create_autocmd("Filetype", {
-	pattern = { "directory" },
+	pattern = { "directory", "checkhealth" },
 	callback = function(ev)
 		vim.bo[ev.buf].bufhidden = "wipe"
 	end,
@@ -186,28 +192,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
--- TODO: Fix this
-vim.api.nvim_create_autocmd("TabLeave", {
-	callback = function()
-		if not vim.t.close_on_leave then
-			return
-		end
-		local tab = vim.api.nvim_get_current_tabpage()
-		vim.schedule(function()
-			if vim.api.nvim_tabpage_is_valid(tab) and #vim.api.nvim_list_tabpages() > 1 then
-				pcall(vim.cmd, vim.api.nvim_tabpage_get_number(tab) .. "tabclose")
-			end
-		end)
-	end,
-})
-vim.api.nvim_create_autocmd("TabNewEntered", {
-	command = "CloseOnLeave",
-})
-
-vim.api.nvim_create_user_command("CloseOnLeave", function()
-	vim.t.close_on_leave = true
-end, {})
-
 require("mbrown")
 
 vim.pack.add({
@@ -221,7 +205,8 @@ vim.pack.add({
 	{ src = mini_root .. "mini.pick" },
 	{ src = mini_root .. "mini.extra" },
 	{ src = mini_root .. "mini.statusline" },
-	{ src = git_root .. "saghen/blink.cmp", version = vim.version.range("1.*") },
+	{ src = mini_root .. "mini.completion" },
+	{ src = mini_root .. "mini.snippets" },
 	{ src = git_root .. "rafamadriz/friendly-snippets" },
 	{ src = git_root .. "stevearc/conform.nvim" },
 	{ src = git_root .. "tpope/vim-fugitive" },

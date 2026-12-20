@@ -7,6 +7,9 @@ local function get_lsps()
 		:map(function(client)
 			return client.name
 		end)
+		:filter(function(client)
+			return client ~= "mini.snippets"
+		end)
 		:totable()
 
 	if #names > 1 then
