@@ -36,8 +36,8 @@ vim.api.nvim_create_autocmd("FileType", {
 			vim.cmd.LspconfigLoad()
 			-- Both must be set up before the server starts: mini.completion for its client
 			-- capabilities, mini.notify to catch the server's progress messages
-			vim.cmd.CompletionLoad()
-			vim.lsp.config("*", { capabilities = MiniCompletion.get_lsp_capabilities() })
+			vim.cmd.CmpLoad()
+			-- vim.lsp.config("*", { capabilities = MiniCompletion.get_lsp_capabilities() })
 			vim.cmd.NotifyLoad()
 			for _, server in ipairs(servers) do
 				vim.lsp.enable(server)

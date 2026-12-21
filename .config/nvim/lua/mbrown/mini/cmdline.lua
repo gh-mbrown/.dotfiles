@@ -8,7 +8,7 @@ vim.api.nvim_create_user_command("CmdlineLoad", function()
 	vim.cmd.packadd("mini.cmdline")
 	require("mini.cmdline").setup({
 		-- blink.cmp handles cmdline completion; mini's wildmenu autocomplete would show a second popup
-		autocomplete = { enable = true },
+		autocomplete = { enable = false },
 	})
 end, {})
 

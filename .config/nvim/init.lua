@@ -68,8 +68,6 @@ vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.splitright = true
 vim.o.splitbelow = true
-vim.o.pumborder = "bold"
-vim.o.pumheight = 15
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_nvim_dir_plugin = 1
@@ -203,14 +201,10 @@ vim.pack.add({
 	{ src = mini_root .. "mini.notify" },
 	{ src = mini_root .. "mini.pick" },
 	{ src = mini_root .. "mini.extra" },
-	{ src = mini_root .. "mini.statusline" },
-	{ src = mini_root .. "mini.completion" },
-	{ src = mini_root .. "mini.snippets" },
 	{ src = git_root .. "catppuccin/nvim", name = "catppuccin" },
 	{ src = git_root .. "rafamadriz/friendly-snippets" },
 	{ src = git_root .. "stevearc/conform.nvim" },
 	{ src = git_root .. "tpope/vim-fugitive" },
-	{ src = git_root .. "lewis6991/gitsigns.nvim" },
 	{ src = git_root .. "smoka7/hop.nvim" },
 	{ src = git_root .. "neovim/nvim-lspconfig" },
 	{ src = git_root .. "windwp/nvim-autopairs" },
@@ -219,6 +213,9 @@ vim.pack.add({
 	{ src = git_root .. "nvim-treesitter/nvim-treesitter" },
 	{ src = git_root .. "mbbill/undotree" },
 	{ src = git_root .. "rose-pine/neovim", name = "rose-pine" },
+	{ src = git_root .. "nvim-lualine/lualine.nvim" },
+	{ src = git_root .. "DNLHC/glance.nvim" },
+	{ src = git_root .. "saghen/blink.cmp", version = vim.version.range("1.*") },
 }, {
 	confirm = false,
 	load = function() end,
