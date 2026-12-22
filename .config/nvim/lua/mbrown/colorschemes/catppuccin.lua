@@ -18,12 +18,13 @@ vim.api.nvim_create_autocmd("ColorSchemePre", {
 			end,
 			auto_integrations = false,
 			integrations = {
-				blink_cmp = true,
+				blink_cmp = {
+					style = "bordered",
+				},
 				hop = true,
 				mini = {
 					enabled = true,
 				},
-				gitsigns = true,
 			},
 		})
 	end,

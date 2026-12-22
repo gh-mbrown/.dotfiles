@@ -4,6 +4,9 @@ vim.api.nvim_create_autocmd("UIEnter", {
 		vim.defer_fn(function()
 			vim.cmd.packadd("lualine.nvim")
 			require("lualine").setup({
+				options = {
+					theme = "catppuccin-nvim",
+				},
 				sections = {
 					lualine_a = { "mode" },
 					lualine_b = { "branch", "diff", "diagnostics" },

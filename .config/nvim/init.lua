@@ -212,13 +212,11 @@ vim.pack.add({
 	{ src = git_root .. "numToStr/Navigator.nvim" },
 	{ src = git_root .. "nvim-treesitter/nvim-treesitter" },
 	{ src = git_root .. "mbbill/undotree" },
-	{ src = git_root .. "rose-pine/neovim", name = "rose-pine" },
 	{ src = git_root .. "nvim-lualine/lualine.nvim" },
-	{ src = git_root .. "DNLHC/glance.nvim" },
 	{ src = git_root .. "saghen/blink.cmp", version = vim.version.range("1.*") },
 }, {
 	confirm = false,
 	load = function() end,
 })
 
-vim.cmd.colorscheme("rose-pine")
+vim.cmd.colorscheme("catppuccin-nvim")

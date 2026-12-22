@@ -15,7 +15,6 @@ vim.api.nvim_create_user_command("TerminalLoad", function()
 	loaded = true
 
 	vim.cmd.packadd("toggleterm.nvim")
-	local ok, hi = pcall(require, "rose-pine.plugins.toggleterm")
 	require("toggleterm").setup({
 		open_mapping = "<M-`>",
 		hide_numbers = false,
@@ -24,7 +23,6 @@ vim.api.nvim_create_user_command("TerminalLoad", function()
 			border = "bold",
 			title_pos = "left",
 		},
-		highlights = ok and hi or nil,
 	})
 end, {})
 
