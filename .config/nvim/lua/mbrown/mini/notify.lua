@@ -3,6 +3,7 @@ local notify
 
 local ignored_lsps = {
 	fsautocomplete = true,
+	zls = true,
 }
 
 vim.api.nvim_create_user_command("NotifyLoad", function()
