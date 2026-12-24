@@ -220,9 +220,10 @@ vim.pack.add({
 	{ src = git_root .. "mbbill/undotree" },
 	{ src = git_root .. "nvim-lualine/lualine.nvim" },
 	{ src = git_root .. "saghen/blink.cmp", version = vim.version.range("1.*") },
+	{ src = git_root .. "marko-cerovac/material.nvim" },
 }, {
 	confirm = false,
 	load = function() end,
 })
 
-vim.cmd.colorscheme("catppuccin-nvim")
+vim.cmd.colorscheme("material")
