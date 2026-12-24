@@ -76,7 +76,7 @@ vim.api.nvim_create_user_command(
 	{}
 )
 
-vim.api.nvim_create_user_command("PickFiles", load_pick_run_func("files", nil, { tool = "fd" }), {})
+vim.api.nvim_create_user_command("PickFiles", load_pick_run_func("cli", nil, { command = { "fd", "-tf", "-H" } }), {})
 
 vim.api.nvim_create_user_command("PickGrep", load_pick_run_func("grep_live"), {})
 
@@ -95,18 +95,24 @@ vim.api.nvim_create_user_command("PickBuffers", function()
 					end
 
 					vim.cmd.BufremoveDelete(item.bufnr)
+					local bufs = vim.api.nvim_list_bufs()
+					local pick_bufs = {}
 
-					pick.set_picker_items(vim.iter(vim.api.nvim_list_bufs())
-						:filter(function(buf)
-							return (vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted) and buf ~= current_buf
-						end)
-						:map(function(buf)
-							return {
-								bufnr = buf,
-								text = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(buf), ":."),
-							}
-						end)
-						:totable())
+					for _, b in ipairs(bufs) do
+						if not vim.api.nvim_buf_is_valid(b) or not vim.bo[b].buflisted or b == current_buf then
+							goto continue
+						end
+
+						table.insert(pick_bufs, {
+							bufnr = b,
+							text = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":."),
+						})
+
+						::continue::
+					end
+
+					pick.set_picker_items(pick_bufs)
+					pick.set_picker_query({ "" })
 				end,
 			},
 		},
