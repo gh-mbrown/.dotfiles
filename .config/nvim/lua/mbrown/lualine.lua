@@ -16,10 +16,7 @@ vim.api.nvim_create_autocmd("UIEnter", {
 					},
 					lualine_x = {},
 					lualine_y = {
-						{
-							"lsp_status",
-							ignore_lsp = { "mini.snippets" },
-						},
+						"lsp_status",
 					},
 					lualine_z = { "location" },
 				},

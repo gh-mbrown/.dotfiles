@@ -1,3 +1,8 @@
+# TMUX =============================================================================
+if ($nu.is-interactive and "TMUX" not-in $env and "SSH_CONNECTION" not-in $env and "VSCODE_INJECTION" not-in $env) {
+  exec tmux new-session -A -s main
+}
+
 # GENERAL ==========================================================================
 $env.config.show_banner = false
 $env.config.bracketed_paste = true
@@ -100,3 +105,7 @@ def --env mc [dir: string] {
   mkdir $dir
   cd $dir
 }
+
+# THIRD PARTY CLIS ================================================================
+source "~/.zoxide.nu"
+source "~/.fzf.nu"
