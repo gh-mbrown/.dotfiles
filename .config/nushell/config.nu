@@ -95,7 +95,6 @@ $env.PROMPT_COMMAND = {||
 # ALIASES =========================================================================
 alias vim = nvim
 alias ff = fastfetch
-alias deploy = ./$env.HOME/repos/.dotfiles/deploy
 alias l = ls -al
 alias tarnow = tar -acf
 alias untar = tar -zxvf
@@ -104,6 +103,10 @@ alias untar = tar -zxvf
 def --env mc [dir: string] {
   mkdir $dir
   cd $dir
+}
+
+def --wrapped deploy [...args] {
+  ^$"($env.HOME)/repos/.dotfiles/deploy" ...$args
 }
 
 # THIRD PARTY CLIS ================================================================

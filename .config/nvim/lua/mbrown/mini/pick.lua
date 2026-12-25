@@ -76,7 +76,11 @@ vim.api.nvim_create_user_command(
 	{}
 )
 
-vim.api.nvim_create_user_command("PickFiles", load_pick_run_func("cli", nil, { command = { "fd", "-tf", "-H" } }), {})
+vim.api.nvim_create_user_command(
+	"PickFiles",
+	load_pick_run_func("cli", nil, { command = { "fd", "-tf", "-H" } }, nil, { source = { name = "Files" } }),
+	{}
+)
 
 vim.api.nvim_create_user_command("PickGrep", load_pick_run_func("grep_live"), {})
 
