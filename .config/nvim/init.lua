@@ -10,9 +10,7 @@ _G.ignore_files = {
 	"diff",
 	"fugitive",
 	"fugitiveblame",
-	"mininotify",
-	"minipick",
-	"minifiles",
+	"TelescopePromopt",
 }
 vim.loader.enable()
 vim.g.mapleader = " "
@@ -197,16 +195,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 require("mbrown")
-
 vim.pack.add({
 	{ src = mini_root .. "mini.bufremove" },
 	{ src = mini_root .. "mini.cmdline" },
-	{ src = mini_root .. "mini.files" },
-	{ src = mini_root .. "mini.icons" },
 	{ src = mini_root .. "mini.input" },
-	{ src = mini_root .. "mini.notify" },
-	{ src = mini_root .. "mini.pick" },
-	{ src = mini_root .. "mini.extra" },
 	{ src = git_root .. "catppuccin/nvim", name = "catppuccin" },
 	{ src = git_root .. "rafamadriz/friendly-snippets" },
 	{ src = git_root .. "stevearc/conform.nvim" },
@@ -221,9 +213,18 @@ vim.pack.add({
 	{ src = git_root .. "nvim-lualine/lualine.nvim" },
 	{ src = git_root .. "saghen/blink.cmp", version = vim.version.range("1.*") },
 	{ src = git_root .. "marko-cerovac/material.nvim" },
+	{ src = git_root .. "stevearc/oil.nvim" },
+	{ src = git_root .. "nvim-telescope/telescope.nvim" },
+	{ src = git_root .. "nvim-lua/plenary.nvim" },
+	{ src = git_root .. "nvim-telescope/telescope-fzy-native.nvim" },
+	{ src = git_root .. "nvim-telescope/telescope-ui-select.nvim" },
+	{ src = git_root .. "nvim-tree/nvim-web-devicons" },
+	{ src = git_root .. "rcarriga/nvim-notify" },
+	{ src = git_root .. "folke/noice.nvim" },
+	{ src = git_root .. "MunifTanjim/nui.nvim" },
 }, {
 	confirm = false,
 	load = function() end,
 })
 
-vim.cmd.colorscheme("material")
+vim.cmd.colorscheme("catppuccin-nvim")

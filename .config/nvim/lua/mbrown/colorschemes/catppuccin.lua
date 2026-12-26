@@ -25,6 +25,11 @@ vim.api.nvim_create_autocmd("ColorSchemePre", {
 				mini = {
 					enabled = true,
 				},
+				telescope = {
+					enabled = true,
+				},
+				noice = true,
+				notify = true,
 			},
 		})
 	end,

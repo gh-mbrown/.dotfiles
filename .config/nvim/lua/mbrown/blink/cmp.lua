@@ -9,14 +9,22 @@ vim.api.nvim_create_user_command("CmpLoad", function()
 	vim.cmd.packadd("friendly-snippets")
 
 	require("blink.cmp").setup({
+		enabled = function()
+			return not vim.tbl_contains(_G.ignore_files, vim.bo.filetype)
+		end,
 		cmdline = {
 			enabled = true,
 			keymap = {
 				preset = "inherit",
+				["<Tab>"] = { "show" },
+				["<C-h>"] = { "hide" },
 			},
 			completion = {
-				menu = {
-					auto_show = true,
+				-- menu = {
+				-- 	auto_show = true,
+				-- },
+				ghost_text = {
+					enabled = true,
 				},
 			},
 		},

@@ -13,7 +13,6 @@ vim.api.nvim_create_autocmd("FileType", {
 local function load_git_run_func(func, arg)
 	return function(_)
 		vim.cmd.FugitiveLoad()
-		vim.cmd.FilesClose()
 		func(arg)
 	end
 end
@@ -29,6 +28,7 @@ vim.api.nvim_create_user_command("FugitiveLoad", function()
 end, {})
 
 vim.api.nvim_create_user_command("FugitiveOpen", load_git_run_func(vim.cmd.Git), {})
+vim.api.nvim_create_user_command("FugitiveLog", load_git_run_func(vim.cmd.Git, "log"))
 vim.api.nvim_create_user_command("FugitiveBlame", load_git_run_func(vim.cmd.Git, "blame"), {})
 vim.api.nvim_create_user_command("FugitiveMergeTool", load_git_run_func(vim.cmd.Git, "mergetool"), {})
 vim.api.nvim_create_user_command("FugitiveDiffSplit", load_git_run_func(vim.cmd.Gvdiffsplit), {})
@@ -36,6 +36,7 @@ vim.api.nvim_create_user_command("FugitivePull", load_git_run_func(vim.cmd.Git, 
 vim.api.nvim_create_user_command("FugitivePush", load_git_run_func(vim.cmd.Git, "push"), {})
 
 vim.keymap.set("n", "<leader>gg", "<cmd>FugitiveOpen<CR>", { desc = "Fugitive" })
+vim.keymap.set("n", "<leader>gc", "<cmd>FugitiveLog<CR>", { desc = "Fugitive Log" })
 vim.keymap.set("n", "<leader>gl", "<cmd>FugitiveBlame<CR>", { desc = "Fugitive Blame" })
 vim.keymap.set("n", "<leader>gm", "<cmd>FugitiveMergeTool<CR>", { desc = "Fugitive Merge Tool" })
 vim.keymap.set("n", "<leader>gs", "<cmd>FugitiveDiffSplit<CR>", { desc = "Fugitive Diff Split" })

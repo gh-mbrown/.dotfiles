@@ -3,6 +3,7 @@ local formatters_by_ft = {
 	zig = { "zigfmt", lsp_format = "fallback" },
 	ocaml = { "ocamlformat", lsp_format = "fallback" },
 	cs = { "dotnet format", lsp_format = "fallback" },
+	go = { "gofmt", lsp_format = "fallback" },
 }
 
 local loaded = false
