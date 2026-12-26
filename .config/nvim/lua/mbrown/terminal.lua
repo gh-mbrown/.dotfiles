@@ -18,7 +18,7 @@ vim.api.nvim_create_user_command("TerminalLoad", function()
 	require("toggleterm").setup({
 		open_mapping = "<M-`>",
 		hide_numbers = false,
-		direction = "tab",
+		direction = "float",
 		float_opts = {
 			border = "bold",
 			title_pos = "left",

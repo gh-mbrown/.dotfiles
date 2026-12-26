@@ -17,6 +17,9 @@ vim.api.nvim_create_user_command("NoiceLoad", function()
 				opts = { skip = true },
 			},
 		},
+		presets = {
+			lsp_doc_border = true,
+		},
 	})
 
 	if vim.v.vim_did_enter == 1 then
