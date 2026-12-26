@@ -25,6 +25,9 @@ vim.api.nvim_create_autocmd("ColorSchemePre", {
 				},
 				noice = true,
 				notify = true,
+				harpoon = true,
+				neogit = true,
+				diffview = true,
 			},
 		})
 	end,

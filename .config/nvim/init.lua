@@ -8,8 +8,6 @@ _G.ignore_files = {
 	"qf",
 	"query",
 	"diff",
-	"fugitive",
-	"fugitiveblame",
 	"TelescopePromopt",
 }
 vim.loader.enable()
@@ -30,6 +28,7 @@ if vim.o.shadafile ~= "NONE" then
 	})
 end
 
+vim.opt.cmdheight = 0
 vim.o.undofile = true
 vim.o.autoread = true
 vim.o.mouse = "a"
@@ -108,7 +107,7 @@ vim.keymap.set("n", ">", ">>", { desc = "Indent" })
 vim.keymap.set("x", "p", "P", { desc = "Paste" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
-vim.keymap.set("n", "<C-n>", "<cmd>nohlsearch<CR>", { desc = "Clear highlight search" })
+vim.keymap.set("n", "<M-n>", "<cmd>nohlsearch<CR>", { desc = "Clear highlight search" })
 
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -201,7 +200,6 @@ vim.pack.add({
 	{ src = git_root .. "catppuccin/nvim", name = "catppuccin" },
 	{ src = git_root .. "rafamadriz/friendly-snippets" },
 	{ src = git_root .. "stevearc/conform.nvim" },
-	{ src = git_root .. "tpope/vim-fugitive" },
 	{ src = git_root .. "smoka7/hop.nvim" },
 	{ src = git_root .. "neovim/nvim-lspconfig" },
 	{ src = git_root .. "windwp/nvim-autopairs" },
@@ -220,6 +218,9 @@ vim.pack.add({
 	{ src = git_root .. "folke/noice.nvim" },
 	{ src = git_root .. "MunifTanjim/nui.nvim" },
 	{ src = git_root .. "jiaoshijie/undotree" },
+	{ src = git_root .. "ThePrimeagen/harpoon", version = "harpoon2" },
+	{ src = git_root .. "NeogitOrg/neogit" },
+	{ src = git_root .. "sindrets/diffview.nvim" },
 }, {
 	confirm = false,
 	load = function() end,

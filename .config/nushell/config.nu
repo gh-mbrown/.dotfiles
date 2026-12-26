@@ -98,6 +98,7 @@ alias ff = fastfetch
 alias l = ls -al
 alias tarnow = tar -acf
 alias untar = tar -zxvf
+alias lr = ls **/*
 
 # FUNCTIONS =======================================================================
 def --env mc [dir: string] {
