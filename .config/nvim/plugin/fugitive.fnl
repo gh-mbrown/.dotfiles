@@ -37,5 +37,5 @@
 (vim.keymap.set :n :<leader>gd :<cmd>FugitiveDiffSplit<CR>
                 {:desc "Fugitive Diff Split"})
 
-(vim.keymap.set :n :<leader>gp :<cmd>FugitivePull {:desc "Fugitive Pull"})
-(vim.keymap.set :n :<leader>gP :<cmd>FugitivePush {:desc "Fugitive Push"})
+(vim.keymap.set :n :<leader>gp :<cmd>FugitivePull<CR> {:desc "Fugitive Pull"})
+(vim.keymap.set :n :<leader>gP :<cmd>FugitivePush<CR> {:desc "Fugitive Push"})
