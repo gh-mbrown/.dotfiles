@@ -2,9 +2,14 @@
 ---default runtimepath, so generated files never land in the config repo.
 ---
 ---  <config>/fnl/foo/bar.fnl      -> site/lua/foo/bar.lua      (require "foo.bar")
+---  <config>/fnl/colors/foo.fnl   -> site/colors/foo.lua       (:colorscheme foo)
 ---  <config>/after/lsp/foo.fnl    -> site/after/lsp/foo.lua    (same for plugin/, ftplugin/, ...)
 ---  <anywhere>/fnl/foo/bar.fnl    -> site/lua/foo/bar.lua
 ---  <anywhere>/bar.fnl            -> site/lua/bar.lua
+---
+---Colorschemes must not live in <config>/colors: `:colorscheme foo` stops at the
+---first runtime directory containing `colors/foo.*`, so foo.fnl there would
+---silently shadow the compiled site/colors/foo.lua.
 ---
 ---Macro files (`*.fnlm`, `macros.fnl`, `init-macros.fnl`) are never compiled
 ---themselves; changing one makes every config file stale.
@@ -98,7 +103,7 @@ function M.output_path(path)
 	path = normalize(path)
 	local rel
 	if M.in_config(path) then
-		rel = path:sub(#config + 2):gsub("^fnl/", "lua/")
+		rel = path:sub(#config + 2):gsub("^fnl/colors/", "colors/"):gsub("^fnl/", "lua/")
 	else
 		rel = "lua/" .. (path:match("^.*/fnl/(.+)$") or vim.fs.basename(path))
 	end
