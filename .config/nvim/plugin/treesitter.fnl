@@ -21,6 +21,12 @@
       (let [(ok added) (pcall vim.treesitter.language.add lang)]
         (and ok added (pcall vim.treesitter.start buf lang)))))
 
+(var loaded false)
+(fn load-treesitter []
+  (when (not loaded)
+    (set loaded true)
+    (vim.cmd.packadd :nvim-treesitter)))
+
 (vim.api.nvim_create_user_command :NewTreesitter
                                   (fn []
                                     (let [buf (vim.api.nvim_get_current_buf)
@@ -35,6 +41,7 @@
                                                         (when (vim.api.nvim_buf_is_valid buf)
                                                           (when (not (start-treesitter buf
                                                                                        lang))
+                                                            (load-treesitter)
                                                             (let [ts (require :nvim-treesitter)]
                                                               (if (and (not (vim.tbl_contains (ts.get_installed)
                                                                                               lang))
@@ -62,6 +69,7 @@
 
 (vim.api.nvim_create_user_command :TreesitterList
                                   (fn []
+                                    (load-treesitter)
                                     (let [buffer (require :buffer)
                                           ts (require :nvim-treesitter)]
                                       (buffer.list_to_buffer (ts.get_installed))))

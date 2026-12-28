@@ -66,7 +66,8 @@
 (vim.keymap.set :n :<leader>bw :<cmd>BufremoveWipeout<CR>
                 {:desc "Wipeout current buffer"})
 
-(vim.keymap.set :n :<leader>bp :<cmd>BufremoveHide {:desc "HideCurrentBuffer"})
+(vim.keymap.set :n :<leader>bp :<cmd>BufremoveHide<CR>
+                {:desc "HideCurrentBuffer"})
 
 ; Mini.Cmdline
 
@@ -167,6 +168,7 @@
 (vim.api.nvim_create_user_command :PickLoad
                                   (fn []
                                     (when (not pick-loaded)
+                                      (set pick-loaded true)
                                       (let [pick (require :mini.pick)]
                                         (pick.setup {:mappings {:delete_left :<M-d>
                                                                 :scroll_down :<C-d>
@@ -202,6 +204,7 @@
 (vim.api.nvim_create_user_command :ExtraLoad
                                   (fn []
                                     (when (not extra-loaded)
+                                      (set extra-loaded true)
                                       (vim.cmd.PickLoad)
                                       (let [extra (require :mini.extra)]
                                         (extra.setup)))))
@@ -221,6 +224,8 @@
 (load-extra-run-func :PickGitFiles :git_files)
 (load-extra-run-func :PickGitHunks :git_hunks {:n_context 1})
 (load-extra-run-func :PickKeymaps :keymaps)
+(load-extra-run-func :PickDocumentSymbols :lsp {:scope :document_symbol})
+(load-extra-run-func :PickWorkspaceSymbols :lsp {:scope :workspace_symbol})
 (vim.keymap.set :n :<leader>gb :<cmd>PickGitBranches<CR>
                 {:desc "Pick Git Branches"})
 
@@ -236,7 +241,15 @@
                                           (vim.keymap.set :n :<leader>pd
                                                           :<cmd>PickDiagnostic<CR>
                                                           {:desc "Pick Diagnositics"
-                                                           :buf ev.buffer}))})
+                                                           :buffer ev.buf})
+                                          (vim.keymap.set :n :<leader>ps
+                                                          :<cmd>PickDocumentSymbols<CR>
+                                                          {:desc "Pick Document Symbols"
+                                                           :buffer ev.buf})
+                                          (vim.keymap.set :n :<leader>pw
+                                                          :<cmd>PickWorkspaceSymbols<CR>
+                                                          {:desc "Pick Workspace Symbols"
+                                                           :buffer ev.buf}))})
 
 ; Mini.Statusline
 
@@ -271,7 +284,8 @@
 (vim.api.nvim_create_user_command :CompletionLoad
                                   (fn []
                                     (when (not completion-loaded)
-                                      (vim.cmd.IconsLoad) ; (set vim.o.pumborder :rounded)
+                                      (set completion-loaded true)
+                                      (vim.cmd.IconsLoad)
                                       (set vim.o.pumheight 10)
                                       (let [completion (require :mini.completion)
                                             icons (require :mini.icons)]
@@ -287,3 +301,49 @@
                              {:callback (fn [args]
                                           (set (. vim.bo args.buf :omnifunc)
                                                :v:lua.MiniCompletion.completefunc_lsp))})
+
+(var bracketed-loaded true)
+(vim.api.nvim_create_user_command :BracketedLoad
+                                  (fn []
+                                    (when (not bracketed-loaded)
+                                      (set bracketed-loaded true)
+                                      (let [bracket (require :mini.bracketed)
+                                            suffix {:suffix ""}]
+                                        (bracket.setup {:buffer suffix
+                                                        :comment suffix
+                                                        :conflict suffix
+                                                        :diagnostic suffix
+                                                        :file suffix
+                                                        :indent suffix
+                                                        :jump suffix
+                                                        :location suffix
+                                                        :multicursor suffix
+                                                        :oldfile suffix
+                                                        :quickfix suffix
+                                                        :treesitter suffix
+                                                        :undo suffix
+                                                        :window suffix
+                                                        :yank suffix})))))
+
+(fn load-bracketed-run-func [name func direction ?opts]
+  (vim.api.nvim_create_user_command name
+                                    (fn []
+                                      (vim.cmd.BracketedLoad)
+                                      (let [bracket (require :mini.bracketed)]
+                                        ((. bracket func) direction ?opts)))))
+
+(load-bracketed-run-func :BracketedQuickfixNext :quickfix :forward)
+(load-bracketed-run-func :BracketedQuickfixPrev :quickfix :backward)
+(load-bracketed-run-func :BracketedQuickfixFirst :quickfix :first)
+(load-bracketed-run-func :BracketedQuickfixLast :quickfix :last)
+(vim.keymap.set :n "]q" :<cmd>BracketedQuickfixNext<CR>
+                {:desc "Next Quickfix Item"})
+
+(vim.keymap.set :n "[q" :<cmd>BracketedQuickfixPrev<CR>
+                {:desc "Prev Quickfix Item"})
+
+(vim.keymap.set :n "[Q" :<cmd>BracketedQuickfixFirst<CR>
+                {:desc "First Quickfix Item"})
+
+(vim.keymap.set :n "]Q" :<cmd>BracketedQuickfixLast<CR>
+                {:desc "Last Quickfix Item"})

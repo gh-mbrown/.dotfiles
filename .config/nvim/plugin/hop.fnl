@@ -11,6 +11,7 @@
                                   (fn []
                                     (when (not loaded)
                                       (set loaded true)
+                                      (vim.cmd.packadd :hop.nvim)
                                       (let [hop (require :hop)]
                                         (hop.setup {})))))
 

@@ -7,7 +7,12 @@ _G.ignore_files = {
 	"qf",
 	"query",
 	"diff",
-	"TelescopePromopt",
+	"directory",
+}
+local lazy = {
+	["hop.nvim"] = true,
+	["Navigator.nvim"] = true,
+	["nvim-treesitter"] = true,
 }
 vim.loader.enable()
 vim.g.mapleader = " "
@@ -97,6 +102,8 @@ vim.keymap.set("n", "<leader>wv", "<cmd>vsplit<CR>", { desc = "Split Screen Vert
 vim.keymap.set("n", "<leader>wq", "<cmd>close<CR>", { desc = "Close Window" })
 vim.keymap.set("n", "<leader>wc", "<cmd>only<CR>", { desc = "Close Not Current Windows" })
 vim.keymap.set("n", "<leader>wt", "<cmd>tabclose<CR>", { desc = "Close Tab" })
+vim.keymap.set("n", "<leader>ww", "<C-w>w", { desc = "Change to next window" })
+vim.keymap.set("n", "<leader>wp", "<C-w>p", { desc = "Changfe to previous window" })
 vim.keymap.set("n", "<leader>ii", "<cmd>Inspect<CR>", { desc = "Inspect" })
 vim.keymap.set("x", "<", "<gv", { desc = "Outdent" })
 vim.keymap.set("x", ">", ">gv", { desc = "Indent" })
@@ -106,8 +113,7 @@ vim.keymap.set("x", "p", "P", { desc = "Paste" })
 vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move Lines Down", silent = true })
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move Lines Up", silent = true })
 vim.keymap.set("n", "<M-n>", "<cmd>nohlsearch<CR>", { desc = "Clear highlight search" })
-vim.keymap.set("n", "<M-p>", "<C-w>p", { desc = "Change to previous window" })
-vim.keymap.set("n", "<M-w>", "<C-w>w", { desc = "Change to next window" })
+vim.keymap.set("n", "<M-q>", "<cmd>cexpr [] | cclose<CR>", { desc = "Close and clear quickfix list" })
 
 -- Autocmds
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -147,6 +153,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		)
 		vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { buffer = args.buf, desc = "Code Rename" })
 		vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { buffer = args.buf, desc = "Code Format" })
+		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, desc = "Goto Definition" })
+		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { buffer = args.buf, desc = "Goto Implementation" })
+		vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { buffer = args.buf, desc = "Goto Type Definition" })
+		vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = args.buf, desc = "Goto References" })
 		vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = args.buf, desc = "LSP Hover" })
 		vim.keymap.set("n", "J", vim.diagnostic.open_float, { desc = "Hover Diagnostic Info", buffer = args.buf })
 		vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
@@ -196,4 +206,9 @@ vim.pack.add({
 	{ src = git_root .. "tpope/vim-fugitive" },
 }, {
 	confirm = false,
+	load = function(p)
+		if not lazy[p.spec.name] then
+			vim.cmd.packadd({ p.spec.name, bang = true, magic = { file = true } })
+		end
+	end,
 })
