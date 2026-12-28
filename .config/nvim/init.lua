@@ -1,4 +1,3 @@
-local git_root = "https://github.com/"
 _G.ignore_files = {
 	"undotree",
 	"git",
@@ -8,11 +7,6 @@ _G.ignore_files = {
 	"query",
 	"diff",
 	"directory",
-}
-local lazy = {
-	["hop.nvim"] = true,
-	["Navigator.nvim"] = true,
-	["nvim-treesitter"] = true,
 }
 vim.loader.enable()
 vim.g.mapleader = " "
@@ -192,23 +186,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
 				prefix = "",
 			},
 		})
-	end,
-})
-
-vim.pack.add({
-	{ src = git_root .. "nvim-mini/mini.nvim" },
-	{ src = git_root .. "stevearc/conform.nvim" },
-	{ src = git_root .. "smoka7/hop.nvim" },
-	{ src = git_root .. "neovim/nvim-lspconfig" },
-	{ src = git_root .. "numToStr/Navigator.nvim" },
-	{ src = git_root .. "nvim-treesitter/nvim-treesitter" },
-	{ src = git_root .. "mbbill/undotree" },
-	{ src = git_root .. "tpope/vim-fugitive" },
-}, {
-	confirm = false,
-	load = function(p)
-		if not lazy[p.spec.name] then
-			vim.cmd.packadd({ p.spec.name, bang = true, magic = { file = true } })
-		end
 	end,
 })

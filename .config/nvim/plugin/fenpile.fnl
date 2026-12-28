@@ -5,6 +5,12 @@
                                           (let [fenpile (require :fenpile)]
                                             (fenpile.on_save ev.match)))})
 
+(vim.api.nvim_create_autocmd :User
+                             {:pattern :MiniFileActionDelete
+                              :callback (fn [args]
+                                          (vim.notify (.. "Deleted: "
+                                                          args.data.from)))})
+
 (vim.api.nvim_create_user_command :Fenpile
                                   (fn [cmd]
                                     (let [paths (if (> (length cmd.fargs) 0)
