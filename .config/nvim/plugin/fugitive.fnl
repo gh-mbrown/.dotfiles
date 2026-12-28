@@ -11,15 +11,8 @@
 (fn load-fugitive-run-func [name func ?args]
   (vim.api.nvim_create_user_command name
                                     (fn []
-                                      (vim.cmd.FugitiveLoad)
+                                      (vim.cmd.FilesClose)
                                       (func ?args))))
-
-(var loaded false)
-(vim.api.nvim_create_user_command :FugitiveLoad
-                                  (fn []
-                                    (when (not loaded)
-                                      (set loaded true)
-                                      (vim.cmd.packadd :vim-fugitive))))
 
 (load-fugitive-run-func :FugitiveOpen vim.cmd.Git)
 (load-fugitive-run-func :FugitiveLog vim.cmd.Git :log)

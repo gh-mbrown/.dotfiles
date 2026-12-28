@@ -1,5 +1,4 @@
 local git_root = "https://github.com/"
-local mini_root = git_root .. "nvim-mini/"
 _G.ignore_files = {
 	"undotree",
 	"git",
@@ -28,8 +27,6 @@ if vim.o.shadafile ~= "NONE" then
 	})
 end
 
--- vim.opt.cmdheight = 0
-vim.o.undofile = true
 vim.o.autoread = true
 vim.o.mouse = "a"
 vim.o.tabstop = 4
@@ -60,7 +57,7 @@ vim.o.scrolloff = 8
 vim.o.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 vim.o.updatetime = 50
-vim.o.winborder = "bold"
+vim.o.winborder = "rounded"
 vim.o.wrap = true
 vim.o.guicursor = "n-v-c-i:block"
 vim.o.splitright = true
@@ -69,7 +66,7 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_nvim_dir_plugin = 1
 vim.g.loaded_2html_plugin = 1
-vim.g.loaded_fzf = 1 -- Arch's /usr/share/vim/vimfiles fzf.vim (mini.pick is used instead)
+vim.g.loaded_fzf = 1
 vim.g.did_install_default_menus = 1
 vim.g.loaded_gzip = 1
 vim.g.loaded_getscript = 1
@@ -120,14 +117,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "help",
-	callback = function()
-		vim.wo.number = true
-		vim.wo.relativenumber = true
-	end,
-})
-
-vim.api.nvim_create_autocmd({ "FileType", "TermOpen" }, {
-	pattern = { "toggleterm", "term://*" },
 	callback = function()
 		vim.wo.number = true
 		vim.wo.relativenumber = true
@@ -196,32 +185,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 vim.pack.add({
-	{ src = mini_root .. "mini.bufremove" },
-	{ src = mini_root .. "mini.cmdline" },
-	{ src = git_root .. "catppuccin/nvim", name = "catppuccin" },
-	{ src = git_root .. "rafamadriz/friendly-snippets" },
+	{ src = git_root .. "nvim-mini/mini.nvim" },
 	{ src = git_root .. "stevearc/conform.nvim" },
 	{ src = git_root .. "smoka7/hop.nvim" },
 	{ src = git_root .. "neovim/nvim-lspconfig" },
-	{ src = git_root .. "windwp/nvim-autopairs" },
-	{ src = git_root .. "akinsho/toggleterm.nvim" },
 	{ src = git_root .. "numToStr/Navigator.nvim" },
 	{ src = git_root .. "nvim-treesitter/nvim-treesitter" },
-	{ src = git_root .. "nvim-lualine/lualine.nvim" },
-	{ src = git_root .. "saghen/blink.cmp", version = vim.version.range("1.*") },
-	{ src = git_root .. "stevearc/oil.nvim" },
-	{ src = git_root .. "nvim-telescope/telescope.nvim" },
-	{ src = git_root .. "nvim-lua/plenary.nvim" },
-	{ src = git_root .. "nvim-telescope/telescope-fzy-native.nvim" },
-	{ src = git_root .. "nvim-telescope/telescope-ui-select.nvim" },
-	{ src = git_root .. "nvim-tree/nvim-web-devicons" },
-	{ src = git_root .. "rcarriga/nvim-notify" },
-	{ src = git_root .. "folke/noice.nvim" },
-	{ src = git_root .. "MunifTanjim/nui.nvim" },
-	{ src = git_root .. "jiaoshijie/undotree" },
+	{ src = git_root .. "mbbill/undotree" },
 	{ src = git_root .. "tpope/vim-fugitive" },
-	{ src = git_root .. "nordtheme/vim", name = "nord" },
 }, {
 	confirm = false,
-	load = function() end,
 })

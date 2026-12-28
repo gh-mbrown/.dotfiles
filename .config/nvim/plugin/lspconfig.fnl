@@ -28,15 +28,6 @@
                                           (when ft_servers
                                             (tset servers args.match nil)
                                             (vim.schedule (fn []
-                                                            (vim.cmd.LspconfigLoad)
-                                                            (vim.cmd.CmpLoad)
-                                                            (vim.cmd.NoiceLoad)
+                                                            (vim.cmd.CompletionLoad)
                                                             (each [_ server (ipairs ft_servers)]
                                                               (vim.lsp.enable server))))))})
-
-(var loaded false)
-(vim.api.nvim_create_user_command :LspconfigLoad
-                                  (fn []
-                                    (when (not loaded)
-                                      (set loaded true)
-                                      (vim.cmd.packadd :nvim-lspconfig))))

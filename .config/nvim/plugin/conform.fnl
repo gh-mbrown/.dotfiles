@@ -12,7 +12,6 @@
                                   (fn []
                                     (when (not loaded)
                                       (set loaded true)
-                                      (vim.cmd.packadd :conform.nvim)
                                       (let [conform (require :conform)]
                                         (conform.setup {:formatters_by_ft formatters-by-ft})))))
 

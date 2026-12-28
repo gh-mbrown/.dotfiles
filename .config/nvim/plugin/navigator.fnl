@@ -9,7 +9,6 @@
                                   (fn []
                                     (when (not loaded)
                                       (set loaded true)
-                                      (vim.cmd.packadd :Navigator.nvim)
                                       (let [nav (require :Navigator)]
                                         (nav.setup)))))
 
