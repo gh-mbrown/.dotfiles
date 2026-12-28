@@ -155,12 +155,11 @@
 
 ; Mini.Pairs
 
-(vim.api.nvim_create_autocmd {1 :InsertEnter 2 :CmdlineEnter}
+(vim.api.nvim_create_autocmd :InsertEnter
                              {:once true
                               :callback (fn []
                                           (let [pairs (require :mini.pairs)]
-                                            (pairs.setup {:modes {:insert true
-                                                                  :command true}})))})
+                                            (pairs.setup {:modes {:insert true}})))})
 
 ; Mini.Pick
 
@@ -254,7 +253,8 @@
                                                                                              (sl.combine_groups {1 {:hl mode_hl
                                                                                                                     :strings {1 (string.upper mode)}}
                                                                                                                  2 {:hl :MiniStatuslineDevInfo
-                                                                                                                    :strings {1 diagnostics}}
+                                                                                                                    :strings {1 diagnostics
+                                                                                                                              2 "%{FugitiveStatusline()}"}}
                                                                                                                  3 :%<
                                                                                                                  4 {:hl :MiniStatuslineFilename
                                                                                                                     :strings {1 :%f%m%r}}

@@ -12,7 +12,7 @@
                                     (when (not loaded)
                                       (set loaded true)
                                       (let [hop (require :hop)]
-                                        (hop.setup)))))
+                                        (hop.setup {})))))
 
 (vim.api.nvim_create_user_command :HopBegWord (load-hop-run-func :hint_words)
                                   {})
