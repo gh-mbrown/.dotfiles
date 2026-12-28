@@ -8,6 +8,7 @@ _G.ignore_files = {
 	"diff",
 	"directory",
 }
+
 vim.loader.enable()
 vim.g.mapleader = " "
 

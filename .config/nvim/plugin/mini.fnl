@@ -8,6 +8,12 @@
                                       (let [icons (require :mini.icons)]
                                         (icons.setup)))))
 
+(vim.api.nvim_create_user_command :IconsTweakLsp
+                                  (fn []
+                                    (vim.cmd.IconsLoad)
+                                    (let [icons (require :mini.icons)]
+                                      (icons.tweak_lsp_kind))))
+
 ; Mini.Bufremove
 (var bufremove-loaded false)
 (vim.api.nvim_create_user_command :BufremoveLoad
@@ -160,7 +166,17 @@
                              {:once true
                               :callback (fn []
                                           (let [pairs (require :mini.pairs)]
-                                            (pairs.setup {:modes {:insert true}})))})
+                                            (pairs.setup {:modes {:insert true}})
+                                            (let [open pairs.open]
+                                              (set pairs.open
+                                                   (fn [pair neigh-pattern]
+                                                     (let [strings (require :strings)]
+                                                       (if (strings.in-string?)
+                                                           (vim.fn.strcharpart pair
+                                                                               0
+                                                                               1)
+                                                           (open pair
+                                                                 neigh-pattern))))))))})
 
 ; Mini.Pick
 
@@ -285,11 +301,9 @@
                                   (fn []
                                     (when (not completion-loaded)
                                       (set completion-loaded true)
-                                      (vim.cmd.IconsLoad)
                                       (set vim.o.pumheight 10)
-                                      (let [completion (require :mini.completion)
-                                            icons (require :mini.icons)]
-                                        (icons.tweak_lsp_kind)
+                                      (let [completion (require :mini.completion)]
+                                        (vim.cmd.IconsTweakLsp)
                                         (completion.setup {:delay {:completion 0
                                                                    :info 0
                                                                    :signature 0}
@@ -301,6 +315,18 @@
                              {:callback (fn [args]
                                           (set (. vim.bo args.buf :omnifunc)
                                                :v:lua.MiniCompletion.completefunc_lsp))})
+
+(vim.api.nvim_create_autocmd :InsertCharPre
+                             {:callback (fn []
+                                          (when (not= vim.bo.buftype :prompt)
+                                            (let [strings (require :strings)]
+                                              (set (vim.b.minicompletion_disable)
+                                                   (or (= vim.v.char "\"")
+                                                       (= vim.v.char "'")
+                                                       (strings.in-string?)
+                                                       false)))))})
+
+; Mini.Bracketed
 
 (var bracketed-loaded true)
 (vim.api.nvim_create_user_command :BracketedLoad

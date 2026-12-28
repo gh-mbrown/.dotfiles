@@ -96,12 +96,14 @@ $env.PROMPT_COMMAND = {||
 # ALIASES =========================================================================
 alias vim = nvim
 alias ff = fastfetch
-alias l = ls -al
 alias tarnow = tar -acf
 alias untar = tar -zxvf
 alias lr = ls **/*
 
 # FUNCTIONS =======================================================================
+def --env l [] {
+  ls -al | sort-by type
+}
 def --env mc [dir: string] {
   mkdir $dir
   cd $dir
