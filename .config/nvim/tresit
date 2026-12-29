@@ -1,0 +1,207 @@
+#!/usr/bin/sh
+# Treesitter parser manager for Neovim: ./tresit install | update | clean
+#
+# Only parsers are managed here. Their queries live in queries/<name> next to
+# this script; a parser that does not work with them is not installed.
+
+set -euf
+
+SITE_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/nvim/site"
+SELF="$(readlink -f "$0")"
+CONFIG_PATH="${SELF%/*}"
+LOCK_FILE="$CONFIG_PATH/tresit.lock"
+TMP_PATH="$SITE_PATH/.tresit.$$" # same filesystem as the targets, so mv is atomic
+JOBS="${TRESIT_JOBS:-4}"
+
+# <name> <url> [subdirectory holding the grammar]
+#   name: the language name Neovim uses, which is also the grammar's own name
+PARSERS="
+c               https://github.com/tree-sitter-grammars/tree-sitter-c
+bash            https://github.com/tree-sitter/tree-sitter-bash
+c_sharp         https://github.com/tree-sitter/tree-sitter-c-sharp
+cpp             https://github.com/tree-sitter/tree-sitter-cpp
+fennel          https://github.com/alexmozaidze/tree-sitter-fennel
+fsharp          https://github.com/ionide/tree-sitter-fsharp                  fsharp
+lua             https://github.com/tree-sitter-grammars/tree-sitter-lua
+nu              https://github.com/nushell/tree-sitter-nu
+ocaml           https://github.com/tree-sitter/tree-sitter-ocaml              grammars/ocaml
+ocaml_interface https://github.com/tree-sitter/tree-sitter-ocaml              grammars/interface
+powershell      https://github.com/airbus-cert/tree-sitter-powershell
+python          https://github.com/tree-sitter/tree-sitter-python
+query           https://github.com/tree-sitter-grammars/tree-sitter-query
+vim             https://github.com/tree-sitter-grammars/tree-sitter-vim
+vimdoc          https://github.com/neovim/tree-sitter-vimdoc
+yaml            https://github.com/tree-sitter-grammars/tree-sitter-yaml
+zig             https://github.com/tree-sitter-grammars/tree-sitter-zig
+"
+
+export GIT_TERMINAL_PROMPT=0 # fail on a mistyped url instead of asking for a login
+
+usage() {
+    cat <<EOF
+usage: ${0##*/} <command>
+
+  install   build missing parsers at the commits in tresit.lock
+  update    build the latest commit of every parser and rewrite tresit.lock
+  clean     remove parsers that are not listed in this script
+
+TRESIT_JOBS sets how many parsers are built at once (default 4)
+EOF
+}
+
+need() { # <command>...
+    for cmd in "$@"; do
+        command -v "$cmd" >/dev/null || {
+            echo "$cmd is not installed" >&2
+            exit 1
+        }
+    done
+}
+
+names() {
+    printf '%s\n' "$PARSERS" | awk 'NF { print $1 }'
+}
+
+lock_get() { # <name>
+    [ ! -f "$LOCK_FILE" ] || awk -v name="$1" '$1 == name { print $2 }' "$LOCK_FILE"
+}
+
+installed() { # <name>: the commit it was built from, if it is installed
+    [ ! -f "$SITE_PATH/parser/$1.so" ] || [ ! -f "$SITE_PATH/parser-info/$1.revision" ] ||
+        cat "$SITE_PATH/parser-info/$1.revision"
+}
+
+write_lock() { # <install|update>
+    # install only adds missing entries; update also moves existing ones
+    lock=$(for name in $(names); do
+        locked=$(lock_get "$name")
+        built=$(installed "$name")
+        if [ "$1" = update ]; then
+            commit=${built:-$locked}
+        else
+            commit=${locked:-$built}
+        fi
+        [ -z "$commit" ] || echo "$name $commit"
+    done)
+    printf '%s\n' "$lock" | sed '/^$/d' >"$LOCK_FILE"
+}
+
+build() { # <url> <commit> <subdirectory>: leaves $TMP_PATH/parser.so
+    git init -q "$TMP_PATH/src" &&
+        git -C "$TMP_PATH/src" fetch -q --depth 1 "$1" "$2" &&
+        git -C "$TMP_PATH/src" checkout -q --detach FETCH_HEAD || return 1
+    dir="$TMP_PATH/src/$3"
+    # Some repositories leave out the generated parser
+    [ -f "$dir/src/parser.c" ] || (cd "$dir" && tree-sitter generate) || return 1
+    tree-sitter build -o "$TMP_PATH/parser.so" "$dir"
+}
+
+check() { # <name>: load the new parser and compile its queries against it
+    nvim -u NONE -i NONE -l - "$1" "$TMP_PATH/parser.so" "$CONFIG_PATH" <<'EOF'
+local name, parser, config = arg[1], arg[2], arg[3]
+vim.opt.runtimepath:prepend(config)
+assert(vim.treesitter.language.add(name, { path = parser }))
+for file in vim.fs.dir(config .. "/queries/" .. name) do
+  local kind = file:match("^(.*)%.scm$")
+  if kind then
+    local ok, err = pcall(vim.treesitter.query.get, name, kind)
+    if not ok then
+      io.stderr:write("does not work with queries/", name, "/", file, ":\n", err, "\n")
+      os.exit(1)
+    end
+  end
+end
+EOF
+}
+
+sync_parser() { # <name> <url> <subdirectory> <commit|HEAD>
+    old=$(installed "$1")
+    new=$4
+    if [ "$new" = HEAD ]; then
+        new=$(git ls-remote "$2" HEAD | awk '{ print $1 }')
+        [ -n "$new" ] || return 1
+    fi
+    [ "$old" != "$new" ] || return 0
+
+    mkdir -p "$TMP_PATH"
+    if ! { build "$2" "$new" "$3" && check "$1"; } >"$TMP_PATH/log" 2>&1; then
+        sed "s/^/  $1: /" "$TMP_PATH/log" >&2
+        return 1
+    fi
+    # The commit goes last, so an interrupted install is redone. Renaming
+    # leaves the old file intact for a running nvim that has it loaded.
+    info="$SITE_PATH/parser-info/$1.revision"
+    rm -f "$info" &&
+        mv -f "$TMP_PATH/parser.so" "$SITE_PATH/parser/$1.so" &&
+        echo "$new" >"$info" || return 1
+
+    if [ -z "$old" ]; then
+        echo "installed $1 $new"
+    else
+        echo "updated $1 $old -> $new"
+    fi
+    [ -d "$CONFIG_PATH/queries/$1" ] ||
+        echo "note: $1 has no queries/$1, so it may not highlight anything"
+}
+
+sync_all() { # <install|update>
+    need git nvim tree-sitter cc
+    mkdir -p "$SITE_PATH/parser" "$SITE_PATH/parser-info"
+
+    jobs=$(printf '%s\n' "$PARSERS" | while read -r name url subdir; do
+        [ -n "$name" ] || continue
+        commit=
+        [ "$1" = update ] || commit=$(lock_get "$name")
+        echo "$name $url ${subdir:-.} ${commit:-HEAD}"
+    done)
+    failed=0
+    printf '%s\n' "$jobs" | xargs -P "$JOBS" -n 4 "$SELF" _sync || failed=1
+    write_lock "$1"
+    if [ "$failed" -ne 0 ]; then
+        echo "$1: some parsers failed and were left as they were" >&2
+        return 1
+    fi
+    echo "$1: done"
+}
+
+clean() {
+    keep=" $(names | tr '\n' ' ')"
+    set +f
+    for path in "$SITE_PATH"/parser/*.so "$SITE_PATH"/parser-info/*.revision; do
+        [ -e "$path" ] || [ -L "$path" ] || continue
+        name=${path##*/}
+        name=${name%.*}
+        case "$keep" in *" $name "*) continue ;; esac
+        rm -f "$path"
+        echo "removed ${path#"$SITE_PATH"/}"
+    done
+    # Query links left behind by a plugin that is gone
+    for path in "$SITE_PATH"/queries/*; do
+        [ -L "$path" ] && [ ! -e "$path" ] || continue
+        rm -f "$path"
+        echo "removed ${path#"$SITE_PATH"/}"
+    done
+    set -f
+    write_lock install
+    echo "clean: done"
+}
+
+trap 'rm -rf "$TMP_PATH"' EXIT
+trap 'exit 130' INT TERM
+
+case "${1:-}" in
+install | update) sync_all "$1" ;;
+clean) clean ;;
+_sync) # internal: one parser, run in parallel by sync_all
+    shift
+    sync_parser "$@" || {
+        echo "failed: $1" >&2
+        exit 1
+    }
+    ;;
+-h | --help | help) usage ;;
+*)
+    usage >&2
+    exit 2
+    ;;
+esac

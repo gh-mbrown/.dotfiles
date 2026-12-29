@@ -19,7 +19,6 @@ mbbill/undotree                 start
 tpope/vim-fugitive              start
 smoka7/hop.nvim                 opt
 numToStr/Navigator.nvim         opt
-nvim-treesitter/nvim-treesitter opt
 "
 
 export GIT_TERMINAL_PROMPT=0 # fail on a mistyped repo instead of asking for a login
@@ -63,32 +62,10 @@ run_nvim() {
     nvim --headless -u NONE -i NONE "$@" -c 'qa!' </dev/null
 }
 
-post_change() { # <dir> <name>
+post_change() { # <dir>
     if [ -d "$1/doc" ]; then
         (cd "$1" && run_nvim -c 'helptags doc') || return 1
     fi
-    if [ "$2" = nvim-treesitter ]; then
-        # Installed parsers must match the plugin's queries
-        echo "  updating treesitter parsers"
-        TS="$1" run_nvim --cmd 'let &rtp = $TS . "," . &rtp' \
-            -c 'lua local ok, res = pcall(function() return require("nvim-treesitter").update():wait(300000) end) if not ok or res == false then print(res) vim.cmd("cquit") end' || return 1
-        echo
-    fi
-}
-
-relink_queries() {
-    # nvim-treesitter links site/queries/<lang> into its own directory and does
-    # not repair the links when that directory moves
-    src="$PLUG_PATH/opt/nvim-treesitter/runtime/queries"
-    set +f
-    for link in "$DATA_PATH"/queries/*; do
-        if [ -L "$link" ] && [ ! -e "$link" ] && [ -d "$src/${link##*/}" ]; then
-            rm "$link"
-            ln -s "$src/${link##*/}" "$link"
-            echo "relinked ${link##*/} queries"
-        fi
-    done
-    set -f
 }
 
 sync_plugin() { # <install|update> <repo> <type>
@@ -116,7 +93,7 @@ sync_plugin() { # <install|update> <repo> <type>
     else
         echo "updated $name: $BASE_URL/$2/compare/$old...$new"
     fi
-    post_change "$dir" "$name"
+    post_change "$dir"
 }
 
 sync_all() { # <install|update>
@@ -130,7 +107,6 @@ sync_all() { # <install|update>
     done <<EOF
 $PLUGINS
 EOF
-    relink_queries
     [ "$failed" -eq 0 ] || return 1
     echo "$1: done"
 }
