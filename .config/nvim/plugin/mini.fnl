@@ -242,6 +242,7 @@
 (load-extra-run-func :PickKeymaps :keymaps)
 (load-extra-run-func :PickDocumentSymbols :lsp {:scope :document_symbol})
 (load-extra-run-func :PickWorkspaceSymbols :lsp {:scope :workspace_symbol})
+(load-extra-run-func :PickBufLines :buf_lines {:scope :current})
 (vim.keymap.set :n :<leader>gb :<cmd>PickGitBranches<CR>
                 {:desc "Pick Git Branches"})
 
@@ -251,6 +252,7 @@
 (vim.keymap.set :n :<leader>pp :<cmd>PickGitFiles<CR> {:desc "Pick Git Files"})
 (vim.keymap.set :n :<leader>gh :<cmd>PickGitHunks<CR> {:desc "Pick Git Hunks"})
 (vim.keymap.set :n :<leader>pk :<cmd>PickKeymaps<CR> {:desc "Pick Keymaps"})
+(vim.keymap.set :n :<leader>pc :<cmd>PickBufLines<CR> {:desc "Pick Buf Lines"})
 
 (vim.api.nvim_create_autocmd :LspAttach
                              {:callback (fn [ev]
@@ -308,7 +310,20 @@
                                                                    :info 0
                                                                    :signature 0}
                                                            :lsp_completion {:source_func :omnifunc
-                                                                            :auto_setup false}})))))
+                                                                            :auto_setup false}}))
+                                      (set vim.o.completeopt
+                                           "menuone,noinsert,fuzzy,nosort")
+                                      (set vim.o.complete ".,w,b,kspell")
+                                      (set vim.o.pumborder :rounded)
+                                      (vim.keymap.set :i :<CR>
+                                                      (fn []
+                                                        (let [pairs (require :mini.pairs)]
+                                                          (if (= (vim.fn.pumvisible)
+                                                                 1)
+                                                              (.. :<C-e>
+                                                                  (pairs.cr))
+                                                              (pairs.cr))))
+                                                      {:expr true}))))
 
 (vim.api.nvim_create_autocmd :InsertEnter {:once true :command :CompletionLoad})
 (vim.api.nvim_create_autocmd :LspAttach

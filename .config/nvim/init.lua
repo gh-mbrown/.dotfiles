@@ -27,7 +27,6 @@ if vim.o.shadafile ~= "NONE" then
 	})
 end
 
-vim.opt.cmdheight = 0
 vim.o.autoread = true
 vim.o.mouse = "a"
 vim.o.tabstop = 4

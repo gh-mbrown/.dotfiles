@@ -87,9 +87,10 @@ local highlights = {
 	Folded = { fg = nord3, bg = nord1, bold = true },
 
 	-- Popup menu
-	Pmenu = { fg = nord4, bg = nord2 },
+	Pmenu = { link = "Normal" },
 	PmenuSbar = { fg = nord4, bg = nord2 },
-	PmenuSel = { fg = nord3, bg = nord8 },
+	PmenuSel = { link = "Visual" },
+	-- PmenuSel = { fg = nord3, bg = nord8 },
 	PmenuThumb = { fg = nord8, bg = nord3 },
 	WildMenu = { fg = nord8, bg = nord1 },
 
@@ -193,10 +194,10 @@ local highlights = {
 	LspCodeLens = { fg = nord3_bright },
 
 	-- Diff (uniform background, as set by g:nord_uniform_diff_background)
-	DiffAdd = { fg = nord14, bg = nord1 },
-	DiffChange = { fg = nord13, bg = nord1 },
-	DiffDelete = { fg = nord11, bg = nord1, bold = true },
-	DiffText = { fg = nord9, bg = nord1 },
+	DiffAdd = { fg = nord14, bg = nord0 },
+	DiffChange = { fg = nord13, bg = nord0 },
+	DiffDelete = { fg = nord11, bg = nord0, bold = true },
+	DiffText = { fg = nord9, bg = nord0 },
 	Added = { fg = nord14 },
 	Changed = { fg = nord13 },
 	Removed = { fg = nord11 },

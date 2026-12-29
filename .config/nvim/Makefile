@@ -1,4 +1,5 @@
-setup:
+all:
+	./plug clean
 	./plug install
 	./fenpile all
 
@@ -8,3 +9,5 @@ clean:
 update:
 	./plug update
 
+install:
+	./plug install

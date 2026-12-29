@@ -15,7 +15,6 @@ TMP_PATH="$PLUG_PATH/.tmp.$$"
 PLUGINS="
 nvim-mini/mini.nvim             start
 stevearc/conform.nvim           start
-neovim/nvim-lspconfig           start
 mbbill/undotree                 start
 tpope/vim-fugitive              start
 smoka7/hop.nvim                 opt
