@@ -6,12 +6,9 @@
                   :git_config [:gitconfig]
                   :ini [:confini :dosini]
                   :json [:jsonc]
-                  :make [:automake]
                   :ocaml_interface [:ocaml.interface :ocamlinterface]
                   :powershell [:ps1]
-                  :python [:py]
-                  :qmljs [:qml]
-                  :xresources [:xdefaults]})
+                  :python [:py]})
 
 (var ignored {})
 (each [_ ft (ipairs _G.ignore_files)]
