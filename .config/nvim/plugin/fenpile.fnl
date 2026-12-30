@@ -3,13 +3,7 @@
                               :pattern {1 :*.fnl 2 :*.fnlm}
                               :callback (fn [ev]
                                           (let [fenpile (require :fenpile)]
-                                            (fenpile.on_save ev.match)))})
-
-(vim.api.nvim_create_autocmd :User
-                             {:pattern :MiniFileActionDelete
-                              :callback (fn [args]
-                                          (vim.notify (.. "Deleted: "
-                                                          args.data.from)))})
+                                            (fenpile.on-save ev.match)))})
 
 (vim.api.nvim_create_user_command :Fenpile
                                   (fn [cmd]
@@ -32,7 +26,7 @@
 (vim.api.nvim_create_user_command :FenpileAll
                                   (fn [cmd]
                                     (let [fenpile (require :fenpile)
-                                          (compiled failed) (fenpile.compile_all {:force cmd.bang})]
+                                          (compiled failed) (fenpile.compile-all {:force cmd.bang})]
                                       (vim.notify (string.format "fenpile: %d compiled, %d failed"
                                                                  compiled failed))))
                                   {:bang true
@@ -41,7 +35,7 @@
 (vim.api.nvim_create_user_command :FenOpen
                                   (fn []
                                     (let [fenpile (require :fenpile)
-                                          out (fenpile.output_path (vim.api.nvim_buf_get_name 0))]
+                                          out (fenpile.output-path (vim.api.nvim_buf_get_name 0))]
                                       (if (vim.uv.fs_stat out)
                                           (vim.cmd.vsplit (vim.fn.fnameescape out))
                                           (vim.notify (.. "fenpile: not compiled yet: "

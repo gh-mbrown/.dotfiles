@@ -200,7 +200,7 @@
                                       (let [pick (require :mini.pick)]
                                         ((. pick.builtin func) local-opts ?opts)))))
 
-(load-pick-run-func :PickFiles :cli {:command {1 :fd 2 :-tf 3 :-H}}
+(load-pick-run-func :PickFiles :cli {:command [:fd :-tf :-H]}
                     {:source {:show (fn [bufnr items query]
                                       (let [pick (require :mini.pick)]
                                         (pick.default_show bufnr items query
@@ -276,7 +276,6 @@
                                   (fn []
                                     (when (not completion-loaded)
                                       (set completion-loaded true)
-                                      (set vim.o.pumheight 10)
                                       (let [completion (require :mini.completion)]
                                         (vim.cmd.IconsTweakLsp)
                                         (completion.setup {:delay {:completion 0
@@ -284,10 +283,6 @@
                                                                    :signature 0}
                                                            :lsp_completion {:source_func :omnifunc
                                                                             :auto_setup false}}))
-                                      (set vim.o.completeopt
-                                           "menuone,noinsert,fuzzy,nosort")
-                                      (set vim.o.complete ".,w,b,kspell")
-                                      (set vim.o.pumborder :rounded)
                                       (vim.keymap.set :i :<CR>
                                                       (fn []
                                                         (let [pairs (require :mini.pairs)]
