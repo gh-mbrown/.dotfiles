@@ -28,7 +28,6 @@ ocaml           https://github.com/tree-sitter/tree-sitter-ocaml              gr
 ocaml_interface https://github.com/tree-sitter/tree-sitter-ocaml              grammars/interface
 powershell      https://github.com/airbus-cert/tree-sitter-powershell
 python          https://github.com/tree-sitter/tree-sitter-python
-query           https://github.com/tree-sitter-grammars/tree-sitter-query
 vim             https://github.com/tree-sitter-grammars/tree-sitter-vim
 vimdoc          https://github.com/neovim/tree-sitter-vimdoc
 yaml            https://github.com/tree-sitter-grammars/tree-sitter-yaml

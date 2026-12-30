@@ -101,10 +101,10 @@ local highlights = {
 	QuickFixLine = { fg = nord8, bg = nord1 },
 
 	-- Status line, tabs, window bar
-	StatusLine = { fg = nord8, bg = nord3 },
-	StatusLineNC = { fg = nord4, bg = nord1 },
+	StatusLine = { fg = nord4, bg = nord1 },
+	-- StatusLineNC = { fg = nord4, bg = nord1 },
 	StatusLineTerm = { link = "StatusLine" },
-	StatusLineTermNC = { link = "StatusLineNC" },
+	-- StatusLineTermNC = { link = "StatusLineNC" },
 	TabLine = { fg = nord4, bg = nord1 },
 	TabLineFill = { fg = nord4, bg = nord1 },
 	TabLineSel = { fg = nord8, bg = nord3 },

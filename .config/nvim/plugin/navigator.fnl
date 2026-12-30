@@ -13,14 +13,13 @@
                                       (let [nav (require :Navigator)]
                                         (nav.setup)))))
 
-(vim.keymap.set {1 :n 2 :t} :<M-h> (load-navigator-run-func :left)
+(vim.keymap.set [:n :t] :<M-h> (load-navigator-run-func :left)
                 {:desc "Move Left"})
 
-(vim.keymap.set {1 :n 2 :t} :<M-j> (load-navigator-run-func :down)
+(vim.keymap.set [:n :t] :<M-j> (load-navigator-run-func :down)
                 {:desc "Move Down"})
 
-(vim.keymap.set {1 :n 2 :t} :<M-k> (load-navigator-run-func :up)
-                {:desc "Move Up"})
+(vim.keymap.set [:n :t] :<M-k> (load-navigator-run-func :up) {:desc "Move Up"})
 
-(vim.keymap.set {1 :n 2 :t} :<M-l> (load-navigator-run-func :right)
+(vim.keymap.set [:n :t] :<M-l> (load-navigator-run-func :right)
                 {:desc "Move Right"})

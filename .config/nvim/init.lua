@@ -27,6 +27,7 @@ if vim.o.shadafile ~= "NONE" then
 	})
 end
 
+vim.o.statusline = " %{empty(FugitiveStatusline()) ? '' : FugitiveStatusline() .. ' | '}%f%m%r%=%l|%2v "
 vim.o.autoread = true
 vim.o.mouse = "a"
 vim.o.tabstop = 4

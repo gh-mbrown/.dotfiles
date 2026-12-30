@@ -88,10 +88,10 @@
 (vim.api.nvim_create_user_command :CmdlineOpen
                                   (fn []
                                     (vim.cmd.CmdlineLoad)
-                                    (pcall vim.keymap.del {1 :n 2 :x} ::)
+                                    (pcall vim.keymap.del [:n :x] ::)
                                     (vim.api.nvim_feedkeys :: :ni false)))
 
-(vim.keymap.set {1 :n 2 :x} :: :<cmd>CmdlineOpen<CR> {:desc "Open Cmdline"})
+(vim.keymap.set [:n :x] :: :<cmd>CmdlineOpen<CR> {:desc "Open Cmdline"})
 
 ; Mini.Files
 
@@ -268,33 +268,6 @@
                                                           :<cmd>PickWorkspaceSymbols<CR>
                                                           {:desc "Pick Workspace Symbols"
                                                            :buffer ev.buf}))})
-
-; Mini.Statusline
-
-(vim.api.nvim_create_autocmd :UIEnter
-                             {:once true
-                              :callback (fn []
-                                          (vim.defer_fn (fn []
-                                                          (let [sl (require :mini.statusline)]
-                                                            (sl.setup {:content {:active (fn []
-                                                                                           (let [(mode mode_hl) (sl.section_mode {:trunc_width 120})
-                                                                                                 diagnostics (sl.section_diagnostics {:trunc_width 75})
-                                                                                                 lsp (sl.section_lsp {:trunc_width 75})
-                                                                                                 location (sl.section_location {:trunc_width 75})]
-                                                                                             (sl.combine_groups {1 {:hl mode_hl
-                                                                                                                    :strings {1 (string.upper mode)}}
-                                                                                                                 2 {:hl :MiniStatuslineDevInfo
-                                                                                                                    :strings {1 diagnostics
-                                                                                                                              2 "%{FugitiveStatusline()}"}}
-                                                                                                                 3 :%<
-                                                                                                                 4 {:hl :MiniStatuslineFilename
-                                                                                                                    :strings {1 :%f%m%r}}
-                                                                                                                 5 :%=
-                                                                                                                 6 {:hl :MiniStatuslineFileinfo
-                                                                                                                    :strings {1 lsp}}
-                                                                                                                 7 {:hl mode_hl
-                                                                                                                    :strings {1 location}}})))}})))
-                                            1))})
 
 ; Mini.Completion
 

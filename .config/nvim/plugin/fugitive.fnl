@@ -21,8 +21,8 @@
 (load-fugitive-run-func :FugitiveDiffSplit vim.cmd.Gvdiffsplit)
 (load-fugitive-run-func :FugitivePull vim.cmd.Git "pull --rebase")
 (load-fugitive-run-func :FugitivePush vim.cmd.Git :push)
+(load-fugitive-run-func :FugitiveHistory vim.cmd :Gclog)
 (vim.keymap.set :n :<leader>gg :<cmd>FugitiveOpen<CR> {:desc "Fugitive Open"})
-(vim.keymap.set :n :<leader>gl :<cmd>FugitiveLog<CR> {:desc "Fugitive Log"})
 (vim.keymap.set :n :<leader>gB :<cmd>FugitiveBlame<CR> {:desc "Fugitive Blame"})
 (vim.keymap.set :n :<leader>gm :<cmd>FugitiveMergeTool<CR>
                 {:desc "Fugitive Merge Tool"})
@@ -32,3 +32,5 @@
 
 (vim.keymap.set :n :<leader>gp :<cmd>FugitivePull<CR> {:desc "Fugitive Pull"})
 (vim.keymap.set :n :<leader>gP :<cmd>FugitivePush<CR> {:desc "Fugitive Push"})
+(vim.keymap.set :n :<leader>gl :<cmd>FugitiveHistory<CR>
+                {:desc "Fugitive History"})
