@@ -186,7 +186,7 @@
                                     (when (not pick-loaded)
                                       (set pick-loaded true)
                                       (let [pick (require :mini.pick)]
-                                        (pick.setup {:mappings {:delete_left :<M-d>
+                                        (pick.setup {:mappings {:delete_left :<M-h>
                                                                 :scroll_down :<C-d>
                                                                 :scroll_up :<C-u>}
                                                      :options {:use_cache true}}))

@@ -1,3 +1,4 @@
+(vim.loader.enable)
 (set vim.o.completeopt "menuone,noinsert,fuzzy,nosort")
 (set vim.o.complete ".,w,b,kspell")
 (set vim.o.pumborder :rounded)

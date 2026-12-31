@@ -30,7 +30,7 @@
                                                           vim.lsp.buf.format
                                                           {:buffer ev.buf
                                                            :desc "Code Format"})
-                                          (vim.keymap.set :n :gf
+                                          (vim.keymap.set :n :gd
                                                           vim.lsp.buf.definition
                                                           {:buffer ev.buf
                                                            :desc "Goto Definition"})
@@ -72,3 +72,15 @@
                                                                           :source :always
                                                                           :header ""
                                                                           :prefix ""}}))})
+
+(when (not= vim.o.shadafile :NONE)
+  (let [shada vim.o.shada]
+    (set vim.o.shada "")
+    (vim.api.nvim_create_autocmd :UIEnter
+                                 {:once true
+                                  :callback (fn []
+                                              (vim.defer_fn (fn []
+                                                              (set vim.o.shada
+                                                                   shada)
+                                                              (vim.cmd "silent! rshada"))
+                                                1))})))

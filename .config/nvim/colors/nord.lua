@@ -65,7 +65,7 @@ local highlights = {
 	Conceal = { fg = nord3 },
 	Cursor = { fg = nord0, bg = nord4 },
 	CursorColumn = { bg = nord1 },
-	CursorLine = { bg = nord1 },
+	CursorLine = { bg = "none" },
 	Directory = { fg = nord8 },
 	EndOfBuffer = { fg = nord1 },
 	Error = { fg = nord4, bg = nord11 },
