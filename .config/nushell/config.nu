@@ -29,6 +29,7 @@ $env.EDITOR = "nvim"
 if ($"($env.HOME)/.local/bin" | path exists) { $env.PATH ++= [$"($env.HOME)/.local/bin"] }
 if (which dotnet | is-not-empty) { $env.PATH ++= [$"($env.HOME)/.dotnet/tools"] }
 if (which cargo | is-not-empty) { $env.PATH ++= [$"($env.HOME)/.cargo/bin"]}
+if (which go | is-not-empty) { $env.PATH ++= [$"($env.HOME)/go/bin"]}
 
 # XDG
 $env.XDG_CONFIG_HOME = $nu.home-dir | path join ".config"

@@ -14,11 +14,10 @@ TMP_PATH="$PLUG_PATH/.tmp.$$"
 #   opt:   loaded on demand with :packadd <repo>
 PLUGINS="
 nvim-mini/mini.nvim             start
-stevearc/conform.nvim           start
 mbbill/undotree                 start
 tpope/vim-fugitive              start
 smoka7/hop.nvim                 opt
-numToStr/Navigator.nvim         opt
+christoomey/vim-tmux-navigator  start
 "
 
 export GIT_TERMINAL_PROMPT=0 # fail on a mistyped repo instead of asking for a login

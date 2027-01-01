@@ -3,7 +3,6 @@ all:
 	./plug install
 	./tresit install
 	./tresit clean
-	./fenpile all
 
 clean:
 	./plug clean
