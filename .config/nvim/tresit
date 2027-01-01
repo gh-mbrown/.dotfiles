@@ -32,6 +32,8 @@ vim             https://github.com/tree-sitter-grammars/tree-sitter-vim
 vimdoc          https://github.com/neovim/tree-sitter-vimdoc
 yaml            https://github.com/tree-sitter-grammars/tree-sitter-yaml
 zig             https://github.com/tree-sitter-grammars/tree-sitter-zig
+markdown        https://github.com/tree-sitter-grammars/tree-sitter-markdown  tree-sitter-markdown 
+markdown_inline https://github.com/tree-sitter-grammars/tree-sitter-markdown  tree-sitter-markdown-inline
 "
 
 export GIT_TERMINAL_PROMPT=0 # fail on a mistyped url instead of asking for a login
