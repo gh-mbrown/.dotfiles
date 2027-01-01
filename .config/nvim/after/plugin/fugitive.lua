@@ -19,7 +19,7 @@ load_fugitive_run_func("FugitiveMergeTool", vim.cmd.Git, "mergetool")
 load_fugitive_run_func("FugitiveDiffSplit", vim.cmd.Gvdiffsplit)
 load_fugitive_run_func("FugitivePull", vim.cmd.Git, "pull --rebase")
 load_fugitive_run_func("FugitivePush", vim.cmd.Git, "push")
-load_fugitive_run_func("FugitiveHistory", vim.cmd.Gclog)
+load_fugitive_run_func("FugitiveHistory", vim.cmd.Git, "log -p --follow -- %")
 
 vim.keymap.set("n", "<leader>gg", "<cmd>FugitiveOpen<CR>", { desc = "Fugitive Open" })
 vim.keymap.set("n", "<leader>gB", "<cmd>FugitiveBlame<CR>", { desc = "Fugitive Blame" })
