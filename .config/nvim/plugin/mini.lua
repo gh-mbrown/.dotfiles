@@ -249,7 +249,6 @@ local function load_extra_run_func(name, func, local_opts, opts)
 end
 
 load_extra_run_func("PickGitBranches", "git_branches")
-load_extra_run_func("PickGitCommits", "git_commits")
 load_extra_run_func("PickGitFiles", "git_files")
 load_extra_run_func("PickGitHunks", "git_hunks", { n_context = 1 })
 load_extra_run_func("PickKeymaps", "keymaps")
@@ -258,7 +257,6 @@ load_extra_run_func("PickWorkspaceSymbols", "lsp", { scope = "workspace_symbol" 
 load_extra_run_func("PickBufLines", "buf_lines", { scope = "current" })
 
 vim.keymap.set("n", "<leader>gb", "<cmd>PickGitBranches<CR>", { desc = "Pick Git Branches" })
-vim.keymap.set("n", "<leader>gc", "<cmd>PickGitCommits<CR>", { desc = "Pick Git Commits" })
 vim.keymap.set("n", "<leader>gh", "<cmd>PickGitHunks<CR>", { desc = "Pick Git Hunks" })
 vim.keymap.set("n", "<leader>pp", "<cmd>PickGitFiles<CR>", { desc = "Pick Git Files" })
 vim.keymap.set("n", "<leader>pk", "<cmd>PickKeymaps<CR>", { desc = "Pick Keymaps" })
