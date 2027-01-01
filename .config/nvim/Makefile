@@ -1,8 +1,8 @@
 all:
 	./plug clean
 	./plug install
-	./tresit install
 	./tresit clean
+	./tresit install
 
 clean:
 	./plug clean
