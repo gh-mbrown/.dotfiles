@@ -145,7 +145,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, { buffer = ev.buf, desc = "Code Actions" })
 		vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { buffer = ev.buf, desc = "Code Rename" })
 		vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, { buffer = ev.buf, desc = "Code Format" })
-		vim.keymap.set("n", "<leader>cd", vim.diagnostic.setqflist, { buffer = ev.buf, desc = "List Diagnositcs" })
+		vim.keymap.set("n", "<leader>cd", vim.diagnostic.setqflist, { buffer = ev.buf, desc = "Code Diagnositcs" })
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Goto Definition" })
 		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { buffer = ev.buf, desc = "Goto Implementation" })
 		vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, { buffer = ev.buf, desc = "Goto Type Definition" })
