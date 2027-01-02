@@ -2,7 +2,7 @@
   "dmsWindowsFloatingSeeded": [
     "hyprland"
   ],
-  "configVersion": 52,
+  "configVersion": 55,
   "barConfigs": [
     {
       "id": "default",
@@ -127,7 +127,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "lowcharging",
+      "batteryColorMode": "theme",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -352,7 +352,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "lowcharging",
+      "batteryColorMode": "theme",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,

@@ -18,11 +18,11 @@
     --md-sys-color-error-container: #fb5151;
     --md-sys-color-on-error-container: #570008;
     --md-sys-color-background: #f5f6fa;
-    --md-sys-color-on-background: #2c2f32;
+    --md-sys-color-on-background: #15181b;
     --md-sys-color-surface: #f5f6fa;
-    --md-sys-color-on-surface: #2c2f32;
+    --md-sys-color-on-surface: #15181b;
     --md-sys-color-surface-variant: #d9dde2;
-    --md-sys-color-on-surface-variant: #595c5f;
+    --md-sys-color-on-surface-variant: #3f4245;
     --md-sys-color-outline: #74777b;
     --md-sys-color-outline-variant: #abadb1;
     --md-sys-color-shadow: #000000;
@@ -93,7 +93,7 @@
     --md-sys-color-surface: #0b0f11;
     --md-sys-color-on-surface: #f8f9fd;
     --md-sys-color-surface-variant: #22262a;
-    --md-sys-color-on-surface-variant: #a9abaf;
+    --md-sys-color-on-surface-variant: #caccd0;
     --md-sys-color-outline: #737679;
     --md-sys-color-outline-variant: #45484b;
     --md-sys-color-shadow: #000000;
